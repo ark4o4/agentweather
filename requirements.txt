@@ -1,5 +1,5 @@
-pandas
-numpy
+pandas>=2.2,<2.4
+numpy<2.5
 requests
 python-dotenv
 pyyaml
@@ -7,7 +7,7 @@ scikit-learn
 statsmodels
 prophet
 torch
-hopsworks
+hopsworks[python]==5.2.*
 langgraph
 langchain-core
 groq
