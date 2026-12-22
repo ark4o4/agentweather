@@ -12,6 +12,7 @@ Every fallback is logged to the data-quality log for the report.
 """
 import argparse
 import logging
+from pathlib import Path
 from datetime import date, timedelta
 
 import pandas as pd
@@ -152,6 +153,7 @@ def main() -> None:
     print(features.groupby("city").agg(rows=("timestamp", "size"), first=("timestamp", "min"),
                                        last=("timestamp", "max")))
     if args.out:
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         features.to_csv(args.out, index=False)
         print("saved", args.out)
     if not args.local_only:
