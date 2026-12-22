@@ -24,8 +24,10 @@ logger = logging.getLogger(__name__)
 
 
 def run_feature_pipeline(cities: list[dict] | None = None, past_days: int = 3,
-                         horizon: int = 24) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Returns (features, data_quality_log). Never raises because one source failed."""
+                         horizon: int = 24, return_raw: bool = False):
+    """Returns (features, data_quality_log), or (features, data_quality_log, raw) when
+    return_raw=True. `raw` is the fused observations before imputation, stored as-is so
+    the original data is never lost. Never raises because one source failed."""
     cities = cities or get_cities()
     dq = DataQualityLog()
     weather, aq, aqicn, ow = [], [], [], []
@@ -63,6 +65,8 @@ def run_feature_pipeline(cities: list[dict] | None = None, past_days: int = 3,
 
     clean = impute(fused, dq)
     features = build_features(clean, horizon)
+    if return_raw:
+        return features, dq.to_frame(), fused.reset_index(drop=True)
     return features, dq.to_frame()
 
 
