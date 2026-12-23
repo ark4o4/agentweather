@@ -34,8 +34,11 @@ def test_feature_groups_are_defined_with_keys_and_event_time():
     fs = FakeFS()
     store.get_feature_groups(fs)
     f = fs.groups["weather_features"].kw
-    assert f["primary_key"] == ["city", "timestamp"] and f["event_time"] == "timestamp"
+    assert f["primary_key"] == ["city", "ts_epoch"] and f["event_time"] == "ts_epoch"
+    assert fs.groups["raw_observations"].kw["event_time"] == "ts_epoch"
     assert fs.groups["data_quality_log"].kw["primary_key"] == ["event_id"]
+    assert fs.groups["data_quality_log"].kw["event_time"] == "logged_epoch"
+    assert all(g.kw["version"] == 2 for g in fs.groups.values())
     # never rely on the library default (DELTA is unavailable on Windows)
     assert all(g.kw["time_travel_format"] == "HUDI" for g in fs.groups.values())
 
@@ -95,3 +98,20 @@ def test_statistics_failure_never_breaks_writing():
     raw = make_raw(10)
     counts = store.write_all(BoomFS(), raw, raw, DataQualityLog().to_frame())
     assert counts["features"] == 10
+
+
+def test_event_time_is_an_integer_never_a_timestamp():
+    """Regression: a timestamp-typed event_time crashed Hudi upserts (Instant -> Long)."""
+    fs = FakeFS()
+    raw = make_raw(5)
+    dq = DataQualityLog()
+    dq.record("fetch", "x", "y", city="Miami")
+    store.write_all(fs, raw, raw, dq.to_frame(), recent_hours=None)
+    sent = fs.groups["weather_features"].inserted[0][0]
+    assert str(sent["ts_epoch"].dtype) == "int64"
+    expected = int(raw["timestamp"].iloc[0].timestamp())
+    assert int(sent["ts_epoch"].iloc[0]) == expected and sent["ts_epoch"].is_monotonic_increasing
+    assert str(fs.groups["data_quality_log"].inserted[0][0]["logged_epoch"].dtype) == "int64"
+    for g in fs.groups.values():
+        frame = g.inserted[0][0]
+        assert str(frame[g.kw["event_time"]].dtype) == "int64"

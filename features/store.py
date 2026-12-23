@@ -1,9 +1,14 @@
 """Hopsworks Feature Store access: connect, create feature groups, write, read.
 
-Feature groups (all version 1):
-  weather_features   engineered features + 24h targets   key (city, timestamp)
-  raw_observations   fused observations BEFORE imputation key (city, timestamp)
+Feature groups (all version 2):
+  weather_features   engineered features + 24h targets   key (city, ts_epoch)
+  raw_observations   fused observations BEFORE imputation key (city, ts_epoch)
   data_quality_log   every gap / fallback / correction    key (event_id)
+
+Why ts_epoch: Hopsworks' Hudi engine orders rows by the group's event_time column. With a
+timestamp-typed column it crashed on every upsert of an existing row (java.time.Instant cannot
+be cast to java.lang.Long). An integer event time (epoch seconds) avoids that; the original
+timestamp column is still stored as ordinary data.
 
 Writes are upserts, so re-running an hour is safe (idempotent).
 """
@@ -14,9 +19,9 @@ import pandas as pd
 
 logger = logging.getLogger(__name__)
 
-FG_FEATURES = ("weather_features", 1)
-FG_RAW = ("raw_observations", 1)
-FG_DQ = ("data_quality_log", 1)
+FG_FEATURES = ("weather_features", 2)
+FG_RAW = ("raw_observations", 2)
+FG_DQ = ("data_quality_log", 2)
 
 # Hopsworks 5.x silently defaults to DELTA, whose library is not installed on Windows.
 # HUDI supports primary-key upserts and behaves the same on Windows and the Linux CI runner.
@@ -47,12 +52,26 @@ def store_safe(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def _epoch_seconds(ts: pd.Series) -> pd.Series:
+    """UTC timestamps -> integer epoch seconds (unit-safe for ns/us/s resolutions)."""
+    ts = pd.to_datetime(ts, utc=True)
+    return ((ts - pd.Timestamp("1970-01-01", tz="UTC")) // pd.Timedelta(seconds=1)).astype("int64")
+
+
+def series_for_store(df: pd.DataFrame) -> pd.DataFrame:
+    """Frame for weather_features / raw_observations: adds the integer event time."""
+    out = store_safe(df)
+    out["ts_epoch"] = _epoch_seconds(out["timestamp"])
+    return out
+
+
 def dq_for_store(dq: pd.DataFrame) -> pd.DataFrame:
     """Rename reserved-looking columns and add a unique event_id primary key."""
     out = dq.rename(columns={"column": "column_name", "count": "n_affected"}).copy()
-    out["n_affected"] = out["n_affected"].fillna(0).astype("int64")
+    out["n_affected"] = pd.to_numeric(out["n_affected"], errors="coerce").fillna(0).astype("int64")
     stamp = pd.to_datetime(out["logged_at"], utc=True).dt.strftime("%Y%m%dT%H%M%S%f")
     out["event_id"] = stamp + "-" + out.index.astype(str)
+    out["logged_epoch"] = _epoch_seconds(out["logged_at"])
     return store_safe(out)
 
 
@@ -87,17 +106,17 @@ def _get_or_create_groups(fs) -> dict:
         "features": fs.get_or_create_feature_group(
             name=FG_FEATURES[0], version=FG_FEATURES[1],
             description="Hourly weather and air-quality features with 24h-ahead targets",
-            primary_key=["city", "timestamp"], event_time="timestamp", online_enabled=False,
+            primary_key=["city", "ts_epoch"], event_time="ts_epoch", online_enabled=False,
             time_travel_format=TIME_TRAVEL, statistics_config={"enabled": False}),
         "raw": fs.get_or_create_feature_group(
             name=FG_RAW[0], version=FG_RAW[1],
             description="Fused raw observations before imputation",
-            primary_key=["city", "timestamp"], event_time="timestamp", online_enabled=False,
+            primary_key=["city", "ts_epoch"], event_time="ts_epoch", online_enabled=False,
             time_travel_format=TIME_TRAVEL, statistics_config={"enabled": False}),
         "dq": fs.get_or_create_feature_group(
             name=FG_DQ[0], version=FG_DQ[1],
             description="Data-quality events: gaps, fallbacks, corrections",
-            primary_key=["event_id"], event_time="logged_at", online_enabled=False,
+            primary_key=["event_id"], event_time="logged_epoch", online_enabled=False,
             time_travel_format=TIME_TRAVEL, statistics_config={"enabled": False}),
     }
 
@@ -111,7 +130,7 @@ def write_all(fs, features: pd.DataFrame, raw: pd.DataFrame, dq: pd.DataFrame,
     counts = {}
     for name, frame in (("features", f), ("raw", r)):
         if len(frame):
-            groups[name].insert(store_safe(frame), wait=False)
+            groups[name].insert(series_for_store(frame), wait=False)
         counts[name] = len(frame)
     if len(dq):
         groups["dq"].insert(dq_for_store(dq), wait=False)
