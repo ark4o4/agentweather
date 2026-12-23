@@ -16,3 +16,4 @@ lime
 streamlit
 plotly
 pytest
+matplotlib
