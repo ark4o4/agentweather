@@ -30,7 +30,7 @@ TIME_TRAVEL = "HUDI"
 RECENT_HOURS = 48  # each hourly run rewrites the last 48h: repairs imputations, fills new targets
 
 
-def connect():
+def connect_project():
     """Log in with HOPSWORKS_API_KEY (and HOPSWORKS_PROJECT if you have several projects)."""
     import hopsworks  # imported lazily so tests and local runs don't need it
 
@@ -39,7 +39,11 @@ def connect():
         raise RuntimeError("HOPSWORKS_API_KEY is not set")
     project = os.getenv("HOPSWORKS_PROJECT") or None
     logger.info("Connecting to Hopsworks (project=%s)", project or "default")
-    return hopsworks.login(api_key_value=key, project=project).get_feature_store()
+    return hopsworks.login(api_key_value=key, project=project)
+
+
+def connect():
+    return connect_project().get_feature_store()
 
 
 def store_safe(df: pd.DataFrame) -> pd.DataFrame:
