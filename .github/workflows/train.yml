@@ -1,0 +1,42 @@
+name: daily-training
+
+on:
+  schedule:
+    - cron: "40 4 * * *"          # once a day, 04:40 UTC
+  workflow_dispatch:               # run by hand from the Actions tab
+  repository_dispatch:
+    types: [drift-retrain]         # the Drift Agent triggers an extra run through this event
+
+concurrency:
+  group: daily-training
+  cancel-in-progress: false
+
+permissions:
+  contents: write                  # lets the job commit the refreshed model report
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: Install dependencies
+        run: pip install -r requirements-ci.txt
+      - name: Train, compare with the naive baseline, register only improvements
+        env:
+          HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+          HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT }}
+        run: python -m training.train --source store --registry hopsworks
+      - name: Commit the refreshed model report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add report/model_comparison.md report/model_comparison.csv report/model_comparison_by_city.csv \
+                  report/champions.json report/model_registry_log.csv report/rf_feature_importance.csv \
+                  report/figures/model_comparison.png report/model_comparison.png 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "chore(ci): refresh model comparison report" && git push)

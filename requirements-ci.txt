@@ -1,7 +1,11 @@
-# Lean dependency set for the hourly GitHub Action (no training libraries).
+# Lean dependency set for the GitHub Actions jobs.
 pandas>=2.2,<2.4
 numpy<2.5
 requests
 pyyaml
 python-dotenv
 hopsworks[python]==5.2.*
+scikit-learn
+statsmodels
+joblib
+matplotlib
