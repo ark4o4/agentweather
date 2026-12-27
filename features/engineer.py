@@ -12,6 +12,7 @@ DIFF_LAGS = [1, 3]
 NON_FEATURE = set(KEY) | set(TARGET_COLS) | {
     "source", "n_imputed", "is_imputed", "aqicn_aqi", "aqicn_station", "aqi_diff",
     "wind_direction_deg",  # circular -> modelled through wind_dir_sin/cos
+    "ts_epoch", "logged_epoch",  # integer event-time keys added by the feature store writer
 }
 
 
@@ -28,9 +29,9 @@ def heat_index_c(temp_c: pd.Series, rh: pd.Series) -> pd.Series:
 def add_time_features(df: pd.DataFrame) -> pd.DataFrame:
     ts = df["timestamp"]
     df["hour"] = ts.dt.hour
-    df["day_of_week"] = ts.dt.day_of_week
+    df["day_of_week"] = ts.dt.dayofweek
     df["month"] = ts.dt.month
-    df["day_of_year"] = ts.dt.day_of_year
+    df["day_of_year"] = ts.dt.dayofyear
     df["hour_sin"] = np.sin(2 * np.pi * df["hour"] / 24)
     df["hour_cos"] = np.cos(2 * np.pi * df["hour"] / 24)
     df["month_sin"] = np.sin(2 * np.pi * (df["month"] - 1) / 12)
