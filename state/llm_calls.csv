@@ -1,0 +1,36 @@
+ts,run_id,agent,purpose,model,status,attempts,latency_ms,prompt,response,error
+2026-12-29 12:03:26+00:00,20261229T120252,report,daily_report,openai/gpt-oss-20b,error,1,1585,"Date: Tuesday 29 December 2026
+Forecast for the next 24 hours:
+- Miami: temp 13-21 C, feels-like max 21 C, humidity 80%, rain chance max 3%, rain total 3.4 mm, wind max 12 km/h from SE, UV max 5, AQI max 48 (Good)
+- Orlando: temp 9-16 C, feels-like max 16 C, humidity 78%, rain chance max 1%, rain total 1.3 mm, wind max 10 km/h from NW, UV max 4, AQI max 51 (Moderate)
+- Tampa: temp 10-16 C, feels-like max 16 C, humidity 81%, rain chance max 4%, rain total 4.3 mm, wind max 10 km/h from S, UV max 4, AQI max 52 (Moderate)
+Active alerts:
+- none
+
+Write a news-style weather report of at most 200 words: a headline, one short paragraph per city, and a closing line. Mention every alert.",,ValueError: empty or too-short response
+2026-12-29 12:03:29+00:00,20261229T120252,report,daily_report,openai/gpt-oss-20b,error,2,4555,"Date: Tuesday 29 December 2026
+Forecast for the next 24 hours:
+- Miami: temp 13-21 C, feels-like max 21 C, humidity 80%, rain chance max 3%, rain total 3.4 mm, wind max 12 km/h from SE, UV max 5, AQI max 48 (Good)
+- Orlando: temp 9-16 C, feels-like max 16 C, humidity 78%, rain chance max 1%, rain total 1.3 mm, wind max 10 km/h from NW, UV max 4, AQI max 51 (Moderate)
+- Tampa: temp 10-16 C, feels-like max 16 C, humidity 81%, rain chance max 4%, rain total 4.3 mm, wind max 10 km/h from S, UV max 4, AQI max 52 (Moderate)
+Active alerts:
+- none
+
+Write a news-style weather report of at most 200 words: a headline, one short paragraph per city, and a closing line. Mention every alert.",,ValueError: empty or too-short response
+2026-12-29 12:03:33+00:00,20261229T120252,report,daily_report,openai/gpt-oss-20b,ok,3,8723,"Date: Tuesday 29 December 2026
+Forecast for the next 24 hours:
+- Miami: temp 13-21 C, feels-like max 21 C, humidity 80%, rain chance max 3%, rain total 3.4 mm, wind max 12 km/h from SE, UV max 5, AQI max 48 (Good)
+- Orlando: temp 9-16 C, feels-like max 16 C, humidity 78%, rain chance max 1%, rain total 1.3 mm, wind max 10 km/h from NW, UV max 4, AQI max 51 (Moderate)
+- Tampa: temp 10-16 C, feels-like max 16 C, humidity 81%, rain chance max 4%, rain total 4.3 mm, wind max 10 km/h from S, UV max 4, AQI max 52 (Moderate)
+Active alerts:
+- none
+
+Write a news-style weather report of at most 200 words: a headline, one short paragraph per city, and a closing line. Mention every alert.","Florida Weather: Mild, Low Rain Chances for Tuesday
+
+Miami will see temperatures ranging from 13 to 21 °C, with a high that feels like 21 °C. Humidity stays at 80 %. Rain is unlikely, with a 3 % chance and a total of 3.4 mm. Winds up to 12 km/h from the southeast. UV index tops at 5 and air quality is good with an AQI of 48.
+
+Orlando's temperatures will be between 9 and 16 °C, feeling up to 16 °C. Humidity is 78 %. Rain is very unlikely, with a 1 % chance and 1.3 mm total. Winds up to 10 km/h from the northwest. UV max is 4 and AQI is 51, moderate.
+
+Tampa will see 10 to 16 °C, with a 16 °C feels‑like maximum. Humidity 81 %. Rain chance 4 % and 4.3 mm total. Winds up to 10 km/h from the south. UV max 4 and AQI 52, moderate.
+
+Enjoy the mild day, and remember there are no active alerts.",

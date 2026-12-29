@@ -1,0 +1,8 @@
+ts,run_id,node,decision,detail
+2026-12-29 12:03:24+00:00,20261229T120252,forecast,forecast written (champions),72 origins x 9 targets from champions
+2026-12-29 12:03:24+00:00,20261229T120252,alert,no hazard expected,"0 active, 0 new, 0 resolved"
+2026-12-29 12:03:24+00:00,20261229T120252,drift,data drift DETECTED,5/7 monitored features shifted (need 3)
+2026-12-29 12:03:24+00:00,20261229T120252,drift,model drift not detected,no resolved forecasts yet
+2026-12-29 12:03:24+00:00,20261229T120252,retrain,retrain_dry_run,data drift: 5/7 monitored features shifted (need 3)
+2026-12-29 12:03:25+00:00,20261229T120252,report_gate,write report (manual),new alerts: 0
+2026-12-29 12:03:33+00:00,20261229T120252,report,report written,source=llm (ok)

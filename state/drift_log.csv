@@ -1,0 +1,9 @@
+ts,run_id,kind,name,score,threshold,drifted,action,simulated,detail
+2026-12-29 12:03:24+00:00,20261229T120252,data,temperature_c,5.3676,0.25,True,,False,KS distance 0.800
+2026-12-29 12:03:24+00:00,20261229T120252,data,humidity_pct,0.8187,0.25,True,,False,KS distance 0.113
+2026-12-29 12:03:24+00:00,20261229T120252,data,wind_speed_kmh,0.1927,0.25,False,,False,KS distance 0.107
+2026-12-29 12:03:24+00:00,20261229T120252,data,aqi,0.8543,0.25,True,,False,KS distance 0.174
+2026-12-29 12:03:24+00:00,20261229T120252,data,pm2_5,0.2689,0.25,True,,False,KS distance 0.236
+2026-12-29 12:03:24+00:00,20261229T120252,data,ozone,0.0879,0.25,False,,False,KS distance 0.053
+2026-12-29 12:03:24+00:00,20261229T120252,data,heat_index_c,5.403,0.25,True,,False,KS distance 0.796
+2026-12-29 12:03:24+00:00,20261229T120252,action,retraining,,,True,retrain_dry_run,False,data drift: 5/7 monitored features shifted (need 3) -> dispatch disabled: retraining would be requested (data drift: 5/7 monitored features shifted (need 3))

@@ -1,0 +1,10 @@
+report_id,created_at,trigger,text,text_source,run_id
+20261229T120333,2026-12-29 12:03:33+00:00,manual,"Florida Weather: Mild, Low Rain Chances for Tuesday
+
+Miami will see temperatures ranging from 13 to 21 °C, with a high that feels like 21 °C. Humidity stays at 80 %. Rain is unlikely, with a 3 % chance and a total of 3.4 mm. Winds up to 12 km/h from the southeast. UV index tops at 5 and air quality is good with an AQI of 48.
+
+Orlando's temperatures will be between 9 and 16 °C, feeling up to 16 °C. Humidity is 78 %. Rain is very unlikely, with a 1 % chance and 1.3 mm total. Winds up to 10 km/h from the northwest. UV max is 4 and AQI is 51, moderate.
+
+Tampa will see 10 to 16 °C, with a 16 °C feels‑like maximum. Humidity 81 %. Rain chance 4 % and 4.3 mm total. Winds up to 10 km/h from the south. UV max 4 and AQI 52, moderate.
+
+Enjoy the mild day, and remember there are no active alerts.",llm,20261229T120252
