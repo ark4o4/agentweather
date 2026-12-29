@@ -9,3 +9,5 @@ scikit-learn
 statsmodels
 joblib
 matplotlib
+langgraph
+groq

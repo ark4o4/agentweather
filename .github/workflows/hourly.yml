@@ -3,19 +3,24 @@ name: hourly-feature-pipeline
 on:
   schedule:
     - cron: "7 * * * *"      # every hour at minute 7 (avoids the busy top of the hour)
-  workflow_dispatch:          # lets you run it by hand from the Actions tab
+  workflow_dispatch:          # run by hand from the Actions tab
+    inputs:
+      simulate_drift:
+        description: "Demonstrate the Drift Agent: inject a simulated shift and really request retraining"
+        type: boolean
+        default: false
 
 concurrency:
   group: hourly-feature-pipeline
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write             # commit the agent state; send the 'drift-retrain' event
 
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,10 +30,21 @@ jobs:
           cache-dependency-path: requirements-ci.txt
       - name: Install dependencies
         run: pip install -r requirements-ci.txt
-      - name: Fetch, clean, engineer features and write to the Feature Store
+      - name: Features, Feature Store, then the four agents
         env:
           HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
           HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT }}
           AQICN_TOKEN: ${{ secrets.AQICN_TOKEN }}
           OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
-        run: python -m features.run_hourly
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODELS: ${{ vars.GROQ_MODELS }}              # optional: e.g. "openai/gpt-oss-20b,openai/gpt-oss-120b"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m features.run_hourly --dispatch ${{ inputs.simulate_drift == true && '--simulate-drift' || '' }}
+      - name: Commit the agent state (forecast ledger, alerts, reports, logs)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state
+          git diff --cached --quiet || (git commit -m "chore(agents): update forecast ledger and logs [skip ci]" \
+            && for i in 1 2 3; do git pull --rebase --autostash && git push && break || sleep 5; done)
