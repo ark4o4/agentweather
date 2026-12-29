@@ -5,6 +5,9 @@ import pandas as pd
 from agents.context import AgentContext
 from features.schema import TARGET_BASE
 
+LIVE_WINDOW_HOURS = 84          # the hourly job sees the last 3-4 days, so judge (and calibrate) on 3.5 days
+PSI_FLOOR, PSI_CAP = 0.25, 7.5  # PSI tops out near 8.3 here (all live values in one of ten bins)
+MIN_CALIBRATION_WINDOWS = 30
 MONITORED = ["temperature_c", "humidity_pct", "wind_speed_kmh", "aqi", "pm2_5", "ozone", "heat_index_c"]
 
 
@@ -29,9 +32,23 @@ def ks_vs_quantiles(quantiles, live) -> float:
     return float(np.max(np.abs(np.searchsorted(live, quantiles, side="right") / len(live) - grid)))
 
 
-def build_reference(df: pd.DataFrame, days: int = 60) -> dict:
-    """Reference distributions of the monitored inputs, taken from the most recent training data."""
-    d = df[df["timestamp"] >= df["timestamp"].max() - pd.Timedelta(days=days)]
+def _windows(d: pd.DataFrame, hours: int, step_hours: int = 48) -> list[pd.DataFrame]:
+    """Every `hours`-long slice of the history, one starting every `step_hours`."""
+    d = d.sort_values("timestamp")
+    ts, first, last = d["timestamp"], d["timestamp"].min(), d["timestamp"].max()
+    starts = pd.date_range(first, last - pd.Timedelta(hours=hours), freq=f"{step_hours}h")
+    return [d.iloc[ts.searchsorted(s):ts.searchsorted(s + pd.Timedelta(hours=hours))] for s in starts]
+
+
+def build_reference(df: pd.DataFrame, window_hours: int = LIVE_WINDOW_HOURS) -> dict:
+    """What the training data looked like, and how unusual a few days normally get.
+
+    A 3.5-day window never matches a whole year: a cool week alone scores a PSI far above the
+    textbook 0.25. So the same score is computed for every 3.5-day window of the training history,
+    and the 99th percentile becomes that feature's threshold. 'Drift' then means: more unusual than
+    99% of the windows the models were trained on."""
+    d = df
+    windows = _windows(d, window_hours)
     ref = {}
     for col in MONITORED:
         if col not in d:
@@ -39,18 +56,23 @@ def build_reference(df: pd.DataFrame, days: int = 60) -> dict:
         v = d[col].dropna().to_numpy(float)
         interior = np.unique(np.quantile(v, np.linspace(0.1, 0.9, 9)))
         props = np.bincount(np.digitize(v, interior), minlength=len(interior) + 1) / len(v)
-        ref[col] = {"edges": interior.tolist(), "props": props.tolist(),
+        threshold = PSI_FLOOR
+        if len(windows) >= MIN_CALIBRATION_WINDOWS:
+            scores = [psi(interior, props, w[col].to_numpy()) for w in windows]
+            threshold = float(np.clip(np.nanquantile(scores, 0.99), PSI_FLOOR, PSI_CAP))
+        ref[col] = {"psi_threshold": threshold, "edges": interior.tolist(), "props": props.tolist(),
                     "quantiles": np.quantile(v, np.linspace(0.01, 0.99, 99)).tolist()}
     return ref
 
 
-def _simulate(live: pd.DataFrame) -> pd.DataFrame:
+def _simulate(live: pd.DataFrame, reference: dict) -> pd.DataFrame:
+    """A demonstration: hot, dry, polluted air sitting at the edge of everything seen in training."""
     s = live.copy()
-    s["temperature_c"] += 9
-    s["heat_index_c"] += 12
-    s["humidity_pct"] = (s["humidity_pct"] - 28).clip(lower=5)
-    s["aqi"] += 45
-    s["pm2_5"] += 25
+    for col, position in {"temperature_c": -1, "heat_index_c": -1, "aqi": -1, "pm2_5": -1, "humidity_pct": 0}.items():
+        if col in s and col in reference:
+            q = reference[col]["quantiles"]
+            step = (q[-1] - q[0]) * 0.1 * (1 if position == -1 else -1)
+            s[col] = q[position] + step + 0.1 * (s[col] - s[col].median())
     return s
 
 
@@ -58,18 +80,20 @@ def data_drift(features: pd.DataFrame, champions: dict | None, cfg, simulate: bo
     reference = (champions or {}).get("drift_reference")
     if not reference:
         return [], False, "no drift reference stored with the champions yet"
+    if not all("psi_threshold" in r for r in reference.values()):
+        return [], False, "the stored drift reference has no calibrated thresholds; the next training run adds them"
     live = features[features["timestamp"] >= features["timestamp"].max() - pd.Timedelta(hours=cfg.data_window_hours)]
     if simulate:
-        live = _simulate(live)
+        live = _simulate(live, reference)
     rows, drifted = [], 0
     for col, ref in reference.items():
         if col not in live:
             continue
         score = psi(ref["edges"], ref["props"], live[col].to_numpy())
         ks = ks_vs_quantiles(ref["quantiles"], live[col].to_numpy())
-        flag = bool(score > cfg.psi_alert) if not np.isnan(score) else False
+        flag = bool(score > ref["psi_threshold"]) if not np.isnan(score) else False
         drifted += flag
-        rows.append({"kind": "data", "name": col, "score": round(score, 4), "threshold": cfg.psi_alert,
+        rows.append({"kind": "data", "name": col, "score": round(score, 4), "threshold": round(ref["psi_threshold"], 4),
                      "drifted": flag, "detail": f"KS distance {ks:.3f}"})
     detected = drifted >= cfg.min_features_drifted
     return rows, detected, f"{drifted}/{len(rows)} monitored features shifted (need {cfg.min_features_drifted})"

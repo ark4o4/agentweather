@@ -10,9 +10,8 @@ from features.config import ROOT
 @dataclass
 class AgentConfig:
     # --- drift
-    psi_alert: float = 0.25            # PSI above this = the feature's distribution has clearly shifted
     min_features_drifted: int = 3      # data drift = at least this many monitored features shifted
-    data_window_hours: int = 168       # live window compared with the training reference
+    data_window_hours: int = 84        # live window; must match LIVE_WINDOW_HOURS in drift_agent (thresholds are calibrated on it)
     model_window_hours: int = 72       # recent resolved forecasts used for the model-drift check
     model_error_ratio: float = 1.5     # error worse than 1.5x the validation error = degraded
     min_targets_degraded: int = 3      # model drift = at least this many targets degraded

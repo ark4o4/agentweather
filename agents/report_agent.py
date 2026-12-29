@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 
 from agents.context import AgentContext
-from agents.curve import aqi_category, compass, latest_curve
+from agents.curve import aqi_category, compass, latest_curve, prevailing_wind_deg
 
 SYSTEM = ("You are a friendly local-news weather presenter in Florida. Use ONLY the numbers and alerts in the data "
           "you are given. Never invent figures. Plain text, no markdown, no emojis.")
@@ -17,7 +17,7 @@ def city_facts(curve: pd.DataFrame) -> dict | None:
          "rain_prob_max": curve["rain_probability"].max(), "rain_total_mm": curve["precipitation_mm"].sum(),
          "uv_max": curve["uv_index"].max(), "wind_max": curve["wind_speed_kmh"].max(),
          "humidity_mean": curve["humidity_pct"].mean(), "hours": len(curve)}
-    f["wind_from"] = compass(float(curve["wind_direction_deg"].mean())) if "wind_direction_deg" in curve else "n/a"
+    f["wind_from"] = compass(prevailing_wind_deg(curve)) if "wind_direction_deg" in curve else "n/a"
     f["aqi_category"] = aqi_category(f["aqi_max"])
     return f
 

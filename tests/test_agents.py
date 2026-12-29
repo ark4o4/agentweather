@@ -98,6 +98,13 @@ def test_state_store_appends_dedupes_and_parses_times(tmp_path):
     assert len(df) == 1 and df.iloc[0]["city"] == "Tampa" and str(df["first_seen"].dt.tz) == "UTC"
 
 
+def test_state_store_reads_times_written_in_two_styles(tmp_path):
+    s = StateStore(tmp_path)
+    s.write("alerts", pd.DataFrame([{"alert_id": "a", "peak_time": "2026-12-01 05:00:00+00:00"},
+                                    {"alert_id": "b", "peak_time": "2026-12-01T06:00:00+00:00"}]))
+    assert s.read("alerts")["peak_time"].notna().all()
+
+
 # ----------------------------------------------------------------------------- alert rules
 def curve(**cols):
     idx = pd.date_range("2026-12-20 01:00", periods=24, freq="h", tz="UTC")
@@ -257,6 +264,46 @@ def test_data_drift_detected_only_for_a_real_or_simulated_shift(feats):
     _, detected_sim, summary = data_drift(feats, champs, cfg, simulate=True)
     assert detected_sim and "shifted" in summary
     assert data_drift(feats, None, cfg, False)[1] is False                    # no reference -> never guesses
+
+
+def test_drift_thresholds_are_calibrated_on_normal_windows():
+    """Ordinary few-day weather swings must not count as drift; the demonstration still must."""
+    year = make_features(days=150, cities=("Miami",), seed=3)
+    ref = build_reference(year)
+    assert ref["temperature_c"]["psi_threshold"] > 0.25                        # a short window never matches the year
+    champs, false_alarms = {"drift_reference": ref}, 0
+    fresh = make_features(days=60, cities=("Miami",), seed=4)                  # same climate, unseen weather
+    ends = pd.date_range("2026-01-06", "2026-02-28", freq="4D", tz="UTC")
+    for end in ends:
+        live = fresh[fresh["timestamp"] <= end]
+        false_alarms += data_drift(live, champs, AgentConfig(), simulate=False)[1]
+        assert data_drift(live, champs, AgentConfig(), simulate=True)[1]
+    assert false_alarms <= 1
+
+
+def test_uncalibrated_reference_from_an_older_model_never_triggers_retraining(feats):
+    old = {k: {a: b for a, b in v.items() if a != "psi_threshold"} for k, v in build_reference(feats).items()}
+    rows, detected, why = data_drift(feats, {"drift_reference": old}, AgentConfig(), simulate=True)
+    assert rows == [] and not detected and "calibrated" in why
+
+
+def test_live_window_matches_the_calibration_window():
+    from agents.drift_agent import LIVE_WINDOW_HOURS
+    assert AgentConfig().data_window_hours == LIVE_WINDOW_HOURS
+
+
+def test_model_noise_does_not_add_up_to_rain_on_a_dry_day():
+    from agents.curve import make_rain_consistent
+    day = make_rain_consistent(curve(precipitation_mm=0.14, rain_probability=3))
+    assert day["precipitation_mm"].sum() == 0
+    assert make_rain_consistent(curve(precipitation_mm=0.14, rain_probability=60))["precipitation_mm"].sum() > 3
+    assert make_rain_consistent(curve(precipitation_mm=12, rain_probability=3))["precipitation_mm"].min() == 12
+
+
+def test_prevailing_wind_is_averaged_on_the_circle():
+    from agents.curve import compass, prevailing_wind_deg
+    rad = np.deg2rad([350, 10, 355, 5])
+    assert compass(prevailing_wind_deg(pd.DataFrame({"wind_dir_sin": np.sin(rad), "wind_dir_cos": np.cos(rad)}))) == "N"
 
 
 def _ledger_for(feats, error):

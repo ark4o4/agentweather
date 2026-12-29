@@ -9,7 +9,10 @@ from pathlib import Path
 
 import pandas as pd
 
+from features.schema import TARGET_BASE
+
 TABLES = {
+    "observations": ["timestamp", "city", *TARGET_BASE],      # what really happened, to score past forecasts
     "forecast_ledger": ["origin_time", "city", "target", "forecast_for", "value", "model_family", "issued_at", "run_id"],
     "alerts": ["alert_id", "city", "hazard", "level", "first_seen", "last_seen", "active", "peak_value",
                "peak_time", "threshold", "text", "text_source", "run_id"],
@@ -22,9 +25,10 @@ TABLES = {
     "runs": ["run_id", "started", "finished", "status", "as_of", "new_alerts", "active_alerts", "retrain",
              "report_written", "llm_calls", "llm_failures", "ledger_rows"],
 }
-KEYS = {"forecast_ledger": ["origin_time", "city", "target"], "alerts": ["alert_id"], "reports": ["report_id"],
+KEYS = {"observations": ["timestamp", "city"], "forecast_ledger": ["origin_time", "city", "target"], "alerts": ["alert_id"], "reports": ["report_id"],
         "runs": ["run_id"]}
-TIME_COLS = {"forecast_ledger": ["origin_time", "forecast_for", "issued_at"],
+TIME_COLS = {"observations": ["timestamp"],
+             "forecast_ledger": ["origin_time", "forecast_for", "issued_at"],
              "alerts": ["first_seen", "last_seen", "peak_time"], "reports": ["created_at"],
              "llm_calls": ["ts"], "failures": ["ts"], "drift_log": ["ts"], "decisions": ["ts"],
              "runs": ["started", "finished", "as_of"]}
@@ -44,7 +48,7 @@ class StateStore:
             return pd.DataFrame(columns=TABLES[table])
         df = pd.read_csv(p)
         for c in TIME_COLS.get(table, []):
-            df[c] = pd.to_datetime(df[c], utc=True, errors="coerce")
+            df[c] = pd.to_datetime(df[c], utc=True, errors="coerce", format="ISO8601")   # rows may mix "T" and " "
         return df
 
     def write(self, table: str, df: pd.DataFrame) -> None:

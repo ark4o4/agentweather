@@ -8,6 +8,8 @@ from features.schema import TARGET_BASE
 def forecast_node(state: dict, ctx: AgentContext) -> dict:
     features: pd.DataFrame = state["features"]
     as_of = features["timestamp"].max()
+    seen = features[["timestamp", "city", *TARGET_BASE]].dropna(subset=TARGET_BASE, how="all")
+    ctx.store.append("observations", seen, keep_days=ctx.cfg.state_keep_days)
     ledger = ctx.store.read("forecast_ledger")
     have = set(zip(ledger["city"], ledger["origin_time"])) if len(ledger) else set()
 
