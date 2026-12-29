@@ -147,3 +147,13 @@ def read_features(fs, start_time=None) -> pd.DataFrame:
     fg = fs.get_feature_group(FG_FEATURES[0], version=FG_FEATURES[1])
     df = fg.read() if start_time is None else fg.read(start_time=start_time)
     return df.sort_values(["city", "timestamp"]).reset_index(drop=True)
+
+
+def upsert_frame(fs, name: str, version: int, df: pd.DataFrame, primary_key: list[str], event_time: str,
+                 description: str) -> None:
+    """Create the group if needed (Hudi, no automatic statistics) and upsert `df` into it."""
+    fg = fs.get_or_create_feature_group(
+        name=name, version=version, description=description, primary_key=primary_key, event_time=event_time,
+        online_enabled=False, time_travel_format=TIME_TRAVEL, statistics_config={"enabled": False})
+    _disable_statistics(fg)
+    fg.insert(store_safe(df), wait=False)

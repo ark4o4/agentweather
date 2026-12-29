@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from agents.drift_agent import build_reference
 from features.backfill import run_backfill
 from features.schema import TARGET_BASE, TARGET_COLS
 from training.data import VAL_DAYS, eval_subset, load_csv, split_train_val
@@ -117,9 +118,13 @@ def run_training(df: pd.DataFrame, families: list[str], registry, quick: bool = 
         s = cur_summary[(cur_summary["target"] == target) & (cur_summary["model"] != "baseline")]
         champions[target] = s.sort_values("rmse").iloc[0]["model"]
     scores = {fam: round(model_score(cur_summary, fam), 4) for fam in families}
+    pooled = cur_summary.set_index(["model", "target"])
+    val_rmse = {t: float(pooled.loc[(champions[t], t), "rmse"]) for t in TARGET_BASE}
+    base_rmse = {t: float(pooled.loc[("baseline", t), "rmse"]) for t in TARGET_BASE}
     champ_doc = {"champions": champions, "scores": scores, "trained_at": datetime.now(timezone.utc).isoformat(),
                  "validation_window": [str(rows["timestamp"].min()), str(rows["timestamp"].max())],
-                 "families": families}
+                 "families": families, "validation_rmse": val_rmse, "baseline_rmse": base_rmse,
+                 "drift_reference": build_reference(train)}      # what the Drift Agent compares live data with
     registry.save_champions(champ_doc)
 
     _write_reports(report_dir, long_all, summary, cur_summary, decisions, champ_doc, cand.get("rf"))
