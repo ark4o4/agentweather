@@ -160,3 +160,13 @@ def test_feature_set_has_no_leakage_columns():
     assert not any(c in feats for c in TARGET_COLS)
     assert "wind_direction_deg" not in feats and "aqi_diff" not in feats
     assert {"hour_sin", "heat_index_c", "wind_dir_sin", "temperature_c_mean_24h"} <= set(feats)
+
+
+def test_implausible_hourly_rain_is_removed_logged_and_imputed():
+    df = make_raw(10)
+    df.loc[5, "precipitation_mm"] = 193.7           # the Orlando value seen in the real history
+    dq = DataQualityLog()
+    out = impute(df, dq)
+    assert out.loc[5, "precipitation_mm"] == 0.0 and bool(out.loc[5, "is_imputed"])
+    events = dq.to_frame()
+    assert ((events["column"] == "precipitation_mm") & events["issue"].str.contains("outside physical range")).any()

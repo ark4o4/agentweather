@@ -17,6 +17,12 @@ Duplicates are dropped (latest kept) and logged.
 Values outside physical bounds (for example humidity above 100 %, negative precipitation)
 are set to NaN and logged, then handled by imputation.
 
+**Real issue found in the data:** the one-year Open-Meteo history contains hourly rainfall values of up to
+194 mm (for example Orlando, 15 March, in the dry season). Five hours exceed 100 mm, which is not credible for a
+single hour and looks like a model artifact in the reanalysis feed. The bound for precipitation is therefore
+100 mm/h: such values are removed, logged to the data-quality log and imputed (forward-fill). The unmodified
+values remain in the `raw_observations` feature group.
+
 ## Imputation cascade (per city, per column)
 | Gap length | Method | Why |
 |---|---|---|

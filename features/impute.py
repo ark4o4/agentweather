@@ -21,7 +21,7 @@ SHORT_GAP = 3
 MAX_GAP = 24
 
 BOUNDS = {
-    "temperature_c": (-30, 55), "humidity_pct": (0, 100), "precipitation_mm": (0, 300),
+    "temperature_c": (-30, 55), "humidity_pct": (0, 100), "precipitation_mm": (0, 100),
     "rain_probability": (0, 100), "wind_speed_kmh": (0, 300), "wind_direction_deg": (0, 360),
     "uv_index": (0, 20), "aqi": (0, 500), "pm2_5": (0, 1000), "pm10": (0, 2000),
     "ozone": (0, 1000), "no2": (0, 1000), "dust": (0, 2000),
