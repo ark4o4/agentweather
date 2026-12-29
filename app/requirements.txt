@@ -1,0 +1,6 @@
+# Only what the dashboard needs. Streamlit Community Cloud installs this file (it sits next to the app),
+# not the big requirements.txt in the project root.
+streamlit>=1.50
+plotly>=6
+pandas>=2.2,<2.4
+numpy<2.5

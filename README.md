@@ -1,6 +1,6 @@
 # AgentWeather
 
-Automated 24-hour forecasts of weather and air quality for **Miami, Florida**,
+Automated 24-hour forecasts of weather and air quality for **Miami, Orlando and Tampa, Florida**,
 powered by a feature/training pipeline and a team of LangGraph agents.
 
 ## Metrics predicted
@@ -33,6 +33,17 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env   # add your keys
 ```
+
+## Dashboard
+```bash
+streamlit run app/streamlit_app.py
+```
+It reads only `state/` and `report/`, so it needs no API keys. `app/requirements.txt` is what
+Streamlit Community Cloud installs.
+
+## Drift detection
+A few days of weather never look like a whole year, so a fixed PSI limit raises false alarms. Training scores
+every 3.5-day window of its own history and uses the 99th percentile as each feature's limit.
 
 ## Status
 Work in progress. See commit history.
