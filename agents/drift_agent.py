@@ -1,0 +1,156 @@
+"""Drift Agent: watches the inputs (data drift) and the outputs (model drift), asks for retraining."""
+import numpy as np
+import pandas as pd
+
+from agents.context import AgentContext
+from features.schema import TARGET_BASE
+
+MONITORED = ["temperature_c", "humidity_pct", "wind_speed_kmh", "aqi", "pm2_5", "ozone", "heat_index_c"]
+
+
+def psi(interior_edges, ref_props, live, eps: float = 1e-4) -> float:
+    """Population Stability Index of live values against the reference bin proportions."""
+    live = np.asarray(live, float)
+    live = live[~np.isnan(live)]
+    if len(live) < 20:
+        return float("nan")
+    counts = np.bincount(np.digitize(live, interior_edges), minlength=len(interior_edges) + 1)
+    p = np.clip(counts / counts.sum(), eps, None)
+    q = np.clip(np.asarray(ref_props, float), eps, None)
+    return float(np.sum((p - q) * np.log(p / q)))
+
+
+def ks_vs_quantiles(quantiles, live) -> float:
+    """KS distance between live data and a reference described by its 1%..99% quantiles."""
+    live = np.sort(np.asarray(live, float)[~np.isnan(np.asarray(live, float))])
+    if len(live) < 20:
+        return float("nan")
+    grid = np.linspace(0.01, 0.99, len(quantiles))
+    return float(np.max(np.abs(np.searchsorted(live, quantiles, side="right") / len(live) - grid)))
+
+
+def build_reference(df: pd.DataFrame, days: int = 60) -> dict:
+    """Reference distributions of the monitored inputs, taken from the most recent training data."""
+    d = df[df["timestamp"] >= df["timestamp"].max() - pd.Timedelta(days=days)]
+    ref = {}
+    for col in MONITORED:
+        if col not in d:
+            continue
+        v = d[col].dropna().to_numpy(float)
+        interior = np.unique(np.quantile(v, np.linspace(0.1, 0.9, 9)))
+        props = np.bincount(np.digitize(v, interior), minlength=len(interior) + 1) / len(v)
+        ref[col] = {"edges": interior.tolist(), "props": props.tolist(),
+                    "quantiles": np.quantile(v, np.linspace(0.01, 0.99, 99)).tolist()}
+    return ref
+
+
+def _simulate(live: pd.DataFrame) -> pd.DataFrame:
+    s = live.copy()
+    s["temperature_c"] += 9
+    s["heat_index_c"] += 12
+    s["humidity_pct"] = (s["humidity_pct"] - 28).clip(lower=5)
+    s["aqi"] += 45
+    s["pm2_5"] += 25
+    return s
+
+
+def data_drift(features: pd.DataFrame, champions: dict | None, cfg, simulate: bool) -> tuple[list[dict], bool, str]:
+    reference = (champions or {}).get("drift_reference")
+    if not reference:
+        return [], False, "no drift reference stored with the champions yet"
+    live = features[features["timestamp"] >= features["timestamp"].max() - pd.Timedelta(hours=cfg.data_window_hours)]
+    if simulate:
+        live = _simulate(live)
+    rows, drifted = [], 0
+    for col, ref in reference.items():
+        if col not in live:
+            continue
+        score = psi(ref["edges"], ref["props"], live[col].to_numpy())
+        ks = ks_vs_quantiles(ref["quantiles"], live[col].to_numpy())
+        flag = bool(score > cfg.psi_alert) if not np.isnan(score) else False
+        drifted += flag
+        rows.append({"kind": "data", "name": col, "score": round(score, 4), "threshold": cfg.psi_alert,
+                     "drifted": flag, "detail": f"KS distance {ks:.3f}"})
+    detected = drifted >= cfg.min_features_drifted
+    return rows, detected, f"{drifted}/{len(rows)} monitored features shifted (need {cfg.min_features_drifted})"
+
+
+def model_drift(ledger: pd.DataFrame, features: pd.DataFrame, champions: dict | None, cfg) -> tuple[list[dict], bool, str]:
+    as_of = features["timestamp"].max()
+    d = ledger[(ledger["forecast_for"] <= as_of) &
+               (ledger["forecast_for"] > as_of - pd.Timedelta(hours=cfg.model_window_hours))]
+    if d.empty:
+        return [], False, "no resolved forecasts yet"
+    act = features.set_index(["city", "timestamp"])
+    rows, degraded, judged = [], 0, 0
+    val = (champions or {}).get("validation_rmse", {})
+    for t in TARGET_BASE:
+        dt = d[d["target"] == t]
+        if len(dt) < cfg.min_resolved_per_target or t not in features:
+            continue
+        actual = act[t].reindex(pd.MultiIndex.from_arrays([dt["city"], dt["forecast_for"]])).to_numpy()
+        naive = act[t].reindex(pd.MultiIndex.from_arrays([dt["city"], dt["origin_time"]])).to_numpy()
+        ok = ~(np.isnan(actual) | np.isnan(naive))
+        if ok.sum() < cfg.min_resolved_per_target:
+            continue
+        rmse_m = float(np.sqrt(np.mean((dt["value"].to_numpy()[ok] - actual[ok]) ** 2)))
+        rmse_n = float(np.sqrt(np.mean((naive[ok] - actual[ok]) ** 2)))
+        ref = val.get(t)
+        bad = rmse_m > rmse_n or (ref is not None and rmse_m > cfg.model_error_ratio * ref)
+        judged += 1
+        degraded += bool(bad)
+        rows.append({"kind": "model", "name": t, "score": round(rmse_m, 4),
+                     "threshold": round(min(rmse_n, cfg.model_error_ratio * ref) if ref else rmse_n, 4),
+                     "drifted": bool(bad),
+                     "detail": f"recent RMSE {rmse_m:.3f} | naive {rmse_n:.3f} | validation {ref if ref else 'n/a'}"})
+    if judged == 0:
+        return [], False, "not enough resolved forecasts to judge (the ledger needs about a day of runs)"
+    return rows, degraded >= cfg.min_targets_degraded, \
+        f"{degraded}/{judged} targets degraded (need {cfg.min_targets_degraded})"
+
+
+def drift_node(state: dict, ctx: AgentContext) -> dict:
+    now_s = pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds")
+    features, trace = state["features"], []
+    out_rows, reasons = [], []
+    for name, fn in (("data", lambda: data_drift(features, ctx.champions, ctx.cfg, ctx.simulate_drift)),
+                     ("model", lambda: model_drift(ctx.store.read("forecast_ledger"), features, ctx.champions, ctx.cfg))):
+        try:
+            rows, detected, summary = fn()
+        except Exception as exc:
+            ctx.fail("drift", f"{name}_drift_check", exc, "check skipped this run")
+            trace.append(ctx.decide("drift", f"{name} drift check failed", str(exc)))
+            continue
+        for r in rows:
+            out_rows.append({**r, "ts": now_s, "run_id": ctx.run_id, "action": "", "simulated": ctx.simulate_drift and name == "data"})
+        trace.append(ctx.decide("drift", f"{name} drift {'DETECTED' if detected else 'not detected'}", summary))
+        if detected:
+            reasons.append(f"{name} drift: {summary}")
+
+    retrain = bool(reasons)
+    cooldown = False
+    if retrain and not ctx.simulate_drift:
+        log = ctx.store.read("drift_log")
+        if len(log):
+            real = log[(log["kind"] == "action") & (log["action"] == "retrain_dispatched")]
+            if len(real) and (pd.Timestamp.now(tz="UTC") - real["ts"].max()) < pd.Timedelta(hours=ctx.cfg.retrain_cooldown_hours):
+                retrain, cooldown = False, True
+                trace.append(ctx.decide("drift", "retraining skipped (cooldown)",
+                                        f"a drift-triggered run happened within {ctx.cfg.retrain_cooldown_hours}h"))
+    if out_rows:
+        ctx.store.append("drift_log", out_rows, keep_days=ctx.cfg.state_keep_days)
+    return {"drift_reasons": reasons, "retrain_needed": retrain, "cooldown": cooldown, "trace": trace}
+
+
+def retrain_node(state: dict, ctx: AgentContext) -> dict:
+    reason = " | ".join(state.get("drift_reasons", [])) + (" [SIMULATED]" if ctx.simulate_drift else "")
+    res = ctx.dispatch(reason)
+    status = {"dispatched": "retrain_dispatched"}.get(res["status"], f"retrain_{res['status']}")
+    ctx.store.append("drift_log", [{"ts": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds"),
+                                    "run_id": ctx.run_id, "kind": "action", "name": "retraining", "score": None,
+                                    "threshold": None, "drifted": True, "action": status,
+                                    "simulated": ctx.simulate_drift, "detail": f"{reason} -> {res['detail']}"}],
+                     keep_days=ctx.cfg.state_keep_days)
+    if res["status"] == "failed":
+        ctx.fail("drift", "retrain_dispatch", res["detail"], "will retry on the next run")
+    return {"retrain": res, "trace": [ctx.decide("retrain", status, reason)]}
