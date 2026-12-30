@@ -2,7 +2,9 @@ name: hourly-feature-pipeline
 
 on:
   schedule:
-    - cron: "7 * * * *"      # every hour at minute 7 (avoids the busy top of the hour)
+    # Once an hour is the goal, but GitHub drops many scheduled runs. So there are four tries per hour,
+    # and the first step skips a try when this hour is already done.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:          # run by hand from the Actions tab
     inputs:
       simulate_drift:
@@ -16,6 +18,7 @@ concurrency:
 
 permissions:
   contents: write             # commit the agent state; send the 'drift-retrain' event
+  issues: write               # the Drift Agent alerts the team with an issue
 
 jobs:
   run:
@@ -23,14 +26,27 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main                 # a try that waited in the queue must see what the run before it saved
+      - name: Is this hour already done?
+        id: hour
+        if: github.event_name == 'schedule'
+        run: |
+          if grep -q ",ok,$(date -u '+%Y-%m-%d %H'):" state/runs.csv; then
+            echo "done=true" >> "$GITHUB_OUTPUT"
+            echo "This hour is already done, nothing to do."
+          fi
       - uses: actions/setup-python@v5
+        if: steps.hour.outputs.done != 'true'
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements-ci.txt
       - name: Install dependencies
+        if: steps.hour.outputs.done != 'true'
         run: pip install -r requirements-ci.txt
       - name: Features, Feature Store, then the four agents
+        if: steps.hour.outputs.done != 'true'
         env:
           HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
           HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT }}
@@ -41,7 +57,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python -m features.run_hourly --dispatch ${{ inputs.simulate_drift == true && '--simulate-drift' || '' }}
       - name: Commit the agent state (forecast ledger, alerts, reports, logs)
-        if: always()
+        if: always() && steps.hour.outputs.done != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

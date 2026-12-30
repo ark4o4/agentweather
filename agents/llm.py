@@ -34,6 +34,21 @@ def make_groq_client(api_key: str, timeout: float = 25.0):
     return Groq(api_key=api_key, timeout=timeout, max_retries=0)    # retries are handled here, with logging
 
 
+def record_missed_failures(store: StateStore) -> int:
+    """Failed calls that were retried successfully used to be in the call log only. Copy those into the failure log."""
+    calls, fails = store.read("llm_calls"), store.read("failures")
+    if calls.empty:
+        return 0
+    logged = set(fails.loc[fails["component"] == "llm", "run_id"].astype(str)) if len(fails) else set()
+    runs = calls["run_id"].astype(str)
+    missed = calls[(calls["status"] == "error") & ~runs.isin(logged)]
+    if len(missed):
+        rows = [{"ts": c["ts"], "run_id": c["run_id"], "agent": c["agent"], "component": "llm",
+                 "error": str(c["error"])[:500], "recovery": "tried again"} for c in missed.to_dict("records")]
+        store.append("failures", rows, keep_days=30)
+    return len(missed)
+
+
 class LLMClient:
     def __init__(self, store: StateStore, run_id: str, models: list[str], api_key: str | None = None, client=None,
                  max_retries: int = 2, breaker: int = 3, backoff: float = 1.5, sleep: Callable = time.sleep,
@@ -100,7 +115,10 @@ class LLMClient:
                                    prompt, None, last_error)
                     permanent = any(h in last_error.lower() for h in PERMANENT_HINTS)
                     if permanent or "grounding" in last_error or attempt == self.max_retries:
+                        if model != self.models[-1]:          # the last failure is logged with the fallback below
+                            self._fail(agent, last_error, "tried the next model")
                         break                       # next model in the chain
+                    self._fail(agent, last_error, "tried again")
                     self.sleep(self.backoff * (2 ** attempt))
         self.consecutive_failures += 1
         return self._fallback(agent, purpose, prompt, "all_models_failed", attempts,

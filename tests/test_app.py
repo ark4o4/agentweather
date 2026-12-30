@@ -69,9 +69,13 @@ def test_dashboard_renders_without_errors(state_dir, tmp_path, monkeypatch, empt
             pd.DataFrame([{"target": t, "model": "rf", "champion": "lstm", "city": "Miami", "forecast": 20.0,
                            "typical": 21.5, "origin_time": "2026-01-12T23:00:00+00:00", "input": "Rain", **extra}
                           for t in D.METRICS]).to_csv(tmp_path / f"{name}.csv", index=False)
+        pd.DataFrame([{"hazard": h, "hits": 1, "misses": 0, "false_alarms": 2, "quiet_days": 5, "precision": 0.33, "recall": 1.0,
+                       "first_day": "2026-11-15", "last_day": "2026-12-29"} for h in ("uv", "all")]).to_csv(tmp_path / "alert_quality.csv", index=False)
         monkeypatch.setattr(D, "REPORT_DIR", tmp_path)
+        monkeypatch.setattr(D.alert_quality, "__defaults__", (tmp_path,))
         monkeypatch.setattr(D.explanations, "__defaults__", (tmp_path,))
         at.run()
+        assert any("reliable" in h.value for h in at.subheader)
         assert not at.exception and any("The best model for this metric is LSTM" in m.value for m in at.markdown)
     text = " ".join(str(e.value) for e in [*at.info, *at.warning])
     assert ("No forecasts yet" in text) if empty else ("air quality" in text)

@@ -1,7 +1,6 @@
-"""LSTM forecaster implemented in NumPy (no deep-learning framework needed).
+"""LSTM forecaster (PyTorch).
 
-NumpyLSTM  : one LSTM layer + linear read-out, trained with backpropagation through time and Adam.
-             Its gradients are verified against finite differences in tests/test_training.py.
+TorchLSTM  : one LSTM layer and a linear read-out, trained with Adam and early stopping.
 LSTMModel  : turns the last `lookback` hours of every city into a sequence and predicts all nine
              24h-ahead targets at once (one pooled model, city one-hot appended to each time step).
 """
@@ -13,6 +12,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import torch
+from torch import nn
 
 from features.schema import TARGET_BASE
 from training.data import CityEncoder, to_datetime64
@@ -25,108 +26,71 @@ SEQ_FEATURES = ["temperature_c", "humidity_pct", "precipitation_mm", "rain_proba
                 "ozone", "heat_index_c", "hour_sin", "hour_cos"]
 
 
-def _sigmoid(x):
-    return 1.0 / (1.0 + np.exp(-np.clip(x, -30, 30)))
+class TorchLSTM(nn.Module):
+    """nn.LSTM over the input window, then a linear layer on the last hidden state."""
 
+    def __init__(self, n_in: int, hidden: int, n_out: int, seed: int = 0):
+        super().__init__()
+        torch.manual_seed(seed)
+        self.lstm = nn.LSTM(n_in, hidden, batch_first=True)
+        self.head = nn.Linear(hidden, n_out)
+        with torch.no_grad():                            # forget-gate bias 1: remember by default
+            for name, bias in (("bias_ih_l0", 1.0), ("bias_hh_l0", 0.0)):
+                b = getattr(self.lstm, name)
+                b.zero_()
+                b[hidden:2 * hidden] = bias
 
-class NumpyLSTM:
-    """Gate order in the weight matrix: input, forget, candidate, output."""
+    def forward(self, x):
+        out, _ = self.lstm(x)
+        return self.head(out[:, -1])
 
-    def __init__(self, n_in: int, hidden: int, n_out: int, seed: int = 0, dtype=np.float32):
-        rng = np.random.default_rng(seed)
-        k = 1.0 / np.sqrt(hidden)
-        self.n_in, self.hidden, self.n_out, self.dtype = n_in, hidden, n_out, dtype
-        b = np.zeros(4 * hidden)
-        b[hidden:2 * hidden] = 1.0                       # forget-gate bias: remember by default
-        self.p = {"W": rng.uniform(-k, k, (n_in + hidden, 4 * hidden)), "b": b,
-                  "Wy": rng.uniform(-k, k, (hidden, n_out)), "by": np.zeros(n_out)}
-        self.p = {k_: v.astype(dtype) for k_, v in self.p.items()}
+    def predict(self, X, batch: int = 4096) -> np.ndarray:
+        self.eval()
+        with torch.no_grad():
+            return np.vstack([self(torch.as_tensor(X[i:i + batch], dtype=torch.float32)).numpy()
+                              for i in range(0, len(X), batch)])
 
-    # ------------------------------------------------------------------ forward / backward
-    def forward(self, X, keep: bool = False):
-        N, T, F = X.shape
-        H, W, b = self.hidden, self.p["W"], self.p["b"]
-        h = np.zeros((N, H), self.dtype)
-        c = np.zeros((N, H), self.dtype)
-        cache = []
-        for t in range(T):
-            z_in = np.concatenate([X[:, t, :], h], axis=1)
-            z = z_in @ W + b
-            i, f = _sigmoid(z[:, :H]), _sigmoid(z[:, H:2 * H])
-            g, o = np.tanh(z[:, 2 * H:3 * H]), _sigmoid(z[:, 3 * H:])
-            c_new = f * c + i * g
-            tc = np.tanh(c_new)
-            if keep:
-                cache.append((z_in, i, f, g, o, c, tc))
-            h, c = o * tc, c_new
-        y = h @ self.p["Wy"] + self.p["by"]
-        return y, (cache, h)
+    def loss(self, X, Y) -> float:
+        return float(((self.predict(X) - Y) ** 2).mean())
 
-    def loss_and_grads(self, X, Y):
-        N, T, F = X.shape
-        H, W = self.hidden, self.p["W"]
-        y, (cache, hT) = self.forward(X, keep=True)
-        diff = y - Y
-        loss = float((diff ** 2).sum() / diff.size)
-        dy = (2.0 / diff.size) * diff
-        grads = {"Wy": hT.T @ dy, "by": dy.sum(0), "W": np.zeros_like(W), "b": np.zeros(4 * H, self.dtype)}
-        dh, dc = dy @ self.p["Wy"].T, np.zeros((N, H), self.dtype)
-        for t in range(T - 1, -1, -1):
-            z_in, i, f, g, o, c_prev, tc = cache[t]
-            do = dh * tc
-            dc = dc + dh * o * (1.0 - tc ** 2)
-            di, df, dg = dc * g, dc * c_prev, dc * i
-            dc = dc * f                                   # flows to the previous time step
-            dz = np.concatenate([di * i * (1 - i), df * f * (1 - f), dg * (1 - g ** 2), do * o * (1 - o)], axis=1)
-            grads["W"] += z_in.T @ dz
-            grads["b"] += dz.sum(0)
-            dh = (dz @ W.T)[:, F:]
-        return loss, grads
-
-    def predict(self, X, batch: int = 4096):
-        return np.vstack([self.forward(X[i:i + batch])[0] for i in range(0, len(X), batch)])
-
-    def loss(self, X, Y):
-        P = self.predict(X)
-        return float(((P - Y) ** 2).mean())
-
-    # ------------------------------------------------------------------ training
     def fit(self, X, Y, X_val=None, Y_val=None, epochs=25, batch=128, lr=4e-3, patience=4,
-            clip=5.0, weight_decay=1e-5, seed=0, verbose=False):
-        rng = np.random.default_rng(seed)
-        m = {k: np.zeros_like(v) for k, v in self.p.items()}
-        v = {k: np.zeros_like(x) for k, x in self.p.items()}
-        step, best, best_p, bad = 0, np.inf, None, 0
-        history = []
+            clip=5.0, weight_decay=1e-5, seed=0) -> list[float]:
+        """Adam on the mean squared error, gradient clipping, and early stopping on the hold-out loss."""
+        order = torch.Generator().manual_seed(seed)
+        optimiser = torch.optim.Adam(self.parameters(), lr=lr, weight_decay=weight_decay)
+        mse = nn.MSELoss()
+        X_t, Y_t = torch.as_tensor(X, dtype=torch.float32), torch.as_tensor(Y, dtype=torch.float32)
+        best, best_state, bad, history = np.inf, None, 0, []
         for epoch in range(epochs):
-            order = rng.permutation(len(X))
-            for s in range(0, len(X), batch):
-                idx = order[s:s + batch]
-                loss, grads = self.loss_and_grads(X[idx], Y[idx])
-                for k in ("W", "Wy"):
-                    grads[k] = grads[k] + weight_decay * self.p[k]
-                norm = np.sqrt(sum(float((g ** 2).sum()) for g in grads.values()))
-                scale = min(1.0, clip / (norm + 1e-12))
-                step += 1
-                for k in self.p:
-                    g = grads[k] * scale
-                    m[k] = 0.9 * m[k] + 0.1 * g
-                    v[k] = 0.999 * v[k] + 0.001 * g * g
-                    mh, vh = m[k] / (1 - 0.9 ** step), v[k] / (1 - 0.999 ** step)
-                    self.p[k] = (self.p[k] - lr * mh / (np.sqrt(vh) + 1e-8)).astype(self.dtype)
+            self.train()
+            for idx in torch.randperm(len(X_t), generator=order).split(batch):
+                optimiser.zero_grad()
+                mse(self(X_t[idx]), Y_t[idx]).backward()
+                nn.utils.clip_grad_norm_(self.parameters(), clip)
+                optimiser.step()
             val = self.loss(X_val, Y_val) if X_val is not None else self.loss(X[:2000], Y[:2000])
             history.append(val)
-            if verbose:
-                logger.info("epoch %d  val loss %.4f", epoch + 1, val)
             if val < best - 1e-5:
-                best, best_p, bad = val, copy.deepcopy(self.p), 0
+                best, best_state, bad = val, copy.deepcopy(self.state_dict()), 0
             else:
                 bad += 1
                 if bad >= patience:
                     break
-        if best_p is not None:
-            self.p = best_p
+        if best_state is not None:
+            self.load_state_dict(best_state)
         return history
+
+    def load_numpy_weights(self, w) -> None:
+        """Models registered before the move to PyTorch came from a hand-written NumPy LSTM. It used the same
+        equations and gate order, so its weights fit here exactly and those versions still load."""
+        n_in = self.lstm.input_size
+        with torch.no_grad():
+            self.lstm.weight_ih_l0.copy_(torch.as_tensor(w["W"][:n_in].T))
+            self.lstm.weight_hh_l0.copy_(torch.as_tensor(w["W"][n_in:].T))
+            self.lstm.bias_ih_l0.copy_(torch.as_tensor(w["b"]))
+            self.lstm.bias_hh_l0.zero_()
+            self.head.weight.copy_(torch.as_tensor(w["Wy"].T))
+            self.head.bias.copy_(torch.as_tensor(w["by"]))
 
 
 class LSTMModel(BaseModel):
@@ -182,7 +146,7 @@ class LSTMModel(BaseModel):
         cut = np.quantile(ts[keep].astype("int64"), 0.9)
         is_hold = keep & (ts.astype("int64") >= cut)
         is_fit = keep & ~is_hold
-        self.net = NumpyLSTM(X.shape[2], self.cfg["hidden"], len(TARGET_BASE), seed=self.cfg["seed"])
+        self.net = TorchLSTM(X.shape[2], self.cfg["hidden"], len(TARGET_BASE), seed=self.cfg["seed"])
         hist = self.net.fit(X[is_fit], Ys[is_fit], X[is_hold], Ys[is_hold], epochs=self.cfg["epochs"],
                             batch=self.cfg["batch"], lr=self.cfg["lr"], patience=self.cfg["patience"],
                             seed=self.cfg["seed"])
@@ -203,10 +167,10 @@ class LSTMModel(BaseModel):
     def save(self, directory):
         directory = Path(directory)
         directory.mkdir(parents=True, exist_ok=True)
-        np.savez_compressed(directory / "weights.npz", **self.net.p)
+        torch.save(self.net.state_dict(), directory / "weights.pt")
         meta = {"cfg": self.cfg, "cities": self.encoder.cities, "mu": self.mu.tolist(),
                 "sd": self.sd.tolist(), "y_mean": self.y_mean.tolist(), "y_std": self.y_std.tolist(),
-                "n_in": self.net.n_in}
+                "n_in": self.net.lstm.input_size}
         (directory / "lstm.json").write_text(json.dumps(meta))
 
     @classmethod
@@ -217,7 +181,10 @@ class LSTMModel(BaseModel):
         model.encoder = CityEncoder(meta["cities"])
         model.mu, model.sd = np.array(meta["mu"]), np.array(meta["sd"])
         model.y_mean, model.y_std = np.array(meta["y_mean"]), np.array(meta["y_std"])
-        model.net = NumpyLSTM(meta["n_in"], meta["cfg"]["hidden"], len(TARGET_BASE))
-        with np.load(directory / "weights.npz") as w:
-            model.net.p = {k: w[k] for k in w.files}
+        model.net = TorchLSTM(meta["n_in"], meta["cfg"]["hidden"], len(TARGET_BASE))
+        if (directory / "weights.pt").exists():
+            model.net.load_state_dict(torch.load(directory / "weights.pt", weights_only=True))
+        else:
+            with np.load(directory / "weights.npz") as w:
+                model.net.load_numpy_weights(w)
         return model

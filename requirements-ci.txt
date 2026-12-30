@@ -1,4 +1,6 @@
 # Lean dependency set for the GitHub Actions jobs.
+# The CPU build of PyTorch: the runners have no GPU and the default Linux build is several GB.
+--extra-index-url https://download.pytorch.org/whl/cpu
 pandas>=2.2,<2.4
 numpy<2.5
 requests
@@ -7,6 +9,7 @@ python-dotenv
 hopsworks[python]==5.2.*
 scikit-learn
 statsmodels
+torch
 joblib
 matplotlib
 langgraph

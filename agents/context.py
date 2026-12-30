@@ -15,6 +15,7 @@ class AgentContext:
     forecaster: object | None = None            # ChampionForecaster (or anything with .predict and .champions)
     champions: dict | None = None               # champions.json document (validation errors, drift reference)
     dispatch: Callable[[str], dict] = field(default=lambda reason: {"status": "dry_run", "detail": reason})
+    notify: Callable[[str, str], dict] = field(default=lambda title, body: {"status": "dry_run", "detail": title})
     simulate_drift: bool = False
     force_report: bool = False
 

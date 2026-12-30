@@ -41,7 +41,7 @@ def alert_node(state: dict, ctx: AgentContext) -> dict:
                 res = ctx.llm.generate("alert", f"{city}:{f.hazard}:{f.level}", SYSTEM, _prompt(city, f),
                                        fallback=lambda c=city, ff=f: template_alert(c, ff),
                                        validate=lambda t, c=city: c.lower() in t.lower() and len(t) < 1500,
-                                       max_tokens=700)
+                                       max_tokens=1200)
                 r = {"alert_id": alert_id, "city": city, "hazard": f.hazard, "level": f.level, "first_seen": stamp,
                      "last_seen": stamp, "active": True, "peak_value": f.value, "peak_time": f.time.isoformat(),
                      "threshold": f.threshold, "text": res.text, "text_source": "llm" if res.used_llm else "template",

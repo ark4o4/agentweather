@@ -5,6 +5,7 @@ python-dotenv
 pyyaml
 scikit-learn
 statsmodels
+torch
 hopsworks[python]==5.2.*
 langgraph
 langchain-core

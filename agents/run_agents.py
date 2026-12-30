@@ -6,9 +6,9 @@ import pandas as pd
 
 from agents.config import load_agent_config
 from agents.context import AgentContext
-from agents.dispatch import make_dispatcher
+from agents.dispatch import make_dispatcher, make_notifier
 from agents.graph import run_once
-from agents.llm import LLMClient
+from agents.llm import LLMClient, record_missed_failures
 from agents.state_store import StateStore
 
 logger = logging.getLogger(__name__)
@@ -20,10 +20,12 @@ def run_agents(features: pd.DataFrame, registry=None, state_dir: str = "state", 
     cfg = load_agent_config()
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
     store = StateStore(state_dir)
+    record_missed_failures(store)
     llm = LLMClient(store, run_id, cfg.llm_models, enabled=use_llm, max_retries=cfg.llm_max_retries,
                     breaker=cfg.llm_circuit_breaker, timeout=cfg.llm_timeout_s)
     ctx = AgentContext(store=store, llm=llm, cfg=cfg, run_id=run_id, forecaster=forecaster,
-                       dispatch=make_dispatcher(dispatch), simulate_drift=simulate_drift, force_report=force_report)
+                       dispatch=make_dispatcher(dispatch), notify=make_notifier(dispatch),
+                       simulate_drift=simulate_drift, force_report=force_report)
     if forecaster is None and registry is not None:
         try:
             from training.inference import ChampionForecaster

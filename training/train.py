@@ -135,6 +135,13 @@ def run_training(df: pd.DataFrame, families: list[str], registry, quick: bool = 
         logger.info("SHAP and LIME explanations written in %.0fs", time.time() - t0)
     except Exception as exc:
         logger.warning("Explanations skipped: %s: %s", type(exc).__name__, exc)
+    try:
+        from training.alert_quality import write_alert_quality
+        t0 = time.time()
+        q = write_alert_quality(in_use, champions, df, val, report_dir)
+        logger.info("Alert quality on the validation period (%.0fs):\n%s", time.time() - t0, q.to_string(index=False))
+    except Exception as exc:
+        logger.warning("Alert quality skipped: %s: %s", type(exc).__name__, exc)
     return {"summary": summary, "long": long_all, "decisions": decisions, "champions": champ_doc}
 
 

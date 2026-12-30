@@ -6,13 +6,14 @@ import pytest
 
 pytest.importorskip("sklearn")
 pytest.importorskip("statsmodels")
+pytest.importorskip("torch")
 
 from features.engineer import build_features  # noqa: E402
 from features.impute import impute  # noqa: E402
 from features.schema import TARGET_BASE, TARGET_COLS  # noqa: E402
 from training.data import eval_subset, split_train_val, targets_of  # noqa: E402
 from training.inference import ChampionForecaster  # noqa: E402
-from training.lstm import LSTMModel, NumpyLSTM  # noqa: E402
+from training.lstm import LSTMModel, TorchLSTM  # noqa: E402
 from training.metrics import baseline_predictions, evaluate, model_score, regression_metrics, summarize  # noqa: E402
 from training.models import ForestModel, RidgeModel, SarimaxModel  # noqa: E402
 from training.registry import HopsworksRegistry, LocalRegistry, model_name  # noqa: E402
@@ -73,30 +74,29 @@ def test_metrics_and_baseline_definition(df):
     assert {"ALL", "Miami", "Tampa"} == set(ev["city"])
 
 
-# ---------------------------------------------------------------- the hand-written LSTM
-def test_lstm_gradients_match_finite_differences():
+# ---------------------------------------------------------------- the LSTM
+def test_models_saved_before_the_move_to_pytorch_still_load_exactly():
+    """Forward pass of the old NumPy LSTM, written out, against the same weights loaded into PyTorch."""
     rng = np.random.default_rng(1)
-    net = NumpyLSTM(5, 7, 3, seed=2, dtype=np.float64)
-    X, Y = rng.normal(size=(6, 9, 5)), rng.normal(size=(6, 3))
-    _, grads = net.loss_and_grads(X, Y)
-    for name, p in net.p.items():
-        flat = p.reshape(-1)
-        for j in rng.choice(flat.size, size=min(10, flat.size), replace=False):
-            old, eps = flat[j], 1e-6
-            flat[j] = old + eps
-            lp = net.loss_and_grads(X, Y)[0]
-            flat[j] = old - eps
-            lm = net.loss_and_grads(X, Y)[0]
-            flat[j] = old
-            num, ana = (lp - lm) / (2 * eps), grads[name].reshape(-1)[j]
-            assert abs(num - ana) / max(1e-8, abs(num) + abs(ana)) < 1e-4, (name, j)
+    F, H, O = 5, 7, 3
+    w = {"W": rng.normal(size=(F + H, 4 * H)), "b": rng.normal(size=4 * H), "Wy": rng.normal(size=(H, O)), "by": rng.normal(size=O)}
+    X = rng.normal(size=(6, 9, F)).astype(np.float32)
+    h, c = np.zeros((6, H)), np.zeros((6, H))
+    for t in range(9):
+        z = np.concatenate([X[:, t], h], axis=1) @ w["W"] + w["b"]
+        i, f, o = (1 / (1 + np.exp(-z[:, k * H:(k + 1) * H])) for k in (0, 1, 3))
+        c = f * c + i * np.tanh(z[:, 2 * H:3 * H])
+        h = o * np.tanh(c)
+    net = TorchLSTM(F, H, O)
+    net.load_numpy_weights(w)
+    np.testing.assert_allclose(net.predict(X), h @ w["Wy"] + w["by"], atol=1e-5)
 
 
 def test_lstm_learns_a_simple_sequence_task():
     rng = np.random.default_rng(0)
     X = rng.normal(size=(400, 8, 2)).astype(np.float32)
     Y = X[:, :, 0].sum(axis=1, keepdims=True).astype(np.float32) / 3      # needs memory across time steps
-    net = NumpyLSTM(2, 16, 1, seed=1)
+    net = TorchLSTM(2, 16, 1, seed=1)
     before = net.loss(X, Y)
     net.fit(X, Y, epochs=25, batch=32, lr=1e-2, patience=25)
     assert net.loss(X, Y) < 0.35 * before
@@ -176,6 +176,29 @@ def test_champion_forecaster_uses_registered_models(df, tmp_path):
     rows = eval_subset(val).head(10)
     p = fc.predict(df, rows)
     assert list(p.columns) == TARGET_BASE and np.isfinite(p.to_numpy()).all()
+
+
+def test_alert_quality_counts_hits_misses_and_false_alarms(df):
+    from training.alert_quality import alert_quality
+    ts = pd.date_range("2026-01-05 05:00", periods=72, freq="h", tz="UTC") - pd.Timedelta(hours=24)   # 3 Florida days
+    calm = {"aqi": 40.0, "temperature_c": 20.0, "humidity_pct": 60.0, "uv_index": 2.0, "wind_speed_kmh": 10.0,
+            "precipitation_mm": 0.0, "rain_probability": 5.0, "wind_dir_sin": 0.0, "wind_dir_cos": 1.0}
+    preds = pd.DataFrame({t: calm[t] for t in TARGET_BASE}, index=range(72))
+    truth = preds.copy()
+    preds.loc[10, "aqi"], truth.loc[12, "aqi"] = 120.0, 130.0            # day 1: hit
+    truth.loc[30, "wind_speed_kmh"] = 50.0                              # day 2: miss
+    preds.loc[55, "uv_index"] = 9.0                                     # day 3: false alarm
+    rows = truth.rename(columns=dict(zip(TARGET_BASE, TARGET_COLS))).assign(city="Miami", timestamp=ts)
+    q = alert_quality(rows, preds).set_index("hazard")
+    assert q.loc["air_quality", "hits"] == 1 and q.loc["wind", "misses"] == 1 and q.loc["uv", "false_alarms"] == 1
+    assert q.loc["all", ["hits", "misses", "false_alarms", "quiet_days"]].tolist() == [1, 1, 1, 18]
+    assert q.loc["all", "precision"] == 0.5 and pd.isna(q.loc["cold", "recall"])
+
+
+def test_training_writes_alert_quality_with_every_family(df, tmp_path):
+    run_training(df, ["ridge", "rf", "sarimax", "lstm"], LocalRegistry(tmp_path / "reg"), quick=True, val_days=8, report_dir=tmp_path)
+    q = pd.read_csv(tmp_path / "alert_quality.csv")
+    assert q["hazard"].iloc[-1] == "all" and q[["hits", "misses", "false_alarms", "quiet_days"]].iloc[0].sum() >= 14
 
 
 # ---------------------------------------------------------------- Hopsworks wrapper (fake client)

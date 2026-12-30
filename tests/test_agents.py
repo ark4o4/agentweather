@@ -149,6 +149,17 @@ def test_llm_retries_a_transient_error_then_succeeds(tmp_path):
     ctx = make_ctx(tmp_path, client=client)
     r = ctx.llm.generate("report", "t", "s", "p", fallback=lambda: "FALLBACK")
     assert r.used_llm and r.attempts == 2 and client.calls == 2
+    fails = ctx.store.read("failures")                             # the failed call is in the failure log too
+    assert len(fails) == 1 and "timed out" in fails.iloc[0]["error"] and fails.iloc[0]["recovery"] == "tried again"
+
+
+def test_failed_calls_from_before_are_copied_to_the_failure_log_once(tmp_path):
+    from agents.llm import record_missed_failures
+    s = StateStore(tmp_path)
+    s.append("llm_calls", [{"ts": f"2026-12-29T12:03:{sec}+00:00", "run_id": "20261229T120252", "agent": "report", "status": status,
+                            "error": "empty"} for sec, status in ((26, "error"), (29, "error"), (33, "ok"))])
+    assert record_missed_failures(s) == 2 and record_missed_failures(s) == 0
+    assert len(s.read("failures")) == 2
 
 
 def test_llm_moves_to_the_next_model_when_one_is_retired(tmp_path):
@@ -164,7 +175,8 @@ def test_llm_total_failure_uses_the_template_and_logs_the_failure(tmp_path):
     r = ctx.llm.generate("report", "t", "s", "p", fallback=lambda: "TEMPLATE TEXT")
     assert not r.used_llm and r.text == "TEMPLATE TEXT" and r.status.startswith("fallback")
     fails = ctx.store.read("failures")
-    assert len(fails) == 1 and fails.iloc[0]["component"] == "llm" and "template" in fails.iloc[0]["recovery"]
+    assert len(fails) == r.attempts == 6                           # every failed call, not only the last one
+    assert (fails["component"] == "llm").all() and "template" in fails.iloc[-1]["recovery"]
     assert (ctx.store.read("llm_calls")["status"].str.startswith("error|fallback", na=False) | True).all()
 
 
@@ -350,13 +362,16 @@ def test_model_drift_needs_evidence_before_judging(feats):
 
 
 def test_simulated_drift_requests_retraining_and_respects_the_cooldown(tmp_path, feats):
-    sent = []
+    sent, told = [], []
     champs = {"drift_reference": build_reference(feats), "validation_rmse": {t: 1.0 for t in TARGET_BASE}}
     ctx = make_ctx(tmp_path, champions=champs, simulate_drift=True,
+                   notify=lambda title, body: told.append((title, body)) or {"status": "sent", "detail": "issue 1"},
                    dispatch=lambda why: sent.append(why) or {"status": "dispatched", "detail": "HTTP 204"})
     out = run_once(ctx, feats)
     assert out["retrain"]["status"] == "dispatched" and "[SIMULATED]" in sent[0]
     log = ctx.store.read("drift_log")
+    assert len(told) == 1 and told[0][0].startswith("[Simulated]") and "temperature_c" in told[0][1]
+    assert (log["action"] == "team_alert_sent").sum() == 1
     assert (log["kind"] == "data").any() and (log[log["kind"] == "action"]["simulated"].astype(str) == "True").all()
 
     # a REAL drift event: dispatched once, then the cooldown blocks the next run
@@ -375,6 +390,24 @@ def test_simulated_drift_requests_retraining_and_respects_the_cooldown(tmp_path,
     out2 = run_once(real, shifted)
     assert not out2.get("retrain") and any("cooldown" in t["decision"] for t in out2["trace"])
     assert len(sent) == 1
+
+
+def test_team_alert_opens_one_issue_then_comments_on_it(monkeypatch):
+    import agents.dispatch as d
+    monkeypatch.setenv("GITHUB_REPOSITORY", "me/repo")
+    monkeypatch.setenv("GITHUB_TOKEN", "t")
+    issues, posts = [], []
+    monkeypatch.setattr(d.requests, "get", lambda url, **kw: SimpleNamespace(status_code=200, json=lambda: issues))
+
+    def post(url, json, **kw):
+        posts.append((url, json))
+        return SimpleNamespace(status_code=201, json=lambda: {"html_url": "link"})
+    monkeypatch.setattr(d.requests, "post", post)
+    assert d.make_notifier(True)("Drift", "details") == {"status": "sent", "detail": "link"}
+    issues.append({"number": 7})
+    d.make_notifier(True)("Drift", "again")
+    assert posts[0][0].endswith("/issues") and posts[0][1]["labels"] == ["drift"] and posts[1][0].endswith("/issues/7/comments")
+    assert d.make_notifier(False)("Drift", "x")["status"] == "dry_run" and len(posts) == 2
 
 
 # ----------------------------------------------------------------------------- report agent

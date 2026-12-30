@@ -94,6 +94,12 @@ def latest_drift(state: dict) -> pd.DataFrame:
     return log if log.empty else log[log["run_id"] == log.groupby("kind")["run_id"].transform("last")]
 
 
+def alert_quality(report_dir: Path = REPORT_DIR) -> pd.DataFrame | None:
+    """How the alert rules did on the validation period (training/alert_quality.py), or None before the first run."""
+    path = report_dir / "alert_quality.csv"
+    return pd.read_csv(path) if path.exists() else None
+
+
 def explanations(report_dir: Path = REPORT_DIR) -> dict[str, pd.DataFrame] | None:
     """SHAP and LIME results written by training/explain.py, or None before the first run."""
     names = ("shap_importance", "shap_newest", "lime_newest")
@@ -104,4 +110,8 @@ def explanations(report_dir: Path = REPORT_DIR) -> dict[str, pd.DataFrame] | Non
 
 def retraining_events(state: dict) -> pd.DataFrame:
     log = state["drift_log"]
-    return log if log.empty else log[log["kind"] == "action"].sort_values("ts", ascending=False)
+    if log.empty:
+        return log
+    told = log[log["kind"] == "team_alert"].drop_duplicates("run_id", keep="last").set_index("run_id")["action"]
+    out = log[log["kind"] == "action"].sort_values("ts", ascending=False)
+    return out.assign(team_alert=out["run_id"].map(told))

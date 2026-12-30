@@ -80,7 +80,7 @@ def report_node(state: dict, ctx: AgentContext) -> dict:
     date = now.strftime("%A %d %B %Y")
     res = ctx.llm.generate("report", "daily_report", SYSTEM, _prompt(date, facts, alerts),
                            fallback=lambda: template_report(date, facts, alerts),
-                           validate=lambda t: all(c.lower() in t.lower() for c in facts), max_tokens=1100)
+                           validate=lambda t: all(c.lower() in t.lower() for c in facts), max_tokens=2000)
     stamp = pd.Timestamp.now(tz="UTC")
     ctx.store.append("reports", [{"report_id": f"{stamp:%Y%m%dT%H%M%S}", "created_at": stamp.isoformat(timespec="seconds"),
                                   "trigger": state.get("report_trigger", ""), "text": res.text,

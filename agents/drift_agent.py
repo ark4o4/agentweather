@@ -190,4 +190,26 @@ def retrain_node(state: dict, ctx: AgentContext) -> dict:
                      keep_days=ctx.cfg.state_keep_days)
     if res["status"] == "failed":
         ctx.fail("drift", "retrain_dispatch", res["detail"], "will retry on the next run")
-    return {"retrain": res, "trace": [ctx.decide("retrain", status, reason)]}
+    told = alert_team(ctx, reason, status)
+    return {"retrain": res, "trace": [ctx.decide("retrain", status, reason),
+                                      ctx.decide("retrain", f"team_alert_{told['status']}", told["detail"])]}
+
+
+def alert_team(ctx: AgentContext, reason: str, status: str) -> dict:
+    """Tell the people behind the project what drifted and what was done about it."""
+    log = ctx.store.read("drift_log")
+    over = log[(log["run_id"].astype(str) == str(ctx.run_id)) & log["kind"].isin(["data", "model"]) &
+               (log["drifted"].astype(str).str.lower() == "true")]
+    lines = [f"- {r['kind']} drift, `{r['name']}`: {r['score']:.3f} (limit {r['threshold']:.3f})" for _, r in over.iterrows()]
+    title = ("[Simulated] " if ctx.simulate_drift else "") + "Drift detected: extra training requested"
+    body = "\n".join([f"The Drift Agent found: {reason}", "", "Above their limit:", *lines, "",
+                      f"Action: {status.replace('_', ' ')}. Agent run: {ctx.run_id}."])
+    told = ctx.notify(title, body)
+    ctx.store.append("drift_log", [{"ts": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds"),
+                                    "run_id": ctx.run_id, "kind": "team_alert", "name": "github_issue",
+                                    "drifted": True, "action": f"team_alert_{told['status']}",
+                                    "simulated": ctx.simulate_drift, "detail": told["detail"]}],
+                     keep_days=ctx.cfg.state_keep_days)
+    if told["status"] == "failed":
+        ctx.fail("drift", "team_alert", told["detail"], "the event is still in the drift log and on the dashboard")
+    return told

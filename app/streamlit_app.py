@@ -48,6 +48,12 @@ def table(df: pd.DataFrame, **kw):
     st.dataframe(df, hide_index=True, **kw)
 
 
+def alert_rows(al: pd.DataFrame) -> pd.DataFrame:
+    return pd.DataFrame({"First seen": local(al["first_seen"]).dt.strftime(TIME), "City": al["city"],
+                         "Hazard": al["hazard"].str.replace("_", " "), "Level": al["level"],
+                         "Peak value": al["peak_value"].round(1)})
+
+
 state = load()
 as_of = D.as_of(state)
 st.title("AgentWeather Florida")
@@ -131,9 +137,17 @@ with tabs[1]:
         if len(al) > len(on):
             with st.expander(f"Past alerts ({len(al) - len(on)})"):
                 old = al[~D.is_true(al["active"])].sort_values("first_seen", ascending=False)
-                table(pd.DataFrame({"First seen": local(old["first_seen"]).dt.strftime(TIME), "City": old["city"],
-                                    "Hazard": old["hazard"].str.replace("_", " "), "Level": old["level"],
-                                    "Peak value": old["peak_value"].round(1)}))
+                table(alert_rows(old))
+
+    quality = D.alert_quality()
+    if quality is not None:
+        st.subheader("How reliable are the alerts?")
+        q = quality[(quality[["hits", "misses", "false_alarms"]].sum(axis=1) > 0) | (quality["hazard"] == "all")]
+        days = int(quality[["hits", "misses", "false_alarms", "quiet_days"]].iloc[0].sum())
+        st.caption(f"The same rules on {days} past city-days ({quality['first_day'].iloc[0]} to {quality['last_day'].iloc[0]}) "
+                   "that the models were not trained on. Hazards that neither happened nor were forecast are left out.")
+        table(pd.DataFrame({"Hazard": q["hazard"].str.replace("_", " ").str.capitalize(), "Correct alerts": q["hits"],
+                            "Missed": q["misses"], "False alarms": q["false_alarms"]}))
 
 # ------------------------------------------------------------------ accuracy
 with tabs[2]:
@@ -168,6 +182,16 @@ with tabs[3]:
         c[1].metric("Runs without a crash", f"{(runs['status'] == 'ok').mean() * 100:.0f}%")
         c[2].metric("Language model calls", int((calls["status"] == "ok").sum()), "successful", delta_color="off", delta_arrow="off")
         c[3].metric("Failures handled", len(fails))
+        st.subheader("Alerts")
+        al = state["alerts"]
+        if al.empty:
+            st.success("The Alert Agent has checked every run. No forecast has reached a hazard limit so far.")
+        else:
+            al = al.sort_values("first_seen", ascending=False)
+            t = alert_rows(al)
+            t.insert(0, "Status", ["Active" if x else "Ended" for x in D.is_true(al["active"])])
+            t["Written by"] = al["text_source"].map({"llm": "Language model", "template": "Backup template"})
+            table(t)
         st.subheader("What the agents decided")
         pick = st.selectbox("Run", runs["run_id"], width=360,
                             format_func=lambda r: f"{local(runs.set_index('run_id').loc[r, 'started']):{TIME}}")
@@ -217,6 +241,8 @@ with tabs[4]:
     else:
         what = {"retrain_dispatched": "Sent to GitHub", "retrain_dry_run": "Test run, not sent", "retrain_failed": "Failed to send"}
         table(pd.DataFrame({"Time": local(ev["ts"]).dt.strftime(TIME), "Result": ev["action"].map(lambda a: what.get(a, a)),
+                            "Team alert": ev["team_alert"].map({"team_alert_sent": "GitHub issue", "team_alert_failed": "Failed",
+                                                                "team_alert_dry_run": "Test run, not sent"}).fillna("None"),
                             "Simulated": ["Yes" if x else "No" for x in D.is_true(ev["simulated"])], "Reason": ev["detail"]}))
 
 # ------------------------------------------------------------------ models
@@ -235,6 +261,11 @@ with tabs[5]:
         w.index = [i if i == "Average" else D.nice(i) for i in w.index]
         w = w.rename(columns=D.MODEL_NAMES).rename_axis(None, axis=1)
         st.dataframe(w.style.format("{:.2f}").highlight_min(axis=1, props="background-color:#cce3fd;font-weight:600"))
+        with st.expander("All scores: RMSE, MAE and R²"):
+            a = pd.read_csv(cmp_path)
+            a["Metric"], a["Model"] = a["target"].map(D.nice), a["model"].map(lambda n: D.MODEL_NAMES.get(n, n))
+            table(a.rename(columns={"rmse": "RMSE", "mae": "MAE", "r2": "R²"})[["Metric", "Model", "RMSE", "MAE", "R²"]].sort_values(
+                ["Metric", "RMSE"]), column_config={k: st.column_config.NumberColumn(format="%.2f") for k in ("RMSE", "MAE", "R²")})
     ex = D.explanations()
     if ex is not None:
         st.subheader("Why did it forecast this?")

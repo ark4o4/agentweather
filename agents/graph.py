@@ -67,13 +67,12 @@ def run_once(ctx: AgentContext, features: pd.DataFrame) -> dict:
     except Exception as exc:                         # a crashed agent must still leave a trace
         ctx.fail("graph", "run", exc, "run aborted; state from earlier runs is untouched")
         final, status = {"trace": []}, f"error: {exc}"
-    llm_failures = len(ctx.store.session["failures"])
     ctx.store.append("runs", [{
         "run_id": ctx.run_id, "started": started.isoformat(timespec="seconds"),
         "finished": datetime.now(timezone.utc).isoformat(timespec="seconds"), "status": status,
         "as_of": str(final.get("as_of", "")), "new_alerts": len(final.get("new_alerts", [])),
         "active_alerts": len(final.get("active_alerts", [])), "retrain": (final.get("retrain") or {}).get("status", ""),
-        "report_written": bool(final.get("report_text")), "llm_calls": ctx.llm.calls, "llm_failures": llm_failures,
+        "report_written": bool(final.get("report_text")), "llm_calls": ctx.llm.calls, "llm_failures": ctx.llm.failures,
         "ledger_rows": final.get("n_forecasts", 0)}], keep_days=ctx.cfg.state_keep_days)
     final["status"] = status
     return final

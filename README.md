@@ -46,7 +46,8 @@ python -m training.train --csv data/backfill.csv --registry hopsworks           
 python -m features.run_hourly --registry hopsworks                              # features, then the four agents
 ```
 GitHub Actions does this on a schedule: `hourly.yml` runs the features and agents, `train.yml` trains daily and when
-the Drift Agent asks for it. GitHub can delay or skip scheduled runs, so each run fills in the hours that were missed.
+the Drift Agent asks for it. GitHub can delay or skip scheduled runs, so the hourly job
+tries four times an hour, skips an hour that is already done, and fills in the hours that were missed.
 
 ## Dashboard
 ```bash
@@ -58,6 +59,12 @@ Streamlit Community Cloud installs.
 ## Drift detection
 A few days of weather never look like a whole year, so a fixed PSI limit raises false alarms. Training scores
 every 3.5-day window of its own history and uses the 99th percentile as each feature's limit.
+
+When drift is found, the agent asks for an extra training run and alerts the team with a GitHub issue.
+
+## Alert quality
+After each training run the alert rules are replayed on the validation period, on the forecasts and on what really
+happened. The hits, misses and false alarms are in `report/alert_quality.csv` and on the dashboard.
 
 ## Explainability
 `python -m training.explain --csv data/backfill.csv --registry hopsworks` writes SHAP and LIME results to `report/`.
