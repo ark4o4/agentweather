@@ -24,3 +24,20 @@ ts,run_id,kind,name,score,threshold,drifted,action,simulated,detail
 2026-12-30 09:03:45+00:00,20261230T090315,model,wind_dir_sin,0.5516,0.438,True,,False,recent RMSE 0.552 | naive 0.438 | validation 0.6340253005755181
 2026-12-30 09:03:45+00:00,20261230T090315,model,wind_dir_cos,0.5215,0.6044,False,,False,recent RMSE 0.521 | naive 0.604 | validation 0.6095094043532694
 2026-12-30 09:03:45+00:00,20261230T090315,action,retraining,,,True,retrain_dispatched,False,model drift: 5/9 targets degraded (need 3) -> HTTP 204
+2026-12-30 09:30:24+00:00,20261230T093000,data,temperature_c,8.2686,6.3509,True,,True,KS distance 0.990
+2026-12-30 09:30:24+00:00,20261230T093000,data,humidity_pct,8.3318,1.9582,True,,True,KS distance 0.990
+2026-12-30 09:30:24+00:00,20261230T093000,data,wind_speed_kmh,0.3589,1.7012,False,,True,KS distance 0.108
+2026-12-30 09:30:24+00:00,20261230T093000,data,aqi,8.2811,5.9661,True,,True,KS distance 0.990
+2026-12-30 09:30:24+00:00,20261230T093000,data,pm2_5,8.2527,2.6265,True,,True,KS distance 0.990
+2026-12-30 09:30:24+00:00,20261230T093000,data,ozone,0.1239,3.3731,False,,True,KS distance 0.092
+2026-12-30 09:30:24+00:00,20261230T093000,data,heat_index_c,8.2827,6.351,True,,True,KS distance 0.990
+2026-12-30 09:30:24+00:00,20261230T093000,model,aqi,9.4918,10.462,False,,False,recent RMSE 9.492 | naive 14.040 | validation 6.974685882648893
+2026-12-30 09:30:24+00:00,20261230T093000,model,temperature_c,2.742,3.6311,False,,False,recent RMSE 2.742 | naive 2.466 | validation 3.6310803914190415
+2026-12-30 09:30:24+00:00,20261230T093000,model,precipitation_mm,0.1636,1.8436,False,,False,recent RMSE 0.164 | naive 0.000 | validation 1.8436327014105767
+2026-12-30 09:30:24+00:00,20261230T093000,model,rain_probability,1.1931,20.4277,False,,False,recent RMSE 1.193 | naive 0.218 | validation 20.42770169385185
+2026-12-30 09:30:24+00:00,20261230T093000,model,humidity_pct,11.903,13.0049,False,,False,recent RMSE 11.903 | naive 13.005 | validation 12.39933749714426
+2026-12-30 09:30:24+00:00,20261230T093000,model,uv_index,0.8442,0.8082,True,,False,recent RMSE 0.844 | naive 0.808 | validation 0.7684310065129709
+2026-12-30 09:30:24+00:00,20261230T093000,model,wind_speed_kmh,3.9057,5.1615,False,,False,recent RMSE 3.906 | naive 4.810 | validation 5.161487573015945
+2026-12-30 09:30:24+00:00,20261230T093000,model,wind_dir_sin,0.5516,0.6354,False,,False,recent RMSE 0.552 | naive 0.438 | validation 0.6354061901501468
+2026-12-30 09:30:24+00:00,20261230T093000,model,wind_dir_cos,0.5215,0.6126,False,,False,recent RMSE 0.521 | naive 0.604 | validation 0.6126250932182042
+2026-12-30 09:30:24+00:00,20261230T093000,action,retraining,,,True,retrain_dispatched,True,data drift: 5/7 monitored features shifted (need 3) [SIMULATED] -> HTTP 204
