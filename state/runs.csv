@@ -1,2 +1,3 @@
 run_id,started,finished,status,as_of,new_alerts,active_alerts,retrain,report_written,llm_calls,llm_failures,ledger_rows
 20261229T120252,2026-12-29 12:03:12+00:00,2026-12-29 12:03:33+00:00,ok,2026-12-29 12:00:00+00:00,0,0,dry_run,True,1,0,648
+20261230T090315,2026-12-30 09:03:37+00:00,2026-12-30 09:03:45+00:00,ok,2026-12-30 09:00:00+00:00,0,0,dispatched,False,0,0,567
