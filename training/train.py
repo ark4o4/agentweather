@@ -87,7 +87,7 @@ def run_training(df: pd.DataFrame, families: list[str], registry, quick: bool = 
     summary = summarize(long_all)
 
     # ---- promotion: replace the registered model only when the new one is better on THIS validation set
-    decisions, current_long, current_preds = [], [base_long], {}
+    decisions, current_long, current_preds, in_use = [], [base_long], {}, {}
     for fam in families:
         name, cand_score = model_name(fam), _score_of(long_all, fam)
         incumbent, _ = registry.load(name)
@@ -98,9 +98,9 @@ def run_training(df: pd.DataFrame, families: list[str], registry, quick: bool = 
         if incumbent is None or cand_score < inc_score - PROMOTE_MARGIN:
             per_target = summary[summary["model"] == fam].set_index("target")["rmse_ratio"].to_dict()
             version = registry.register(name, cand[fam], cand_score, per_target)
-            decision, use_preds = f"promoted to v{version}", cand_preds[fam]
+            decision, use_preds, in_use[fam] = f"promoted to v{version}", cand_preds[fam], cand[fam]
         else:
-            decision, use_preds = f"kept incumbent v{registry.latest_version(name)}", inc_preds
+            decision, use_preds, in_use[fam] = f"kept incumbent v{registry.latest_version(name)}", inc_preds, incumbent
         current_preds[fam] = use_preds
         current_long.append(evaluate(rows, use_preds, fam))
         decisions.append({"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "model": name,
@@ -128,6 +128,13 @@ def run_training(df: pd.DataFrame, families: list[str], registry, quick: bool = 
     registry.save_champions(champ_doc)
 
     _write_reports(report_dir, long_all, summary, cur_summary, decisions, champ_doc, cand.get("rf"))
+    try:                                        # explanations are a bonus: they may never break training
+        from training.explain import explain, newest_rows
+        t0 = time.time()
+        explain(in_use, champions, pooled["rmse"].to_dict(), train, val, newest_rows(df), report_dir)
+        logger.info("SHAP and LIME explanations written in %.0fs", time.time() - t0)
+    except Exception as exc:
+        logger.warning("Explanations skipped: %s: %s", type(exc).__name__, exc)
     return {"summary": summary, "long": long_all, "decisions": decisions, "champions": champ_doc}
 
 

@@ -11,3 +11,5 @@ joblib
 matplotlib
 langgraph
 groq
+shap
+lime

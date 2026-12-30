@@ -39,7 +39,8 @@ jobs:
           # one at a time: a single missing path would make git add nothing at all
           for f in report/model_comparison.md report/model_comparison.csv report/model_comparison_by_city.csv \
                    report/champions.json report/model_registry_log.csv report/rf_feature_importance.csv \
-                   report/figures/model_comparison.png; do
+                   report/figures/model_comparison.png report/shap_importance.csv \
+                   report/shap_newest.csv report/lime_newest.csv report/figures/shap_importance.png; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           git diff --cached --quiet && exit 0
