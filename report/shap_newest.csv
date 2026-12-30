@@ -215,114 +215,114 @@ aqi,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,40.14211,45.34452,Air quality in
 aqi,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,40.14211,45.34452,Rain,-0.05176
 aqi,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,40.14211,45.34452,Humidity,0.03591
 aqi,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,40.14211,45.34452,Day of week,0.03394
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Temperature,-8.15678
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Time of year,-1.64941
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Time of day,-1.33921
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Feels-like temperature,1.29601
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,UV index,-0.56075
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Wind direction,-0.2802
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,PM10,-0.25331
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Humidity,0.2271
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,City,0.19402
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,PM2.5,0.11865
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Air quality index,0.09556
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Wind speed,-0.08948
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Dust,0.07233
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Chance of rain,0.02779
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Rain,-0.02178
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,NO2,0.01727
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Day of week,0.00273
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Ozone,-0.00156
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Temperature,-13.8903
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Feels-like temperature,2.05263
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Time of year,-1.64941
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Time of day,-1.33921
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,PM10,-0.54304
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,UV index,-0.36131
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Air quality index,-0.25131
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,PM2.5,0.24422
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Wind speed,0.15458
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,City,-0.13011
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Wind direction,-0.09468
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Dust,0.07233
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Humidity,0.06461
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Chance of rain,0.0319
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,NO2,0.02891
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Rain,-0.02178
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Ozone,0.01026
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Day of week,0.00273
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Temperature,-14.05305
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Feels-like temperature,2.07336
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Time of year,-1.64941
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Time of day,-1.33921
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,PM10,-0.49036
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,UV index,-0.37207
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Wind speed,0.30238
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Wind direction,0.25105
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,PM2.5,0.21524
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Humidity,0.15658
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Air quality index,-0.15101
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,City,-0.07858
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Dust,0.07233
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Chance of rain,0.0319
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Rain,-0.02178
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Ozone,0.01373
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,NO2,0.00896
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Day of week,0.00273
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Temperature,-0.13629
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Chance of rain,-0.06428
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,UV index,0.05678
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Feels-like temperature,-0.05469
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Time of year,0.0416
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,City,0.02121
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,PM10,-0.01896
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Time of day,0.01661
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Humidity,0.01598
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Air quality index,0.00846
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Dust,0.00812
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Day of week,-0.00561
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,PM2.5,0.00529
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Wind direction,0.00455
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,NO2,0.00304
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Rain,0.00253
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Wind speed,0.00083
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Ozone,0.00034
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Temperature,-0.19891
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Feels-like temperature,-0.08661
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Chance of rain,-0.07378
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Time of year,0.0416
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,PM10,-0.04065
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Wind speed,0.03563
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Air quality index,0.02705
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,City,-0.02525
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Humidity,0.0207
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Time of day,0.01661
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,UV index,-0.01393
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,PM2.5,0.01089
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Dust,0.00812
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Day of week,-0.00561
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,NO2,0.00509
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Wind direction,0.00445
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Rain,0.00253
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Ozone,-0.00224
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Temperature,-0.20202
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Feels-like temperature,-0.08749
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Chance of rain,-0.07378
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Time of year,0.0416
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,PM10,-0.03671
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Air quality index,0.01986
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Time of day,0.01661
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,UV index,-0.01011
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,PM2.5,0.0096
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Dust,0.00812
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Day of week,-0.00561
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Wind direction,0.00318
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Ozone,-0.003
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Humidity,-0.00291
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Rain,0.00253
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Wind speed,0.00237
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,City,0.00178
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,NO2,0.00158
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Temperature,-8.15678
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Time of year,-1.64941
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Time of day,-1.33921
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Feels-like temperature,1.29601
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,UV index,-0.56075
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Wind direction,-0.2802
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,PM10,-0.25331
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Humidity,0.2271
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,City,0.19402
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,PM2.5,0.11865
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Air quality index,0.09556
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Wind speed,-0.08948
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Dust,0.07233
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Chance of rain,0.02779
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Rain,-0.02178
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,NO2,0.01727
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Day of week,0.00273
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,23.50215,Ozone,-0.00156
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Temperature,-13.8903
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Feels-like temperature,2.05263
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Time of year,-1.64941
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Time of day,-1.33921
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,PM10,-0.54304
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,UV index,-0.36131
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Air quality index,-0.25131
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,PM2.5,0.24422
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Wind speed,0.15458
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,City,-0.13011
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Wind direction,-0.09468
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Dust,0.07233
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Humidity,0.06461
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Chance of rain,0.0319
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,NO2,0.02891
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Rain,-0.02178
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Ozone,0.01026
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,23.50215,Day of week,0.00273
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Temperature,-14.05305
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Feels-like temperature,2.07336
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Time of year,-1.64941
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Time of day,-1.33921
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,PM10,-0.49036
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,UV index,-0.37207
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Wind speed,0.30238
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Wind direction,0.25105
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,PM2.5,0.21524
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Humidity,0.15658
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Air quality index,-0.15101
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,City,-0.07858
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Dust,0.07233
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Chance of rain,0.0319
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Rain,-0.02178
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Ozone,0.01373
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,NO2,0.00896
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,23.50215,Day of week,0.00273
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Temperature,-0.13629
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Chance of rain,-0.06428
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,UV index,0.05678
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Feels-like temperature,-0.05469
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Time of year,0.0416
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,City,0.02121
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,PM10,-0.01896
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Time of day,0.01661
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Humidity,0.01598
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Air quality index,0.00846
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Dust,0.00812
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Day of week,-0.00561
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,PM2.5,0.00529
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Wind direction,0.00455
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,NO2,0.00304
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Rain,0.00253
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Wind speed,0.00083
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.19001,Ozone,0.00034
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Temperature,-0.19891
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Feels-like temperature,-0.08661
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Chance of rain,-0.07378
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Time of year,0.0416
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,PM10,-0.04065
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Wind speed,0.03563
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Air quality index,0.02705
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,City,-0.02525
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Humidity,0.0207
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Time of day,0.01661
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,UV index,-0.01393
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,PM2.5,0.01089
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Dust,0.00812
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Day of week,-0.00561
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,NO2,0.00509
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Wind direction,0.00445
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Rain,0.00253
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.19001,Ozone,-0.00224
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Temperature,-0.20202
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Feels-like temperature,-0.08749
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Chance of rain,-0.07378
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Time of year,0.0416
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,PM10,-0.03671
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Air quality index,0.01986
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Time of day,0.01661
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,UV index,-0.01011
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,PM2.5,0.0096
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Dust,0.00812
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Day of week,-0.00561
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Wind direction,0.00318
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Ozone,-0.003
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Humidity,-0.00291
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Rain,0.00253
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,Wind speed,0.00237
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,City,0.00178
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.19001,NO2,0.00158
 humidity_pct,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,80.98393,73.65059,Time of day,6.5842
 humidity_pct,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,80.98393,73.65059,Humidity,2.87459
 humidity_pct,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,80.98393,73.65059,Feels-like temperature,-2.5236
@@ -431,57 +431,57 @@ wind_speed_kmh,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,4.5713,9.8121,Humidit
 wind_speed_kmh,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,4.5713,9.8121,Air quality index,-0.01296
 wind_speed_kmh,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,4.5713,9.8121,Rain,0.01152
 wind_speed_kmh,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,4.5713,9.8121,NO2,-0.01008
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Temperature,-0.37683
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Feels-like temperature,0.35209
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Wind direction,-0.19622
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,UV index,-0.11872
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Time of year,-0.11827
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,PM10,-0.06196
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Time of day,-0.03335
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,PM2.5,0.03189
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Wind speed,0.02962
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Humidity,0.01908
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Air quality index,0.01767
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Day of week,0.01665
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Dust,0.01524
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,City,0.00445
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Chance of rain,-0.0034
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Ozone,-0.00232
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,NO2,0.00134
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Rain,-0.00057
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Temperature,-0.6215
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Feels-like temperature,0.55765
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,PM10,-0.13283
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Time of year,-0.11827
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,UV index,-0.07371
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Wind direction,-0.0665
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,PM2.5,0.06564
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,City,-0.0468
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Wind speed,-0.04594
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Time of day,-0.03335
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Day of week,0.01665
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Ozone,0.01526
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Dust,0.01524
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Humidity,0.01178
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Air quality index,0.00426
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Chance of rain,-0.0039
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,NO2,0.00224
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Rain,-0.00057
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Temperature,-0.6285
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Feels-like temperature,0.56328
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Wind direction,0.17531
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,PM10,-0.11994
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Time of year,-0.11827
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,UV index,-0.07614
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Wind speed,-0.06975
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,PM2.5,0.05785
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,City,0.03941
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Time of day,-0.03335
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Humidity,0.03262
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Ozone,0.02043
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Day of week,0.01665
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Dust,0.01524
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Air quality index,0.00544
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Chance of rain,-0.0039
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,NO2,0.00069
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Rain,-0.00057
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Temperature,-0.37683
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Feels-like temperature,0.35209
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Wind direction,-0.19622
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,UV index,-0.11872
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Time of year,-0.11827
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,PM10,-0.06196
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Time of day,-0.03335
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,PM2.5,0.03189
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Wind speed,0.02962
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Humidity,0.01908
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Air quality index,0.01767
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Day of week,0.01665
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Dust,0.01524
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,City,0.00445
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Chance of rain,-0.0034
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Ozone,-0.00232
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,NO2,0.00134
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.17906,Rain,-0.00057
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Temperature,-0.6215
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Feels-like temperature,0.55765
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,PM10,-0.13283
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Time of year,-0.11827
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,UV index,-0.07371
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Wind direction,-0.0665
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,PM2.5,0.06564
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,City,-0.0468
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Wind speed,-0.04594
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Time of day,-0.03335
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Day of week,0.01665
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Ozone,0.01526
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Dust,0.01524
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Humidity,0.01178
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Air quality index,0.00426
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Chance of rain,-0.0039
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,NO2,0.00224
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.17906,Rain,-0.00057
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Temperature,-0.6285
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Feels-like temperature,0.56328
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Wind direction,0.17531
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,PM10,-0.11994
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Time of year,-0.11827
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,UV index,-0.07614
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Wind speed,-0.06975
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,PM2.5,0.05785
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,City,0.03941
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Time of day,-0.03335
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Humidity,0.03262
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Ozone,0.02043
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Day of week,0.01665
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Dust,0.01524
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Air quality index,0.00544
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Chance of rain,-0.0039
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,NO2,0.00069
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.17906,Rain,-0.00057

@@ -1,22 +1,22 @@
 {
   "champions": {
     "aqi": "ridge",
-    "temperature_c": "ridge",
-    "precipitation_mm": "lstm",
+    "temperature_c": "lstm",
+    "precipitation_mm": "sarimax",
     "rain_probability": "rf",
     "humidity_pct": "sarimax",
     "uv_index": "rf",
     "wind_speed_kmh": "ridge",
-    "wind_dir_sin": "lstm",
+    "wind_dir_sin": "ridge",
     "wind_dir_cos": "lstm"
   },
   "scores": {
     "ridge": 0.8156,
     "rf": 0.8348,
     "sarimax": 0.8649,
-    "lstm": 0.8571
+    "lstm": 0.8499
   },
-  "trained_at": "2026-12-30T09:34:36.991386+00:00",
+  "trained_at": "2026-12-30T10:24:28.226494+00:00",
   "validation_window": [
     "2026-11-14 12:00:00+00:00",
     "2026-12-29 06:00:00+00:00"
@@ -29,14 +29,14 @@
   ],
   "validation_rmse": {
     "aqi": 6.974685882648893,
-    "temperature_c": 3.6310803914190415,
-    "precipitation_mm": 1.8436327026636496,
+    "temperature_c": 3.5861321914054627,
+    "precipitation_mm": 1.8438589828942946,
     "rain_probability": 20.42770169385185,
     "humidity_pct": 12.399337497144261,
     "uv_index": 0.7684310065129708,
     "wind_speed_kmh": 5.161487573015945,
-    "wind_dir_sin": 0.6354061885016684,
-    "wind_dir_cos": 0.6126250922165206
+    "wind_dir_sin": 0.6388293115881439,
+    "wind_dir_cos": 0.6065442540776618
   },
   "baseline_rmse": {
     "aqi": 9.320851739704803,

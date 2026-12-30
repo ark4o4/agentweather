@@ -95,54 +95,54 @@ aqi,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,40.14211,0.33193,Time of year,mo
 aqi,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,40.14211,0.33193,Time of year,month_cos > 0.50,-2.42331
 aqi,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,40.14211,0.33193,PM10,pm10 <= 7.70,-1.73286
 aqi,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,40.14211,0.33193,Temperature,temperature_c_mean_6h <= 21.21,-1.72749
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,0.5803,Temperature,temperature_c <= 20.90,-5.68136
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,0.5803,Temperature,temperature_c_mean_3h <= 21.02,-3.6308
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,0.5803,Time of year,month_cos > 0.50,-2.47833
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,0.5803,Time of year,month > 9.00,2.37031
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,0.5803,Time of year,day_of_year > 245.00,-2.13581
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,0.5803,Temperature,temperature_c_mean_6h <= 21.21,-1.78214
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,0.5803,Temperature,temperature_c_mean_24h <= 21.76,1.69796
-temperature_c,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,13.2011,0.5803,Feels-like temperature,heat_index_c <= 20.90,1.3828
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,0.5912,Temperature,temperature_c <= 20.90,-5.93219
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,0.5912,Temperature,temperature_c_mean_3h <= 21.02,-3.60714
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,0.5912,Time of year,month_cos > 0.50,-2.78116
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,0.5912,Time of year,month > 9.00,2.31465
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,0.5912,Time of year,day_of_year > 245.00,-2.12763
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,0.5912,Temperature,temperature_c_mean_24h <= 21.76,1.83229
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,0.5912,Feels-like temperature,heat_index_c <= 20.90,1.59059
-temperature_c,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,7.88317,0.5912,Temperature,temperature_c_mean_6h <= 21.21,-1.57783
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,0.60142,Temperature,temperature_c <= 20.90,-5.9505
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,0.60142,Temperature,temperature_c_mean_3h <= 21.02,-3.42254
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,0.60142,Time of year,month_cos > 0.50,-2.6697
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,0.60142,Time of year,month > 9.00,2.35332
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,0.60142,Time of year,day_of_year > 245.00,-1.95137
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,0.60142,Temperature,temperature_c_mean_24h <= 21.76,1.81216
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,0.60142,Temperature,temperature_c_mean_6h <= 21.21,-1.64787
-temperature_c,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,8.47493,0.60142,Feels-like temperature,heat_index_c <= 20.90,1.1891
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.43477,Temperature,temperature_c <= 20.90,0.89366
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.43477,Temperature,temperature_c_mean_6h <= 21.21,-0.53177
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.43477,UV index,uv_index_mean_3h <= 0.00,0.44286
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.43477,Temperature,temperature_c_mean_3h <= 21.02,-0.42703
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.43477,UV index,uv_index_mean_6h <= 0.00,-0.34914
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.43477,Time of year,day_of_year > 245.00,0.33824
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.43477,Time of year,month > 9.00,-0.31983
-precipitation_mm,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,0.09553,0.43477,UV index,uv_index <= 0.00,-0.22777
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.422,Temperature,temperature_c <= 20.90,0.94543
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.422,Temperature,temperature_c_mean_6h <= 21.21,-0.45826
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.422,Temperature,temperature_c_mean_3h <= 21.02,-0.3941
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.422,UV index,uv_index_mean_3h <= 0.00,0.38589
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.422,Time of year,month > 9.00,-0.35321
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.422,Time of year,day_of_year > 245.00,0.32528
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.422,UV index,uv_index_mean_6h <= 0.00,-0.28867
-precipitation_mm,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.422,Rain,precipitation_mm <= 0.00,0.24892
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.45994,Temperature,temperature_c <= 20.90,0.95837
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.45994,Temperature,temperature_c_mean_6h <= 21.21,-0.48185
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.45994,Temperature,temperature_c_mean_3h <= 21.02,-0.43124
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.45994,UV index,uv_index_mean_3h <= 0.00,0.41787
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.45994,UV index,uv_index_mean_6h <= 0.00,-0.31821
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.45994,Time of year,day_of_year > 245.00,0.31093
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.45994,Time of year,month > 9.00,-0.29078
-precipitation_mm,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.45994,UV index,uv_index <= 0.00,-0.25624
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,0.5803,Temperature,temperature_c <= 20.90,-5.68136
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,0.5803,Temperature,temperature_c_mean_3h <= 21.02,-3.6308
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,0.5803,Time of year,month_cos > 0.50,-2.47833
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,0.5803,Time of year,month > 9.00,2.37031
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,0.5803,Time of year,day_of_year > 245.00,-2.13581
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,0.5803,Temperature,temperature_c_mean_6h <= 21.21,-1.78214
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,0.5803,Temperature,temperature_c_mean_24h <= 21.76,1.69796
+temperature_c,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,13.2011,0.5803,Feels-like temperature,heat_index_c <= 20.90,1.3828
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,0.5912,Temperature,temperature_c <= 20.90,-5.93219
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,0.5912,Temperature,temperature_c_mean_3h <= 21.02,-3.60714
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,0.5912,Time of year,month_cos > 0.50,-2.78116
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,0.5912,Time of year,month > 9.00,2.31465
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,0.5912,Time of year,day_of_year > 245.00,-2.12763
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,0.5912,Temperature,temperature_c_mean_24h <= 21.76,1.83229
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,0.5912,Feels-like temperature,heat_index_c <= 20.90,1.59059
+temperature_c,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,7.88317,0.5912,Temperature,temperature_c_mean_6h <= 21.21,-1.57783
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,0.60142,Temperature,temperature_c <= 20.90,-5.9505
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,0.60142,Temperature,temperature_c_mean_3h <= 21.02,-3.42254
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,0.60142,Time of year,month_cos > 0.50,-2.6697
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,0.60142,Time of year,month > 9.00,2.35332
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,0.60142,Time of year,day_of_year > 245.00,-1.95137
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,0.60142,Temperature,temperature_c_mean_24h <= 21.76,1.81216
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,0.60142,Temperature,temperature_c_mean_6h <= 21.21,-1.64787
+temperature_c,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,8.47493,0.60142,Feels-like temperature,heat_index_c <= 20.90,1.1891
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.43477,Temperature,temperature_c <= 20.90,0.89366
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.43477,Temperature,temperature_c_mean_6h <= 21.21,-0.53177
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.43477,UV index,uv_index_mean_3h <= 0.00,0.44286
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.43477,Temperature,temperature_c_mean_3h <= 21.02,-0.42703
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.43477,UV index,uv_index_mean_6h <= 0.00,-0.34914
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.43477,Time of year,day_of_year > 245.00,0.33824
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.43477,Time of year,month > 9.00,-0.31983
+precipitation_mm,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,0.09553,0.43477,UV index,uv_index <= 0.00,-0.22777
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.422,Temperature,temperature_c <= 20.90,0.94543
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.422,Temperature,temperature_c_mean_6h <= 21.21,-0.45826
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.422,Temperature,temperature_c_mean_3h <= 21.02,-0.3941
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.422,UV index,uv_index_mean_3h <= 0.00,0.38589
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.422,Time of year,month > 9.00,-0.35321
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.422,Time of year,day_of_year > 245.00,0.32528
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.422,UV index,uv_index_mean_6h <= 0.00,-0.28867
+precipitation_mm,ridge,sarimax,Orlando,2026-12-30T09:00:00+00:00,-0.0843,0.422,Rain,precipitation_mm <= 0.00,0.24892
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.45994,Temperature,temperature_c <= 20.90,0.95837
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.45994,Temperature,temperature_c_mean_6h <= 21.21,-0.48185
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.45994,Temperature,temperature_c_mean_3h <= 21.02,-0.43124
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.45994,UV index,uv_index_mean_3h <= 0.00,0.41787
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.45994,UV index,uv_index_mean_6h <= 0.00,-0.31821
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.45994,Time of year,day_of_year > 245.00,0.31093
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.45994,Time of year,month > 9.00,-0.29078
+precipitation_mm,ridge,sarimax,Tampa,2026-12-30T09:00:00+00:00,-0.12439,0.45994,UV index,uv_index <= 0.00,-0.25624
 humidity_pct,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,80.98393,0.22424,Temperature,temperature_c_mean_6h <= 21.21,-6.51966
 humidity_pct,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,80.98393,0.22424,Time of day,hour_cos <= -0.71,4.92197
 humidity_pct,ridge,sarimax,Miami,2026-12-30T09:00:00+00:00,80.98393,0.22424,Humidity,78.00 < humidity_pct <= 87.00,4.22086
@@ -191,27 +191,27 @@ wind_speed_kmh,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,4.5713,0.3595,Feels-l
 wind_speed_kmh,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,4.5713,0.3595,Temperature,temperature_c_mean_6h <= 21.21,-1.2518
 wind_speed_kmh,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,4.5713,0.3595,Temperature,temperature_c_diff_3h <= -1.80,-1.15055
 wind_speed_kmh,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,4.5713,0.3595,Dust,dust <= 0.00,1.0504
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.48704,Time of year,month > 9.00,0.9161
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.48704,Time of year,day_of_year > 245.00,-0.91514
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.48704,Wind direction,wind_dir_sin <= -0.47,-0.48397
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.48704,Feels-like temperature,heat_index_c <= 20.90,0.43163
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.48704,Temperature,temperature_c_mean_6h <= 21.21,-0.31201
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.48704,Wind direction,wind_dir_cos > 0.71,0.13425
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.48704,Dust,dust <= 0.00,0.13143
-wind_dir_sin,ridge,lstm,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.48704,Temperature,temperature_c <= 20.90,-0.12724
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.4738,Time of year,day_of_year > 245.00,-0.97705
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.4738,Time of year,month > 9.00,0.91379
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.4738,Feels-like temperature,heat_index_c <= 20.90,0.37944
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.4738,Temperature,temperature_c_mean_6h <= 21.21,-0.35261
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.4738,Air quality index,aqi_mean_6h <= 38.12,-0.18938
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.4738,PM10,pm10 <= 7.70,-0.17794
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.4738,Wind direction,wind_dir_cos > 0.71,0.15293
-wind_dir_sin,ridge,lstm,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.4738,Wind direction,-0.47 < wind_dir_sin <= 0.37,-0.13053
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.44366,Time of year,day_of_year > 245.00,-0.98273
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.44366,Time of year,month > 9.00,0.8427
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.44366,Feels-like temperature,heat_index_c <= 20.90,0.37808
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.44366,Temperature,temperature_c_mean_6h <= 21.21,-0.3696
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.44366,Wind direction,-0.47 < wind_dir_sin <= 0.37,-0.17115
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.44366,Wind direction,wind_dir_cos > 0.71,0.15057
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.44366,PM10,pm10 <= 7.70,-0.13177
-wind_dir_sin,ridge,lstm,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.44366,Air quality index,45.17 < aqi_mean_6h <= 51.67,0.10345
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.48704,Time of year,month > 9.00,0.9161
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.48704,Time of year,day_of_year > 245.00,-0.91514
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.48704,Wind direction,wind_dir_sin <= -0.47,-0.48397
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.48704,Feels-like temperature,heat_index_c <= 20.90,0.43163
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.48704,Temperature,temperature_c_mean_6h <= 21.21,-0.31201
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.48704,Wind direction,wind_dir_cos > 0.71,0.13425
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.48704,Dust,dust <= 0.00,0.13143
+wind_dir_sin,ridge,ridge,Miami,2026-12-30T09:00:00+00:00,-0.24455,0.48704,Temperature,temperature_c <= 20.90,-0.12724
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.4738,Time of year,day_of_year > 245.00,-0.97705
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.4738,Time of year,month > 9.00,0.91379
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.4738,Feels-like temperature,heat_index_c <= 20.90,0.37944
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.4738,Temperature,temperature_c_mean_6h <= 21.21,-0.35261
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.4738,Air quality index,aqi_mean_6h <= 38.12,-0.18938
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.4738,PM10,pm10 <= 7.70,-0.17794
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.4738,Wind direction,wind_dir_cos > 0.71,0.15293
+wind_dir_sin,ridge,ridge,Orlando,2026-12-30T09:00:00+00:00,-0.27559,0.4738,Wind direction,-0.47 < wind_dir_sin <= 0.37,-0.13053
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.44366,Time of year,day_of_year > 245.00,-0.98273
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.44366,Time of year,month > 9.00,0.8427
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.44366,Feels-like temperature,heat_index_c <= 20.90,0.37808
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.44366,Temperature,temperature_c_mean_6h <= 21.21,-0.3696
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.44366,Wind direction,-0.47 < wind_dir_sin <= 0.37,-0.17115
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.44366,Wind direction,wind_dir_cos > 0.71,0.15057
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.44366,PM10,pm10 <= 7.70,-0.13177
+wind_dir_sin,ridge,ridge,Tampa,2026-12-30T09:00:00+00:00,0.05556,0.44366,Air quality index,45.17 < aqi_mean_6h <= 51.67,0.10345
