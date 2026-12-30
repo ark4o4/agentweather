@@ -1,163 +1,163 @@
 target,model,champion,input,mean_abs_shap
-rain_probability,rf,rf,Temperature,2.04356
-rain_probability,rf,rf,Chance of rain,1.55993
-rain_probability,rf,rf,Time of year,1.02884
-rain_probability,rf,rf,UV index,0.84579
-rain_probability,rf,rf,Wind speed,0.79904
-rain_probability,rf,rf,Feels-like temperature,0.78473
-rain_probability,rf,rf,Wind direction,0.45997
-rain_probability,rf,rf,Time of day,0.43073
-rain_probability,rf,rf,Humidity,0.39991
-rain_probability,rf,rf,Air quality index,0.37694
-rain_probability,rf,rf,PM2.5,0.30041
-rain_probability,rf,rf,Day of week,0.23018
-rain_probability,rf,rf,Ozone,0.16023
-rain_probability,rf,rf,Rain,0.08266
-rain_probability,rf,rf,PM10,0.08238
-rain_probability,rf,rf,City,0.07555
-rain_probability,rf,rf,NO2,0.05332
-rain_probability,rf,rf,Dust,0.01249
-uv_index,rf,rf,UV index,1.04812
-uv_index,rf,rf,Time of day,0.60117
-uv_index,rf,rf,Time of year,0.08689
-uv_index,rf,rf,Temperature,0.06195
-uv_index,rf,rf,Wind speed,0.03579
-uv_index,rf,rf,Feels-like temperature,0.03444
-uv_index,rf,rf,Humidity,0.01315
-uv_index,rf,rf,Wind direction,0.01175
-uv_index,rf,rf,Ozone,0.01169
-uv_index,rf,rf,Air quality index,0.00888
-uv_index,rf,rf,City,0.00849
-uv_index,rf,rf,Chance of rain,0.00725
-uv_index,rf,rf,NO2,0.00669
-uv_index,rf,rf,PM2.5,0.00644
-uv_index,rf,rf,PM10,0.0029
-uv_index,rf,rf,Day of week,0.00196
-uv_index,rf,rf,Rain,0.00175
-uv_index,rf,rf,Dust,0.0015
-wind_dir_cos,rf,lstm,Time of year,0.13097
-wind_dir_cos,rf,lstm,Wind direction,0.08061
-wind_dir_cos,rf,lstm,Temperature,0.0616
-wind_dir_cos,rf,lstm,Wind speed,0.06039
-wind_dir_cos,rf,lstm,UV index,0.05567
-wind_dir_cos,rf,lstm,Feels-like temperature,0.02414
-wind_dir_cos,rf,lstm,Time of day,0.01972
-wind_dir_cos,rf,lstm,Humidity,0.01565
-wind_dir_cos,rf,lstm,City,0.01149
-wind_dir_cos,rf,lstm,Chance of rain,0.01059
-wind_dir_cos,rf,lstm,Air quality index,0.00869
-wind_dir_cos,rf,lstm,NO2,0.00758
-wind_dir_cos,rf,lstm,PM10,0.00708
-wind_dir_cos,rf,lstm,Ozone,0.00593
-wind_dir_cos,rf,lstm,PM2.5,0.00505
-wind_dir_cos,rf,lstm,Day of week,0.00409
-wind_dir_cos,rf,lstm,Dust,0.00185
-wind_dir_cos,rf,lstm,Rain,0.0013
-aqi,ridge,ridge,PM2.5,2.23733
-aqi,ridge,ridge,Time of year,2.08294
-aqi,ridge,ridge,Air quality index,2.0029
-aqi,ridge,ridge,Ozone,1.2511
-aqi,ridge,ridge,Temperature,0.94801
-aqi,ridge,ridge,Wind direction,0.9303
-aqi,ridge,ridge,PM10,0.86931
-aqi,ridge,ridge,City,0.58913
-aqi,ridge,ridge,Chance of rain,0.57741
-aqi,ridge,ridge,UV index,0.4766
-aqi,ridge,ridge,Wind speed,0.45191
-aqi,ridge,ridge,NO2,0.42086
-aqi,ridge,ridge,Time of day,0.40037
-aqi,ridge,ridge,Humidity,0.21406
-aqi,ridge,ridge,Feels-like temperature,0.20437
-aqi,ridge,ridge,Dust,0.14401
-aqi,ridge,ridge,Rain,0.12288
-aqi,ridge,ridge,Day of week,0.0546
-temperature_c,ridge,ridge,Temperature,3.52733
-temperature_c,ridge,ridge,Time of year,1.50988
-temperature_c,ridge,ridge,Time of day,0.92222
-temperature_c,ridge,ridge,Feels-like temperature,0.62849
-temperature_c,ridge,ridge,UV index,0.43934
-temperature_c,ridge,ridge,Wind speed,0.36994
-temperature_c,ridge,ridge,Wind direction,0.36101
-temperature_c,ridge,ridge,Humidity,0.32578
-temperature_c,ridge,ridge,PM10,0.29662
-temperature_c,ridge,ridge,PM2.5,0.15446
-temperature_c,ridge,ridge,City,0.13387
-temperature_c,ridge,ridge,Air quality index,0.11155
-temperature_c,ridge,ridge,Dust,0.10253
-temperature_c,ridge,ridge,NO2,0.0675
-temperature_c,ridge,ridge,Chance of rain,0.05053
-temperature_c,ridge,ridge,Rain,0.03407
-temperature_c,ridge,ridge,Ozone,0.0114
-temperature_c,ridge,ridge,Day of week,0.0044
-precipitation_mm,ridge,lstm,Chance of rain,0.11689
-precipitation_mm,ridge,lstm,Temperature,0.07022
-precipitation_mm,ridge,lstm,UV index,0.06644
-precipitation_mm,ridge,lstm,Humidity,0.0362
-precipitation_mm,ridge,lstm,Time of year,0.02713
-precipitation_mm,ridge,lstm,Feels-like temperature,0.02652
-precipitation_mm,ridge,lstm,Wind speed,0.02376
-precipitation_mm,ridge,lstm,PM10,0.02221
-precipitation_mm,ridge,lstm,City,0.01601
-precipitation_mm,ridge,lstm,Time of day,0.01349
-precipitation_mm,ridge,lstm,NO2,0.01188
-precipitation_mm,ridge,lstm,Dust,0.0115
-precipitation_mm,ridge,lstm,Air quality index,0.01144
-precipitation_mm,ridge,lstm,Rain,0.00907
-precipitation_mm,ridge,lstm,Day of week,0.00902
-precipitation_mm,ridge,lstm,PM2.5,0.00689
-precipitation_mm,ridge,lstm,Wind direction,0.00275
-precipitation_mm,ridge,lstm,Ozone,0.00249
-humidity_pct,ridge,sarimax,Humidity,5.81051
-humidity_pct,ridge,sarimax,Time of day,4.35928
-humidity_pct,ridge,sarimax,UV index,1.92387
-humidity_pct,ridge,sarimax,PM2.5,1.64027
-humidity_pct,ridge,sarimax,City,1.52833
-humidity_pct,ridge,sarimax,PM10,1.51766
-humidity_pct,ridge,sarimax,Feels-like temperature,1.2238
-humidity_pct,ridge,sarimax,Wind direction,1.12272
-humidity_pct,ridge,sarimax,Temperature,1.00196
-humidity_pct,ridge,sarimax,Wind speed,0.81558
-humidity_pct,ridge,sarimax,Ozone,0.70108
-humidity_pct,ridge,sarimax,Dust,0.56923
-humidity_pct,ridge,sarimax,NO2,0.41676
-humidity_pct,ridge,sarimax,Time of year,0.34758
-humidity_pct,ridge,sarimax,Air quality index,0.23009
-humidity_pct,ridge,sarimax,Chance of rain,0.21301
-humidity_pct,ridge,sarimax,Day of week,0.17319
-humidity_pct,ridge,sarimax,Rain,0.09894
-wind_speed_kmh,ridge,ridge,Wind speed,1.78005
-wind_speed_kmh,ridge,ridge,Temperature,1.07976
-wind_speed_kmh,ridge,ridge,PM10,0.81703
-wind_speed_kmh,ridge,ridge,Feels-like temperature,0.65886
-wind_speed_kmh,ridge,ridge,Time of day,0.56656
-wind_speed_kmh,ridge,ridge,PM2.5,0.53956
-wind_speed_kmh,ridge,ridge,Chance of rain,0.34974
-wind_speed_kmh,ridge,ridge,City,0.33363
-wind_speed_kmh,ridge,ridge,UV index,0.25995
-wind_speed_kmh,ridge,ridge,Dust,0.25018
-wind_speed_kmh,ridge,ridge,Humidity,0.24112
-wind_speed_kmh,ridge,ridge,Time of year,0.18303
-wind_speed_kmh,ridge,ridge,Ozone,0.18052
-wind_speed_kmh,ridge,ridge,Air quality index,0.1292
-wind_speed_kmh,ridge,ridge,Day of week,0.11531
-wind_speed_kmh,ridge,ridge,NO2,0.07594
-wind_speed_kmh,ridge,ridge,Wind direction,0.06226
-wind_speed_kmh,ridge,ridge,Rain,0.02176
-wind_dir_sin,ridge,lstm,Wind direction,0.25245
-wind_dir_sin,ridge,lstm,Feels-like temperature,0.17075
-wind_dir_sin,ridge,lstm,Temperature,0.16306
-wind_dir_sin,ridge,lstm,UV index,0.08608
-wind_dir_sin,ridge,lstm,Wind speed,0.07677
-wind_dir_sin,ridge,lstm,PM10,0.07255
-wind_dir_sin,ridge,lstm,Time of year,0.04969
-wind_dir_sin,ridge,lstm,Humidity,0.04956
-wind_dir_sin,ridge,lstm,PM2.5,0.04151
-wind_dir_sin,ridge,lstm,City,0.03033
-wind_dir_sin,ridge,lstm,Day of week,0.02678
-wind_dir_sin,ridge,lstm,Dust,0.02161
-wind_dir_sin,ridge,lstm,Time of day,0.02139
-wind_dir_sin,ridge,lstm,Ozone,0.01696
-wind_dir_sin,ridge,lstm,Air quality index,0.01634
-wind_dir_sin,ridge,lstm,Chance of rain,0.00618
-wind_dir_sin,ridge,lstm,NO2,0.00522
-wind_dir_sin,ridge,lstm,Rain,0.00387
+rain_probability,rf,rf,Temperature,2.19041
+rain_probability,rf,rf,Chance of rain,1.38969
+rain_probability,rf,rf,Feels-like temperature,0.83505
+rain_probability,rf,rf,Time of year,0.83095
+rain_probability,rf,rf,UV index,0.79808
+rain_probability,rf,rf,Wind speed,0.72188
+rain_probability,rf,rf,Wind direction,0.46375
+rain_probability,rf,rf,Humidity,0.42743
+rain_probability,rf,rf,Time of day,0.41895
+rain_probability,rf,rf,Air quality index,0.34238
+rain_probability,rf,rf,PM2.5,0.21228
+rain_probability,rf,rf,Day of week,0.20074
+rain_probability,rf,rf,Ozone,0.15262
+rain_probability,rf,rf,Rain,0.08586
+rain_probability,rf,rf,City,0.08256
+rain_probability,rf,rf,PM10,0.07346
+rain_probability,rf,rf,NO2,0.05062
+rain_probability,rf,rf,Dust,0.01004
+uv_index,rf,rf,UV index,1.02036
+uv_index,rf,rf,Time of day,0.64771
+uv_index,rf,rf,Time of year,0.09094
+uv_index,rf,rf,Temperature,0.06403
+uv_index,rf,rf,Wind speed,0.04382
+uv_index,rf,rf,Feels-like temperature,0.0366
+uv_index,rf,rf,Humidity,0.01455
+uv_index,rf,rf,Wind direction,0.01455
+uv_index,rf,rf,Ozone,0.0114
+uv_index,rf,rf,Air quality index,0.00959
+uv_index,rf,rf,City,0.00864
+uv_index,rf,rf,NO2,0.00752
+uv_index,rf,rf,Chance of rain,0.00653
+uv_index,rf,rf,PM2.5,0.00578
+uv_index,rf,rf,Day of week,0.00255
+uv_index,rf,rf,PM10,0.00245
+uv_index,rf,rf,Rain,0.00185
+uv_index,rf,rf,Dust,0.00139
+wind_dir_cos,rf,lstm,Time of year,0.12534
+wind_dir_cos,rf,lstm,Wind direction,0.08449
+wind_dir_cos,rf,lstm,Temperature,0.06798
+wind_dir_cos,rf,lstm,Wind speed,0.06143
+wind_dir_cos,rf,lstm,UV index,0.05483
+wind_dir_cos,rf,lstm,Feels-like temperature,0.02589
+wind_dir_cos,rf,lstm,Time of day,0.01928
+wind_dir_cos,rf,lstm,Humidity,0.01458
+wind_dir_cos,rf,lstm,City,0.01137
+wind_dir_cos,rf,lstm,Chance of rain,0.0098
+wind_dir_cos,rf,lstm,Air quality index,0.00761
+wind_dir_cos,rf,lstm,NO2,0.00738
+wind_dir_cos,rf,lstm,PM10,0.00725
+wind_dir_cos,rf,lstm,Ozone,0.00634
+wind_dir_cos,rf,lstm,PM2.5,0.00493
+wind_dir_cos,rf,lstm,Day of week,0.00451
+wind_dir_cos,rf,lstm,Dust,0.00168
+wind_dir_cos,rf,lstm,Rain,0.00111
+aqi,ridge,ridge,Air quality index,2.11706
+aqi,ridge,ridge,PM2.5,2.02227
+aqi,ridge,ridge,Time of year,1.75739
+aqi,ridge,ridge,Ozone,1.27918
+aqi,ridge,ridge,Temperature,0.95222
+aqi,ridge,ridge,Wind direction,0.85516
+aqi,ridge,ridge,PM10,0.81492
+aqi,ridge,ridge,City,0.5936
+aqi,ridge,ridge,UV index,0.48471
+aqi,ridge,ridge,Chance of rain,0.48295
+aqi,ridge,ridge,Wind speed,0.46202
+aqi,ridge,ridge,Time of day,0.40174
+aqi,ridge,ridge,NO2,0.39268
+aqi,ridge,ridge,Humidity,0.22581
+aqi,ridge,ridge,Feels-like temperature,0.19321
+aqi,ridge,ridge,Rain,0.1065
+aqi,ridge,ridge,Dust,0.1012
+aqi,ridge,ridge,Day of week,0.05588
+temperature_c,ridge,ridge,Temperature,3.51995
+temperature_c,ridge,ridge,Time of year,1.30243
+temperature_c,ridge,ridge,Time of day,0.91689
+temperature_c,ridge,ridge,Feels-like temperature,0.59419
+temperature_c,ridge,ridge,UV index,0.40511
+temperature_c,ridge,ridge,Wind speed,0.36128
+temperature_c,ridge,ridge,Wind direction,0.34343
+temperature_c,ridge,ridge,Humidity,0.33673
+temperature_c,ridge,ridge,PM10,0.27807
+temperature_c,ridge,ridge,PM2.5,0.13961
+temperature_c,ridge,ridge,City,0.13714
+temperature_c,ridge,ridge,Air quality index,0.11823
+temperature_c,ridge,ridge,Dust,0.07205
+temperature_c,ridge,ridge,NO2,0.06299
+temperature_c,ridge,ridge,Chance of rain,0.04227
+temperature_c,ridge,ridge,Rain,0.02327
+temperature_c,ridge,ridge,Ozone,0.01166
+temperature_c,ridge,ridge,Day of week,0.0045
+precipitation_mm,ridge,lstm,Chance of rain,0.09777
+precipitation_mm,ridge,lstm,Temperature,0.07209
+precipitation_mm,ridge,lstm,UV index,0.06828
+precipitation_mm,ridge,lstm,Humidity,0.0351
+precipitation_mm,ridge,lstm,Feels-like temperature,0.02507
+precipitation_mm,ridge,lstm,Wind speed,0.02153
+precipitation_mm,ridge,lstm,PM10,0.02082
+precipitation_mm,ridge,lstm,Time of year,0.02059
+precipitation_mm,ridge,lstm,City,0.01608
+precipitation_mm,ridge,lstm,Time of day,0.01402
+precipitation_mm,ridge,lstm,Air quality index,0.01365
+precipitation_mm,ridge,lstm,Rain,0.01146
+precipitation_mm,ridge,lstm,NO2,0.01108
+precipitation_mm,ridge,lstm,Day of week,0.00923
+precipitation_mm,ridge,lstm,Dust,0.00808
+precipitation_mm,ridge,lstm,PM2.5,0.00622
+precipitation_mm,ridge,lstm,Wind direction,0.00295
+precipitation_mm,ridge,lstm,Ozone,0.00255
+humidity_pct,ridge,sarimax,Humidity,5.9532
+humidity_pct,ridge,sarimax,Time of day,4.36777
+humidity_pct,ridge,sarimax,UV index,1.7794
+humidity_pct,ridge,sarimax,City,1.60303
+humidity_pct,ridge,sarimax,PM2.5,1.48261
+humidity_pct,ridge,sarimax,PM10,1.4227
+humidity_pct,ridge,sarimax,Feels-like temperature,1.157
+humidity_pct,ridge,sarimax,Wind direction,1.02803
+humidity_pct,ridge,sarimax,Temperature,1.00333
+humidity_pct,ridge,sarimax,Ozone,0.71681
+humidity_pct,ridge,sarimax,Wind speed,0.69178
+humidity_pct,ridge,sarimax,Dust,0.39999
+humidity_pct,ridge,sarimax,NO2,0.38886
+humidity_pct,ridge,sarimax,Time of year,0.33759
+humidity_pct,ridge,sarimax,Air quality index,0.26015
+humidity_pct,ridge,sarimax,Chance of rain,0.17817
+humidity_pct,ridge,sarimax,Day of week,0.17725
+humidity_pct,ridge,sarimax,Rain,0.09544
+wind_speed_kmh,ridge,ridge,Wind speed,1.67976
+wind_speed_kmh,ridge,ridge,Temperature,1.07032
+wind_speed_kmh,ridge,ridge,PM10,0.76591
+wind_speed_kmh,ridge,ridge,Feels-like temperature,0.6229
+wind_speed_kmh,ridge,ridge,Time of day,0.56526
+wind_speed_kmh,ridge,ridge,PM2.5,0.4877
+wind_speed_kmh,ridge,ridge,City,0.32485
+wind_speed_kmh,ridge,ridge,Chance of rain,0.29253
+wind_speed_kmh,ridge,ridge,UV index,0.2848
+wind_speed_kmh,ridge,ridge,Humidity,0.2362
+wind_speed_kmh,ridge,ridge,Ozone,0.18457
+wind_speed_kmh,ridge,ridge,Time of year,0.17983
+wind_speed_kmh,ridge,ridge,Dust,0.1758
+wind_speed_kmh,ridge,ridge,Air quality index,0.13451
+wind_speed_kmh,ridge,ridge,Day of week,0.11801
+wind_speed_kmh,ridge,ridge,NO2,0.07085
+wind_speed_kmh,ridge,ridge,Wind direction,0.06208
+wind_speed_kmh,ridge,ridge,Rain,0.01878
+wind_dir_sin,ridge,lstm,Wind direction,0.24014
+wind_dir_sin,ridge,lstm,Feels-like temperature,0.16143
+wind_dir_sin,ridge,lstm,Temperature,0.16039
+wind_dir_sin,ridge,lstm,UV index,0.07793
+wind_dir_sin,ridge,lstm,Wind speed,0.07402
+wind_dir_sin,ridge,lstm,PM10,0.06801
+wind_dir_sin,ridge,lstm,Humidity,0.0501
+wind_dir_sin,ridge,lstm,Time of year,0.04601
+wind_dir_sin,ridge,lstm,PM2.5,0.03752
+wind_dir_sin,ridge,lstm,City,0.02858
+wind_dir_sin,ridge,lstm,Day of week,0.02741
+wind_dir_sin,ridge,lstm,Time of day,0.02128
+wind_dir_sin,ridge,lstm,Ozone,0.01734
+wind_dir_sin,ridge,lstm,Air quality index,0.01639
+wind_dir_sin,ridge,lstm,Dust,0.01518
+wind_dir_sin,ridge,lstm,Chance of rain,0.00517
+wind_dir_sin,ridge,lstm,NO2,0.00487
+wind_dir_sin,ridge,lstm,Rain,0.00344
