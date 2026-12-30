@@ -3,6 +3,8 @@
 Automated 24-hour forecasts of weather and air quality for **Miami, Orlando and Tampa, Florida**,
 powered by a feature/training pipeline and a team of LangGraph agents.
 
+**[Live dashboard](https://agentweather-404.streamlit.app/)** · **[Final report (PDF)](report/final_report.pdf)**
+
 ## Metrics predicted
 AQI, temperature (°C), precipitation (mm and rain probability), humidity (%), UV index, wind (speed and direction).
 
@@ -12,7 +14,7 @@ Open-Meteo / AQICN / OpenWeather
         ↓ hourly (GitHub Actions)
 Feature pipeline → Hopsworks Feature Store
         ↓ daily + on drift
-Training pipeline → Model Registry (SARIMAX/Prophet, Ridge/RF, LSTM)
+Training pipeline → Model Registry (SARIMAX, Ridge, Random Forest, LSTM)
         ↓
 LangGraph agents: Forecast → Alert → Drift → Weather Report
         ↓
@@ -21,18 +23,30 @@ Streamlit dashboard
 
 ## Repo layout
 - `features/` – fetch, fuse, impute, engineer, backfill
-- `training/` – models, evaluation, registry
+- `training/` – models, evaluation, registry, SHAP and LIME
 - `agents/` – LangGraph graph and the four agents
 - `app/` – Streamlit dashboard
 - `notebooks/` – EDA
-- `report/` – final project report
+- `report/` – final report, model comparison, EDA and explanations
+- `state/` – forecasts, alerts, reports and agent logs, saved by the hourly job
+- `tests/` – run with `python -m pytest -q`
 
 ## Setup
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv
+source .venv/bin/activate      # on Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env   # add your keys
 ```
+
+## Run it
+```bash
+python -m features.backfill --days 365 --out data/backfill.csv                  # one year of history
+python -m training.train --csv data/backfill.csv --registry hopsworks           # train and register
+python -m features.run_hourly --registry hopsworks                              # features, then the four agents
+```
+GitHub Actions does this on a schedule: `hourly.yml` runs the features and agents, `train.yml` trains daily and when
+the Drift Agent asks for it. GitHub can delay or skip scheduled runs, so each run fills in the hours that were missed.
 
 ## Dashboard
 ```bash
@@ -49,5 +63,7 @@ every 3.5-day window of its own history and uses the 99th percentile as each fea
 `python -m training.explain --csv data/backfill.csv --registry hopsworks` writes SHAP and LIME results to `report/`.
 Daily training refreshes them.
 
-## Status
-Work in progress. See commit history.
+## Results
+All four model families beat the naive baseline ("same as 24 hours ago") on average. Ridge is best overall, and the
+best registered model is used for each metric. The current numbers are in
+[report/model_comparison.md](report/model_comparison.md).
