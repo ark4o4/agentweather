@@ -45,5 +45,9 @@ Streamlit Community Cloud installs.
 A few days of weather never look like a whole year, so a fixed PSI limit raises false alarms. Training scores
 every 3.5-day window of its own history and uses the 99th percentile as each feature's limit.
 
+## Explainability
+`python -m training.explain --csv data/backfill.csv --registry hopsworks` writes SHAP and LIME results to `report/`.
+Daily training refreshes them.
+
 ## Status
 Work in progress. See commit history.

@@ -13,7 +13,7 @@ import streamlit as st  # noqa: E402
 from agents.curve import aqi_category, compass, prevailing_wind_deg  # noqa: E402
 from app import data as D  # noqa: E402
 
-BLUE, GRAY, INK, GRID = "#257de0", "#8a8a8a", "#666666", "#e7e7e7"
+BLUE, RED, GRAY, INK, GRID = "#257de0", "#ec4647", "#8a8a8a", "#666666", "#e7e7e7"
 LEVEL_ICON = {"advisory": "🟡", "warning": "🟠", "danger": "🔴"}
 TIME = "%a %d %b, %H:%M"
 
@@ -95,6 +95,8 @@ with tabs[0]:
                 fig.add_scatter(x=curve.index.tz_convert(D.LOCAL_TZ), y=curve[col], name="Forecast",
                                 line=dict(color=BLUE, width=2))
                 fig.update_traces(hovertemplate="%{y:.1f}")
+                if curve[col].max() <= 0 and (obs.empty or obs[col].max() <= 0):
+                    fig.update_yaxes(range=[0, 1])              # a dry day is a line at zero, not a -1 to 1 axis
                 with (left, right)[i % 2]:
                     show(style(fig, title, unit, legend=True), f"fc_{col}")
             with right.expander("Forecast as a table"):
@@ -232,7 +234,48 @@ with tabs[5]:
         w.index = [i if i == "Average" else D.nice(i) for i in w.index]
         w = w.rename(columns=D.MODEL_NAMES).rename_axis(None, axis=1)
         st.dataframe(w.style.format("{:.2f}").highlight_min(axis=1, props="background-color:#cce3fd;font-weight:600"))
-    if imp_path.exists():
+    ex = D.explanations()
+    if ex is not None:
+        st.subheader("Why did it forecast this?")
+        a, b, _ = st.columns([1, 1, 2])
+        ecity = a.selectbox("City", sorted(ex["shap_newest"]["city"].unique()), key="ex_city")
+        emetric = b.selectbox("Metric", list(D.METRICS), format_func=D.nice, key="ex_metric")
+        unit = D.METRICS[emetric][1]
+        near = ex["shap_newest"].query("city == @ecity and target == @emetric")
+        first = near.iloc[0]
+        used = D.MODEL_NAMES[first["model"]]
+        note = "" if first["model"] == first["champion"] else (
+            f" The best model for this metric is {D.MODEL_NAMES[first['champion']]}, which these methods can't explain "
+            f"here, so this is {used} instead.")
+        when = local(pd.Timestamp(first["origin_time"]) + pd.Timedelta(hours=24))
+        st.markdown(f"{used} forecast **{first['forecast']:.1f} {unit}** for {when:{TIME}}. "
+                    f"Its typical forecast is {first['typical']:.1f} {unit}.{note}")
+        left, right = st.columns(2)
+        top = near.head(8)[::-1]
+        fig = go.Figure(go.Bar(x=top["effect"], y=top["input"], orientation="h", text=[f"{v:+.2f}" for v in top["effect"]],
+                               textposition="outside", cliponaxis=False, hovertemplate="%{y}: %{x:+.2f}<extra></extra>",
+                               marker=dict(color=[BLUE if v >= 0 else RED for v in top["effect"]], cornerradius=4)))
+        fig = style(fig, "SHAP: what pushed this forecast up or down", unit, height=340)
+        span = max(top["effect"].abs().max(), 1e-6)
+        fig.update_xaxes(range=[min(top["effect"].min(), 0) - 0.25 * span, max(top["effect"].max(), 0) + 0.25 * span])
+        fig.update_layout(hovermode="closest")
+        with left:
+            show(fig, "shap_one")
+        with right:
+            lm = ex["lime_newest"].query("city == @ecity and target == @emetric")
+            st.markdown("**LIME: a second opinion on the same forecast**")
+            table(pd.DataFrame({"Because": lm["rule"], f"Effect ({unit})": lm["effect"]}),
+                  column_config={f"Effect ({unit})": st.column_config.NumberColumn(format="%+.2f")})
+            st.caption(f"LIME fits a simple formula around this one forecast. The formula explains "
+                       f"{max(lm['fit_r2'].iloc[0], 0) * 100:.0f}% of the model's behaviour nearby, so a low number means "
+                       "treat it with care.")
+        ov = ex["shap_importance"].query("target == @emetric").head(8)[::-1]
+        fig = go.Figure(go.Bar(x=ov["mean_abs_shap"], y=ov["input"], orientation="h", hovertemplate="%{x:.2f}<extra></extra>",
+                               marker=dict(color=BLUE, cornerradius=4)))
+        fig = style(fig, f"{D.nice(emetric)}: what matters most overall (average SHAP effect)", unit, height=320)
+        fig.update_layout(hovermode="closest")
+        show(fig, "shap_all")
+    elif imp_path.exists():
         imp = pd.read_csv(imp_path, index_col=0)["importance"].head(12)[::-1]
         fig = go.Figure(go.Bar(x=imp.values, y=[str(i).replace("_", " ") for i in imp.index], orientation="h",
                                marker=dict(color=BLUE, cornerradius=4), hovertemplate="%{x:.3f}<extra></extra>"))

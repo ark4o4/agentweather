@@ -93,6 +93,14 @@ def latest_drift(state: dict) -> pd.DataFrame:
     return log if log.empty else log[log["run_id"] == log.sort_values("ts")["run_id"].iloc[-1]]
 
 
+def explanations(report_dir: Path = REPORT_DIR) -> dict[str, pd.DataFrame] | None:
+    """SHAP and LIME results written by training/explain.py, or None before the first run."""
+    names = ("shap_importance", "shap_newest", "lime_newest")
+    if not all((report_dir / f"{n}.csv").exists() for n in names):
+        return None
+    return {n: pd.read_csv(report_dir / f"{n}.csv") for n in names}
+
+
 def retraining_events(state: dict) -> pd.DataFrame:
     log = state["drift_log"]
     return log if log.empty else log[log["kind"] == "action"].sort_values("ts", ascending=False)

@@ -54,5 +54,15 @@ def test_dashboard_renders_without_errors(state_dir, tmp_path, monkeypatch, empt
     st.cache_data.clear()
     at = testing.AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=60).run()
     assert not at.exception
+    if not empty:                                                 # explanations appear once training wrote them
+        for name, extra in {"shap_importance": {"mean_abs_shap": 1.5}, "shap_newest": {"effect": -1.5},
+                            "lime_newest": {"effect": 0.5, "rule": "aqi <= 40", "fit_r2": 0.4}}.items():
+            pd.DataFrame([{"target": t, "model": "rf", "champion": "lstm", "city": "Miami", "forecast": 20.0,
+                           "typical": 21.5, "origin_time": "2026-01-12T23:00:00+00:00", "input": "Rain", **extra}
+                          for t in D.METRICS]).to_csv(tmp_path / f"{name}.csv", index=False)
+        monkeypatch.setattr(D, "REPORT_DIR", tmp_path)
+        monkeypatch.setattr(D.explanations, "__defaults__", (tmp_path,))
+        at.run()
+        assert not at.exception and any("The best model for this metric is LSTM" in m.value for m in at.markdown)
     text = " ".join(str(e.value) for e in [*at.info, *at.warning])
     assert ("No forecasts yet" in text) if empty else ("air quality" in text)
