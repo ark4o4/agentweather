@@ -28,7 +28,7 @@ RMSE per target. **Bold** = best model for that target. 'vs base' is the RMSE ch
 | agentweather_ridge | 0.8191 | 0.8156 | kept incumbent v1 |
 | agentweather_rf | 0.845 | 0.8348 | kept incumbent v2 |
 | agentweather_sarimax | 0.865 | 0.8649 | kept incumbent v3 |
-| agentweather_lstm | 0.8499 | 0.8571 | promoted to v3 |
+| agentweather_lstm | 0.8499 | 0.8499 | kept incumbent v3 |
 
 ## Champions (best family per target)
 
