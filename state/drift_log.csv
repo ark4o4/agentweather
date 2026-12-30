@@ -41,3 +41,21 @@ ts,run_id,kind,name,score,threshold,drifted,action,simulated,detail
 2026-12-30 09:30:24+00:00,20261230T093000,model,wind_dir_sin,0.5516,0.6354,False,,False,recent RMSE 0.552 | naive 0.438 | validation 0.6354061901501468
 2026-12-30 09:30:24+00:00,20261230T093000,model,wind_dir_cos,0.5215,0.6126,False,,False,recent RMSE 0.521 | naive 0.604 | validation 0.6126250932182042
 2026-12-30 09:30:24+00:00,20261230T093000,action,retraining,,,True,retrain_dispatched,True,data drift: 5/7 monitored features shifted (need 3) [SIMULATED] -> HTTP 204
+2026-12-30 10:19:34+00:00,20261230T101912,data,temperature_c,8.2686,6.3509,True,,True,KS distance 0.990
+2026-12-30 10:19:34+00:00,20261230T101912,data,humidity_pct,8.3318,1.9582,True,,True,KS distance 0.990
+2026-12-30 10:19:34+00:00,20261230T101912,data,wind_speed_kmh,0.362,1.7012,False,,True,KS distance 0.108
+2026-12-30 10:19:34+00:00,20261230T101912,data,aqi,8.2811,5.9661,True,,True,KS distance 0.990
+2026-12-30 10:19:34+00:00,20261230T101912,data,pm2_5,8.2527,2.6265,True,,True,KS distance 0.990
+2026-12-30 10:19:34+00:00,20261230T101912,data,ozone,0.1437,3.3731,False,,True,KS distance 0.103
+2026-12-30 10:19:34+00:00,20261230T101912,data,heat_index_c,8.2827,6.351,True,,True,KS distance 0.990
+2026-12-30 10:19:34+00:00,20261230T101912,model,aqi,9.3895,10.462,False,,False,recent RMSE 9.390 | naive 14.108 | validation 6.974685882648893
+2026-12-30 10:19:34+00:00,20261230T101912,model,temperature_c,2.8666,3.6311,False,,False,recent RMSE 2.867 | naive 2.426 | validation 3.6310803914190415
+2026-12-30 10:19:34+00:00,20261230T101912,model,precipitation_mm,0.164,1.8436,False,,False,recent RMSE 0.164 | naive 0.000 | validation 1.8436327026636496
+2026-12-30 10:19:34+00:00,20261230T101912,model,rain_probability,1.2154,20.4277,False,,False,recent RMSE 1.215 | naive 0.213 | validation 20.42770169385185
+2026-12-30 10:19:34+00:00,20261230T101912,model,humidity_pct,11.71,13.1224,False,,False,recent RMSE 11.710 | naive 13.122 | validation 12.399337497144261
+2026-12-30 10:19:34+00:00,20261230T101912,model,uv_index,0.8249,0.7897,True,,False,recent RMSE 0.825 | naive 0.790 | validation 0.7684310065129708
+2026-12-30 10:19:34+00:00,20261230T101912,model,wind_speed_kmh,3.9074,5.1615,False,,False,recent RMSE 3.907 | naive 4.742 | validation 5.161487573015945
+2026-12-30 10:19:34+00:00,20261230T101912,model,wind_dir_sin,0.5396,0.6354,False,,False,recent RMSE 0.540 | naive 0.443 | validation 0.6354061885016684
+2026-12-30 10:19:34+00:00,20261230T101912,model,wind_dir_cos,0.5276,0.6126,False,,False,recent RMSE 0.528 | naive 0.596 | validation 0.6126250922165206
+2026-12-30 10:19:35+00:00,20261230T101912,action,retraining,,,True,retrain_dispatched,True,data drift: 5/7 monitored features shifted (need 3) [SIMULATED] -> HTTP 204
+2026-12-30 10:19:35+00:00,20261230T101912,team_alert,github_issue,,,True,team_alert_sent,True,https://github.com/ark4o4/agentweather/issues/1
