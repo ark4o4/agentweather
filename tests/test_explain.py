@@ -46,6 +46,13 @@ def test_explain_covers_every_metric_and_city(setup, tmp_path):
         assert (tmp_path / f).exists()
 
 
+def test_the_command_reads_the_env_file():
+    import subprocess
+    import sys
+    code = "import sys, training.explain; sys.exit('features.config' not in sys.modules)"
+    assert subprocess.run([sys.executable, "-c", code]).returncode == 0
+
+
 def test_grouping_and_model_choice():
     assert group_of("temperature_c_mean_24h") == group_of("temperature_c_diff_3h") == group_of("temperature_c") == "Temperature"
     assert group_of("precip_sum_24h") == "Rain" and group_of("city_Miami") == "City"

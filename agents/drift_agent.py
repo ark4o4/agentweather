@@ -99,6 +99,17 @@ def data_drift(features: pd.DataFrame, champions: dict | None, cfg, simulate: bo
     return rows, detected, f"{drifted}/{len(rows)} monitored features shifted (need {cfg.min_features_drifted})"
 
 
+def model_error_limit(naive: float, validation: float | None, ratio: float) -> float:
+    """How large the recent error may get before a target counts as degraded.
+
+    Losing to the naive forecast is not enough: in calm, dry weather 'same as yesterday' is almost perfect.
+    So the limit is the naive error, but never below the model's normal (validation) error and never above
+    `ratio` times it."""
+    if validation is None:
+        return naive
+    return max(validation, min(naive, ratio * validation))
+
+
 def model_drift(ledger: pd.DataFrame, features: pd.DataFrame, champions: dict | None, cfg) -> tuple[list[dict], bool, str]:
     as_of = features["timestamp"].max()
     d = ledger[(ledger["forecast_for"] <= as_of) &
@@ -120,11 +131,12 @@ def model_drift(ledger: pd.DataFrame, features: pd.DataFrame, champions: dict | 
         rmse_m = float(np.sqrt(np.mean((dt["value"].to_numpy()[ok] - actual[ok]) ** 2)))
         rmse_n = float(np.sqrt(np.mean((naive[ok] - actual[ok]) ** 2)))
         ref = val.get(t)
-        bad = rmse_m > rmse_n or (ref is not None and rmse_m > cfg.model_error_ratio * ref)
+        limit = model_error_limit(rmse_n, ref, cfg.model_error_ratio)
+        bad = rmse_m > limit
         judged += 1
         degraded += bool(bad)
         rows.append({"kind": "model", "name": t, "score": round(rmse_m, 4),
-                     "threshold": round(min(rmse_n, cfg.model_error_ratio * ref) if ref else rmse_n, 4),
+                     "threshold": round(limit, 4),
                      "drifted": bool(bad),
                      "detail": f"recent RMSE {rmse_m:.3f} | naive {rmse_n:.3f} | validation {ref if ref else 'n/a'}"})
     if judged == 0:
@@ -156,7 +168,8 @@ def drift_node(state: dict, ctx: AgentContext) -> dict:
     if retrain and not ctx.simulate_drift:
         log = ctx.store.read("drift_log")
         if len(log):
-            real = log[(log["kind"] == "action") & (log["action"] == "retrain_dispatched")]
+            real = log[(log["kind"] == "action") & (log["action"] == "retrain_dispatched") &
+                       (log["simulated"].astype(str).str.lower() != "true")]      # a demo must not block a real one
             if len(real) and (pd.Timestamp.now(tz="UTC") - real["ts"].max()) < pd.Timedelta(hours=ctx.cfg.retrain_cooldown_hours):
                 retrain, cooldown = False, True
                 trace.append(ctx.decide("drift", "retraining skipped (cooldown)",

@@ -329,6 +329,20 @@ def test_model_drift_detected_when_forecasts_are_far_off_and_not_when_accurate(f
     assert bad and not good
 
 
+def test_calm_weather_is_not_model_drift_but_real_degradation_is():
+    """Numbers from the live run of 30 Dec 2026, which wrongly requested retraining: (recent, naive, validation)."""
+    from agents.drift_agent import model_error_limit
+    live = {"aqi": (9.492, 14.040, 6.996), "temperature_c": (2.742, 2.466, 3.681), "precipitation_mm": (0.164, 0.0, 1.833),
+            "rain_probability": (1.193, 0.218, 20.320), "humidity_pct": (11.903, 13.005, 12.894),
+            "uv_index": (0.844, 0.808, 0.757), "wind_speed_kmh": (3.906, 4.810, 5.135),
+            "wind_dir_sin": (0.552, 0.438, 0.634), "wind_dir_cos": (0.521, 0.604, 0.610)}
+    flagged = {t for t, (r, n, v) in live.items() if r > model_error_limit(n, v, 1.5)}
+    assert flagged == {"uv_index"}                                   # one target: below the three needed to retrain
+    assert 1.6 * 3.681 > model_error_limit(9.0, 3.681, 1.5)          # far above normal: degraded even if naive is worse
+    assert 1.1 * 3.681 > model_error_limit(2.0, 3.681, 1.5)          # above normal and losing to naive: degraded
+    assert model_error_limit(2.0, None, 1.5) == 2.0
+
+
 def test_model_drift_needs_evidence_before_judging(feats):
     rows, detected, summary = model_drift(pd.DataFrame(columns=["city", "target", "forecast_for", "origin_time",
                                                                  "value"]), feats, {}, AgentConfig())
