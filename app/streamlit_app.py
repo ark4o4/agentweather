@@ -200,8 +200,9 @@ with tabs[4]:
     for kind, title, note in (
             ("data", "Weather compared with the training data", "A score above its limit means these days are more unusual than "
              "99% of similar periods in the training data. Three or more trigger retraining."),
-            ("model", "Recent forecast error", "The limit is the naive forecast's error, or 1.5 times the error in training, "
-             "whichever is lower. Three or more above it trigger retraining.")):
+            ("model", "Recent forecast error", "The limit is the naive forecast's error, kept between 1 and 1.5 times the "
+             "model's normal error, because calm weather makes the naive forecast almost perfect. Three or more above "
+             "their limit trigger retraining.")):
         d = drift[drift["kind"] == kind] if len(drift) else drift
         if len(d):
             st.markdown(f"**{title}**")

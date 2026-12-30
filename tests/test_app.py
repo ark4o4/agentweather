@@ -40,6 +40,15 @@ def test_scored_forecasts_use_the_right_hours(state_dir):
     assert acc.loc["Air quality index", "Better than naive?"] == "No"
 
 
+def test_drift_tab_keeps_real_data_scores_after_a_simulated_run():
+    row = {"ts": pd.Timestamp("2026-12-30", tz="UTC"), "simulated": False}
+    later = {"ts": pd.Timestamp("2026-12-31", tz="UTC"), "run_id": "demo"}
+    log = pd.DataFrame([{**row, "run_id": "a", "kind": "data"}, {**row, "run_id": "a", "kind": "model"},
+                        {**later, "kind": "data", "simulated": True}, {**later, "kind": "model", "simulated": False}])
+    got = D.latest_drift({"drift_log": log})
+    assert sorted(zip(got["kind"], got["run_id"])) == [("data", "a"), ("model", "demo")]
+
+
 def test_curve_is_complete_even_when_runs_are_hours_apart(state_dir):
     state = D.load_state(state_dir)
     assert len(D.next_24h(state, "Miami")) == 24

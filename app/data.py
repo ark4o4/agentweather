@@ -87,10 +87,11 @@ def accuracy_table(scored: pd.DataFrame) -> pd.DataFrame:
 
 
 def latest_drift(state: dict) -> pd.DataFrame:
-    """The scores of the newest run that checked real (not simulated) data."""
+    """The newest real (not simulated) scores, separately for data drift and model drift."""
     log = state["drift_log"]
     log = log[log["kind"].isin(["data", "model"]) & ~is_true(log["simulated"])] if len(log) else log
-    return log if log.empty else log[log["run_id"] == log.sort_values("ts")["run_id"].iloc[-1]]
+    log = log.sort_values("ts", kind="stable")
+    return log if log.empty else log[log["run_id"] == log.groupby("kind")["run_id"].transform("last")]
 
 
 def explanations(report_dir: Path = REPORT_DIR) -> dict[str, pd.DataFrame] | None:
