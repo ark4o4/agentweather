@@ -51,3 +51,20 @@ Orlando will see temperatures between 8 and 20 °C, a 20 °C feel‑like hig
 Tampa’s temperatures will range from 8 to 21 °C, with a 21 °C feel‑like high. Humidity is 76 %. Rain chances are low at 3 % with 0.0 mm. Winds up to 13 km/h from the north. UV index maxes at 4, and the AQI is 52, moderate.
 
 No alerts are active, so enjoy the mild weather across Florida.",
+2026-12-31 11:42:47+00:00,20261231T114221,report,daily_report,openai/gpt-oss-20b,ok,1,1992,"Date: Thursday 31 December 2026
+Forecast for the next 24 hours:
+- Miami: temp 14-17 C, feels-like max 17 C, humidity 83%, rain chance max 6%, rain total 0.0 mm, wind max 15 km/h from N, UV max 4, AQI max 48 (Good)
+- Orlando: temp 9-20 C, feels-like max 20 C, humidity 72%, rain chance max 1%, rain total 0.0 mm, wind max 13 km/h from N, UV max 4, AQI max 47 (Good)
+- Tampa: temp 9-19 C, feels-like max 19 C, humidity 71%, rain chance max 3%, rain total 0.0 mm, wind max 12 km/h from N, UV max 4, AQI max 46 (Good)
+Active alerts:
+- none
+
+Write a news-style weather report of at most 200 words: a headline, one short paragraph per city, and a closing line. Mention every alert.","Florida Weather Outlook: Mild, Dry, and Calm for the New Year
+
+Miami will see temperatures between 14 and 17 °C, with a feels‑like maximum of 17 °C. Humidity sits at 83 %. Rain chance tops 6 % and total precipitation is 0.0 mm. Winds reach up to 15 km/h from the north. UV index peaks at 4, and the AQI stays at a maximum of 48, classified as Good.
+
+Orlando’s temperatures range from 9 to 20 °C, with a feels‑like maximum of 20 °C. Humidity is 72 %. Rain chance is no more than 1 %, with 0.0 mm of precipitation. Winds peak at 13 km/h from the north. UV index maxes at 4, and AQI maxes at 47, Good.
+
+Tampa will have temperatures between 9 and 19 °C, feels‑like max 19 °C. Humidity 71 %. Rain chance up to 3 %, 0.0 mm precipitation. Wind max 12 km/h from N. UV max 4, AQI max 46, Good.
+
+Enjoy the calm, dry weather—no alerts to report for the next 24 hours.",
