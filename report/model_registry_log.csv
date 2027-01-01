@@ -31,3 +31,7 @@ time,model,candidate_score,incumbent_score,beats_naive_baseline,decision
 2026-12-31T12:45:06+00:00,agentweather_rf,0.8449,0.8348,True,kept incumbent v2
 2026-12-31T12:46:44+00:00,agentweather_sarimax,0.8676,0.867,True,kept incumbent v3
 2026-12-31T12:47:00+00:00,agentweather_lstm,0.8436,0.8505,True,promoted to v4
+2027-01-01T13:13:51+00:00,agentweather_ridge,0.8193,0.8147,True,kept incumbent v1
+2027-01-01T13:13:58+00:00,agentweather_rf,0.8404,0.8317,True,kept incumbent v2
+2027-01-01T13:16:24+00:00,agentweather_sarimax,0.8675,0.8694,True,promoted to v4
+2027-01-01T13:16:42+00:00,agentweather_lstm,0.8384,0.8392,True,promoted to v5
