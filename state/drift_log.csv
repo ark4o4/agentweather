@@ -187,3 +187,19 @@ ts,run_id,kind,name,score,threshold,drifted,action,simulated,detail
 2027-01-01 16:06:59+00:00,20270101T160627,model,wind_speed_kmh,3.6944,5.0568,False,,False,recent RMSE 3.694 | naive 3.977 | validation 5.056771836942982
 2027-01-01 16:06:59+00:00,20270101T160627,model,wind_dir_sin,0.3807,0.633,False,,False,recent RMSE 0.381 | naive 0.508 | validation 0.6330345939722335
 2027-01-01 16:06:59+00:00,20270101T160627,model,wind_dir_cos,0.5555,0.6129,False,,False,recent RMSE 0.555 | naive 0.429 | validation 0.6129476054185352
+2027-01-01 22:15:43+00:00,20270101T221517,data,temperature_c,5.6169,6.3198,False,,False,KS distance 0.712
+2027-01-01 22:15:43+00:00,20270101T221517,data,humidity_pct,0.0892,1.9541,False,,False,KS distance 0.141
+2027-01-01 22:15:43+00:00,20270101T221517,data,wind_speed_kmh,0.3293,1.6989,False,,False,KS distance 0.195
+2027-01-01 22:15:43+00:00,20270101T221517,data,aqi,0.8912,5.9738,False,,False,KS distance 0.251
+2027-01-01 22:15:43+00:00,20270101T221517,data,pm2_5,0.2452,2.638,False,,False,KS distance 0.145
+2027-01-01 22:15:43+00:00,20270101T221517,data,ozone,0.591,3.3714,False,,False,KS distance 0.161
+2027-01-01 22:15:43+00:00,20270101T221517,data,heat_index_c,5.617,6.3198,False,,False,KS distance 0.712
+2027-01-01 22:15:43+00:00,20270101T221517,model,aqi,8.57,10.7581,False,,False,recent RMSE 8.570 | naive 12.020 | validation 7.172099033700419
+2027-01-01 22:15:43+00:00,20270101T221517,model,temperature_c,2.8056,3.65,False,,False,recent RMSE 2.806 | naive 2.154 | validation 3.649991448843826
+2027-01-01 22:15:43+00:00,20270101T221517,model,precipitation_mm,0.3594,1.8412,False,,False,recent RMSE 0.359 | naive 0.465 | validation 1.8411799575480943
+2027-01-01 22:15:43+00:00,20270101T221517,model,rain_probability,8.5599,20.4245,False,,False,recent RMSE 8.560 | naive 11.504 | validation 20.42449738243496
+2027-01-01 22:15:43+00:00,20270101T221517,model,humidity_pct,13.3879,12.7253,True,,False,recent RMSE 13.388 | naive 12.725 | validation 12.547889937653489
+2027-01-01 22:15:43+00:00,20270101T221517,model,uv_index,0.634,0.7779,False,,False,recent RMSE 0.634 | naive 0.578 | validation 0.7779140535941418
+2027-01-01 22:15:43+00:00,20270101T221517,model,wind_speed_kmh,3.7319,5.0568,False,,False,recent RMSE 3.732 | naive 4.312 | validation 5.056771836942982
+2027-01-01 22:15:43+00:00,20270101T221517,model,wind_dir_sin,0.3809,0.633,False,,False,recent RMSE 0.381 | naive 0.502 | validation 0.6330345939722335
+2027-01-01 22:15:43+00:00,20270101T221517,model,wind_dir_cos,0.5553,0.6129,False,,False,recent RMSE 0.555 | naive 0.418 | validation 0.6129476054185352
