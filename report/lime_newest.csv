@@ -1,217 +1,217 @@
 target,model,champion,city,origin_time,forecast,fit_r2,input,rule,effect
-rain_probability,rf,rf,Miami,2027-01-01T07:00:00+00:00,2.88899,0.32701,Chance of rain,rain_probability <= 0.00,-2.02682
-rain_probability,rf,rf,Miami,2027-01-01T07:00:00+00:00,2.88899,0.32701,Temperature,temperature_c_mean_24h <= 22.00,-1.76224
-rain_probability,rf,rf,Miami,2027-01-01T07:00:00+00:00,2.88899,0.32701,Feels-like temperature,heat_index_c <= 21.30,-1.64719
-rain_probability,rf,rf,Miami,2027-01-01T07:00:00+00:00,2.88899,0.32701,Temperature,temperature_c <= 21.30,-1.14947
-rain_probability,rf,rf,Miami,2027-01-01T07:00:00+00:00,2.88899,0.32701,UV index,uv_index_mean_3h <= 0.00,-0.90231
-rain_probability,rf,rf,Miami,2027-01-01T07:00:00+00:00,2.88899,0.32701,Time of year,day_of_year <= 83.00,-0.89892
-rain_probability,rf,rf,Miami,2027-01-01T07:00:00+00:00,2.88899,0.32701,Temperature,temperature_c_mean_3h <= 21.27,-0.81347
-rain_probability,rf,rf,Miami,2027-01-01T07:00:00+00:00,2.88899,0.32701,Temperature,temperature_c_mean_6h <= 21.33,-0.55756
-rain_probability,rf,rf,Orlando,2027-01-01T07:00:00+00:00,0.52707,0.32901,Chance of rain,rain_probability <= 0.00,-2.11484
-rain_probability,rf,rf,Orlando,2027-01-01T07:00:00+00:00,0.52707,0.32901,Temperature,temperature_c_mean_24h <= 22.00,-1.91768
-rain_probability,rf,rf,Orlando,2027-01-01T07:00:00+00:00,0.52707,0.32901,Feels-like temperature,heat_index_c <= 21.30,-1.61843
-rain_probability,rf,rf,Orlando,2027-01-01T07:00:00+00:00,0.52707,0.32901,Temperature,temperature_c <= 21.30,-1.04425
-rain_probability,rf,rf,Orlando,2027-01-01T07:00:00+00:00,0.52707,0.32901,Time of year,day_of_year <= 83.00,-1.00615
-rain_probability,rf,rf,Orlando,2027-01-01T07:00:00+00:00,0.52707,0.32901,Temperature,temperature_c_mean_3h <= 21.27,-0.95698
-rain_probability,rf,rf,Orlando,2027-01-01T07:00:00+00:00,0.52707,0.32901,UV index,uv_index_mean_24h <= 1.46,0.76332
-rain_probability,rf,rf,Orlando,2027-01-01T07:00:00+00:00,0.52707,0.32901,UV index,uv_index_mean_3h <= 0.00,-0.72338
-rain_probability,rf,rf,Tampa,2027-01-01T07:00:00+00:00,0.53589,0.32977,Chance of rain,rain_probability <= 0.00,-2.13892
-rain_probability,rf,rf,Tampa,2027-01-01T07:00:00+00:00,0.53589,0.32977,Temperature,temperature_c_mean_24h <= 22.00,-1.80162
-rain_probability,rf,rf,Tampa,2027-01-01T07:00:00+00:00,0.53589,0.32977,Feels-like temperature,heat_index_c <= 21.30,-1.4596
-rain_probability,rf,rf,Tampa,2027-01-01T07:00:00+00:00,0.53589,0.32977,Temperature,temperature_c <= 21.30,-1.24821
-rain_probability,rf,rf,Tampa,2027-01-01T07:00:00+00:00,0.53589,0.32977,Temperature,temperature_c_mean_3h <= 21.27,-1.13341
-rain_probability,rf,rf,Tampa,2027-01-01T07:00:00+00:00,0.53589,0.32977,Time of year,day_of_year <= 83.00,-0.83651
-rain_probability,rf,rf,Tampa,2027-01-01T07:00:00+00:00,0.53589,0.32977,UV index,uv_index_mean_3h <= 0.00,-0.80472
-rain_probability,rf,rf,Tampa,2027-01-01T07:00:00+00:00,0.53589,0.32977,UV index,uv_index_mean_24h <= 1.46,0.78073
-uv_index,rf,rf,Miami,2027-01-01T07:00:00+00:00,0.09945,0.37077,UV index,uv_index_mean_3h <= 0.00,-1.18698
-uv_index,rf,rf,Miami,2027-01-01T07:00:00+00:00,0.09945,0.37077,UV index,uv_index <= 0.00,-0.6475
-uv_index,rf,rf,Miami,2027-01-01T07:00:00+00:00,0.09945,0.37077,Time of day,hour_sin > 0.71,-0.40034
-uv_index,rf,rf,Miami,2027-01-01T07:00:00+00:00,0.09945,0.37077,Time of day,5.00 < hour <= 11.00,-0.24203
-uv_index,rf,rf,Miami,2027-01-01T07:00:00+00:00,0.09945,0.37077,Wind speed,8.63 < wind_speed_kmh_mean_6h <= 12.60,0.11291
-uv_index,rf,rf,Miami,2027-01-01T07:00:00+00:00,0.09945,0.37077,Air quality index,45.00 < aqi <= 51.00,-0.11142
-uv_index,rf,rf,Miami,2027-01-01T07:00:00+00:00,0.09945,0.37077,Rain,precipitation_mm <= 0.00,-0.09988
-uv_index,rf,rf,Miami,2027-01-01T07:00:00+00:00,0.09945,0.37077,City,0.00 < city_Miami <= 1.00,0.08409
-uv_index,rf,rf,Orlando,2027-01-01T07:00:00+00:00,0.07167,0.37628,UV index,uv_index_mean_3h <= 0.00,-1.21658
-uv_index,rf,rf,Orlando,2027-01-01T07:00:00+00:00,0.07167,0.37628,UV index,uv_index <= 0.00,-0.63264
-uv_index,rf,rf,Orlando,2027-01-01T07:00:00+00:00,0.07167,0.37628,Time of day,hour_sin > 0.71,-0.38867
-uv_index,rf,rf,Orlando,2027-01-01T07:00:00+00:00,0.07167,0.37628,Time of day,5.00 < hour <= 11.00,-0.20787
-uv_index,rf,rf,Orlando,2027-01-01T07:00:00+00:00,0.07167,0.37628,Rain,precipitation_mm <= 0.00,0.18888
-uv_index,rf,rf,Orlando,2027-01-01T07:00:00+00:00,0.07167,0.37628,Feels-like temperature,heat_index_c <= 21.30,-0.11758
-uv_index,rf,rf,Orlando,2027-01-01T07:00:00+00:00,0.07167,0.37628,Temperature,temperature_c_mean_3h <= 21.27,-0.11084
-uv_index,rf,rf,Orlando,2027-01-01T07:00:00+00:00,0.07167,0.37628,NO2,4.10 < no2 <= 8.70,0.10837
-uv_index,rf,rf,Tampa,2027-01-01T07:00:00+00:00,0.0719,0.36784,UV index,uv_index_mean_3h <= 0.00,-1.17945
-uv_index,rf,rf,Tampa,2027-01-01T07:00:00+00:00,0.0719,0.36784,UV index,uv_index <= 0.00,-0.6629
-uv_index,rf,rf,Tampa,2027-01-01T07:00:00+00:00,0.0719,0.36784,Time of day,hour_sin > 0.71,-0.46764
-uv_index,rf,rf,Tampa,2027-01-01T07:00:00+00:00,0.0719,0.36784,Time of day,5.00 < hour <= 11.00,-0.2381
-uv_index,rf,rf,Tampa,2027-01-01T07:00:00+00:00,0.0719,0.36784,UV index,uv_index_mean_6h <= 0.00,-0.18741
-uv_index,rf,rf,Tampa,2027-01-01T07:00:00+00:00,0.0719,0.36784,Rain,precipitation_mm <= 0.00,-0.16408
-uv_index,rf,rf,Tampa,2027-01-01T07:00:00+00:00,0.0719,0.36784,Time of day,-0.71 < hour_cos <= -0.00,0.12947
-uv_index,rf,rf,Tampa,2027-01-01T07:00:00+00:00,0.0719,0.36784,Humidity,humidity_pct_mean_24h <= 68.62,0.10873
-aqi,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,47.52854,0.3548,PM2.5,pm2_5 > 9.70,6.02372
-aqi,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,47.52854,0.3548,Time of year,day_of_year <= 83.00,-5.16892
-aqi,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,47.52854,0.3548,Time of year,month <= 3.00,3.61202
-aqi,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,47.52854,0.3548,Temperature,temperature_c_mean_24h <= 22.00,3.5292
-aqi,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,47.52854,0.3548,Time of year,month_cos > 0.50,-2.91906
-aqi,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,47.52854,0.3548,PM10,pm10 > 13.30,2.86648
-aqi,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,47.52854,0.3548,Temperature,temperature_c_mean_6h <= 21.33,-2.43717
-aqi,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,47.52854,0.3548,UV index,uv_index_mean_3h <= 0.00,1.41688
-aqi,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,37.34974,0.34233,Time of year,day_of_year <= 83.00,-5.73438
-aqi,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,37.34974,0.34233,Time of year,month <= 3.00,4.72487
-aqi,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,37.34974,0.34233,Temperature,temperature_c_mean_24h <= 22.00,4.18537
-aqi,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,37.34974,0.34233,PM2.5,pm2_5 <= 5.60,-4.11007
-aqi,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,37.34974,0.34233,Time of year,month_cos > 0.50,-2.59494
-aqi,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,37.34974,0.34233,PM10,pm10 <= 7.60,-2.16121
-aqi,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,37.34974,0.34233,Air quality index,37.00 < aqi <= 45.00,-1.6556
-aqi,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,37.34974,0.34233,Temperature,temperature_c_mean_6h <= 21.33,-1.54639
-aqi,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,40.66086,0.3512,Time of year,day_of_year <= 83.00,-5.37883
-aqi,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,40.66086,0.3512,Time of year,month <= 3.00,4.08111
-aqi,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,40.66086,0.3512,Air quality index,aqi_mean_3h <= 37.33,-4.07542
-aqi,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,40.66086,0.3512,Air quality index,aqi <= 37.00,-4.01004
-aqi,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,40.66086,0.3512,Temperature,temperature_c_mean_24h <= 22.00,3.3661
-aqi,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,40.66086,0.3512,Time of year,month_cos > 0.50,-2.6795
-aqi,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,40.66086,0.3512,Air quality index,aqi_mean_24h <= 38.21,2.13127
-aqi,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,40.66086,0.3512,Temperature,temperature_c_mean_6h <= 21.33,-1.84391
-temperature_c,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,14.73714,0.58172,Temperature,temperature_c <= 21.30,-5.62483
-temperature_c,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,14.73714,0.58172,Temperature,temperature_c_mean_3h <= 21.27,-3.42759
-temperature_c,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,14.73714,0.58172,Time of year,month_cos > 0.50,-2.55891
-temperature_c,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,14.73714,0.58172,Time of year,month <= 3.00,-2.33612
-temperature_c,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,14.73714,0.58172,Time of year,day_of_year <= 83.00,2.17669
-temperature_c,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,14.73714,0.58172,Temperature,temperature_c_mean_24h <= 22.00,1.66642
-temperature_c,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,14.73714,0.58172,Temperature,temperature_c_mean_6h <= 21.33,-1.60527
-temperature_c,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,14.73714,0.58172,Feels-like temperature,heat_index_c <= 21.30,1.4186
-temperature_c,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,9.86791,0.58665,Temperature,temperature_c <= 21.30,-5.73845
-temperature_c,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,9.86791,0.58665,Temperature,temperature_c_mean_3h <= 21.27,-3.19807
-temperature_c,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,9.86791,0.58665,Time of year,month_cos > 0.50,-2.74084
-temperature_c,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,9.86791,0.58665,Time of year,month <= 3.00,-2.3076
-temperature_c,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,9.86791,0.58665,Time of year,day_of_year <= 83.00,1.94639
-temperature_c,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,9.86791,0.58665,Temperature,temperature_c_mean_24h <= 22.00,1.60218
-temperature_c,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,9.86791,0.58665,Temperature,temperature_c_mean_6h <= 21.33,-1.51601
-temperature_c,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,9.86791,0.58665,Feels-like temperature,heat_index_c <= 21.30,1.46766
-temperature_c,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,10.18386,0.63326,Temperature,temperature_c <= 21.30,-5.92956
-temperature_c,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,10.18386,0.63326,Temperature,temperature_c_mean_3h <= 21.27,-3.45317
-temperature_c,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,10.18386,0.63326,Time of year,month_cos > 0.50,-2.79043
-temperature_c,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,10.18386,0.63326,Time of year,month <= 3.00,-2.58211
-temperature_c,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,10.18386,0.63326,Time of year,day_of_year <= 83.00,1.85949
-temperature_c,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,10.18386,0.63326,Temperature,temperature_c_mean_24h <= 22.00,1.78174
-temperature_c,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,10.18386,0.63326,Temperature,temperature_c_mean_6h <= 21.33,-1.53443
-temperature_c,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,10.18386,0.63326,Feels-like temperature,heat_index_c <= 21.30,1.4288
-precipitation_mm,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,0.11758,0.44171,Temperature,temperature_c <= 21.30,0.89712
-precipitation_mm,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,0.11758,0.44171,Temperature,temperature_c_mean_6h <= 21.33,-0.53347
-precipitation_mm,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,0.11758,0.44171,Temperature,temperature_c_mean_3h <= 21.27,-0.43477
-precipitation_mm,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,0.11758,0.44171,UV index,uv_index_mean_3h <= 0.00,0.43422
-precipitation_mm,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,0.11758,0.44171,UV index,uv_index_mean_6h <= 0.00,-0.33821
-precipitation_mm,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,0.11758,0.44171,Humidity,humidity_pct > 87.00,0.30142
-precipitation_mm,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,0.11758,0.44171,Time of year,month <= 3.00,0.28923
-precipitation_mm,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,0.11758,0.44171,Time of year,day_of_year <= 83.00,-0.27151
-precipitation_mm,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,-0.03067,0.45165,Temperature,temperature_c <= 21.30,0.92281
-precipitation_mm,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,-0.03067,0.45165,Temperature,temperature_c_mean_6h <= 21.33,-0.48858
-precipitation_mm,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,-0.03067,0.45165,Temperature,temperature_c_mean_3h <= 21.27,-0.42818
-precipitation_mm,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,-0.03067,0.45165,UV index,uv_index_mean_3h <= 0.00,0.37971
-precipitation_mm,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,-0.03067,0.45165,Time of year,month <= 3.00,0.30465
-precipitation_mm,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,-0.03067,0.45165,UV index,uv_index_mean_6h <= 0.00,-0.2979
-precipitation_mm,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,-0.03067,0.45165,Time of year,day_of_year <= 83.00,-0.27421
-precipitation_mm,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,-0.03067,0.45165,UV index,uv_index <= 0.00,-0.23448
-precipitation_mm,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,0.00508,0.47272,Temperature,temperature_c <= 21.30,0.99422
-precipitation_mm,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,0.00508,0.47272,Temperature,temperature_c_mean_6h <= 21.33,-0.50754
-precipitation_mm,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,0.00508,0.47272,UV index,uv_index_mean_3h <= 0.00,0.42023
-precipitation_mm,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,0.00508,0.47272,Temperature,temperature_c_mean_3h <= 21.27,-0.39744
-precipitation_mm,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,0.00508,0.47272,UV index,uv_index_mean_6h <= 0.00,-0.31645
-precipitation_mm,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,0.00508,0.47272,Time of year,month <= 3.00,0.31605
-precipitation_mm,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,0.00508,0.47272,Air quality index,aqi_mean_3h <= 37.33,-0.2895
-precipitation_mm,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,0.00508,0.47272,UV index,uv_index <= 0.00,-0.26013
-humidity_pct,ridge,sarimax,Miami,2027-01-01T07:00:00+00:00,87.86289,0.28814,Temperature,temperature_c_mean_6h <= 21.33,-6.75885
-humidity_pct,ridge,sarimax,Miami,2027-01-01T07:00:00+00:00,87.86289,0.28814,Humidity,humidity_pct > 87.00,5.90608
-humidity_pct,ridge,sarimax,Miami,2027-01-01T07:00:00+00:00,87.86289,0.28814,PM10,pm10 > 13.30,5.81308
-humidity_pct,ridge,sarimax,Miami,2027-01-01T07:00:00+00:00,87.86289,0.28814,Time of day,hour_sin > 0.71,5.49219
-humidity_pct,ridge,sarimax,Miami,2027-01-01T07:00:00+00:00,87.86289,0.28814,Time of year,day_of_year <= 83.00,3.98963
-humidity_pct,ridge,sarimax,Miami,2027-01-01T07:00:00+00:00,87.86289,0.28814,PM2.5,pm2_5 > 9.70,-3.32004
-humidity_pct,ridge,sarimax,Miami,2027-01-01T07:00:00+00:00,87.86289,0.28814,Temperature,temperature_c_mean_3h <= 21.27,3.02884
-humidity_pct,ridge,sarimax,Miami,2027-01-01T07:00:00+00:00,87.86289,0.28814,Temperature,temperature_c <= 21.30,2.99083
-humidity_pct,ridge,sarimax,Orlando,2027-01-01T07:00:00+00:00,77.56031,0.21035,Temperature,temperature_c_mean_6h <= 21.33,-7.10296
-humidity_pct,ridge,sarimax,Orlando,2027-01-01T07:00:00+00:00,77.56031,0.21035,Time of day,hour_sin > 0.71,5.37248
-humidity_pct,ridge,sarimax,Orlando,2027-01-01T07:00:00+00:00,77.56031,0.21035,Temperature,temperature_c_mean_3h <= 21.27,3.5308
-humidity_pct,ridge,sarimax,Orlando,2027-01-01T07:00:00+00:00,77.56031,0.21035,PM10,pm10 <= 7.60,-3.411
-humidity_pct,ridge,sarimax,Orlando,2027-01-01T07:00:00+00:00,77.56031,0.21035,Time of year,month <= 3.00,-3.20019
-humidity_pct,ridge,sarimax,Orlando,2027-01-01T07:00:00+00:00,77.56031,0.21035,PM2.5,pm2_5 <= 5.60,3.14913
-humidity_pct,ridge,sarimax,Orlando,2027-01-01T07:00:00+00:00,77.56031,0.21035,Dust,dust <= 0.00,3.14455
-humidity_pct,ridge,sarimax,Orlando,2027-01-01T07:00:00+00:00,77.56031,0.21035,Time of year,day_of_year <= 83.00,3.05197
-humidity_pct,ridge,sarimax,Tampa,2027-01-01T07:00:00+00:00,82.84279,0.23826,Time of day,hour_sin > 0.71,5.92915
-humidity_pct,ridge,sarimax,Tampa,2027-01-01T07:00:00+00:00,82.84279,0.23826,Temperature,temperature_c_mean_6h <= 21.33,-5.75888
-humidity_pct,ridge,sarimax,Tampa,2027-01-01T07:00:00+00:00,82.84279,0.23826,Air quality index,aqi_mean_6h <= 37.67,-4.32581
-humidity_pct,ridge,sarimax,Tampa,2027-01-01T07:00:00+00:00,82.84279,0.23826,Time of year,day_of_year <= 83.00,4.21256
-humidity_pct,ridge,sarimax,Tampa,2027-01-01T07:00:00+00:00,82.84279,0.23826,Temperature,temperature_c_mean_3h <= 21.27,3.30815
-humidity_pct,ridge,sarimax,Tampa,2027-01-01T07:00:00+00:00,82.84279,0.23826,UV index,uv_index_mean_6h <= 0.00,-3.08291
-humidity_pct,ridge,sarimax,Tampa,2027-01-01T07:00:00+00:00,82.84279,0.23826,Feels-like temperature,heat_index_c <= 21.30,-3.02303
-humidity_pct,ridge,sarimax,Tampa,2027-01-01T07:00:00+00:00,82.84279,0.23826,Time of year,month <= 3.00,-3.01707
-wind_speed_kmh,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,10.16892,0.41723,Time of year,month <= 3.00,3.35162
-wind_speed_kmh,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,10.16892,0.41723,Time of year,day_of_year <= 83.00,-2.97895
-wind_speed_kmh,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,10.16892,0.41723,PM10,pm10 > 13.30,2.83233
-wind_speed_kmh,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,10.16892,0.41723,Temperature,temperature_c <= 21.30,-1.94264
-wind_speed_kmh,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,10.16892,0.41723,Feels-like temperature,heat_index_c <= 21.30,1.69008
-wind_speed_kmh,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,10.16892,0.41723,PM2.5,pm2_5 > 9.70,-1.66408
-wind_speed_kmh,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,10.16892,0.41723,Temperature,temperature_c_mean_6h <= 21.33,-1.19504
-wind_speed_kmh,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,10.16892,0.41723,Dust,dust <= 0.00,0.93194
-wind_speed_kmh,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,7.57201,0.37548,Time of year,day_of_year <= 83.00,-3.47619
-wind_speed_kmh,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,7.57201,0.37548,Time of year,month <= 3.00,3.31673
-wind_speed_kmh,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,7.57201,0.37548,Temperature,temperature_c <= 21.30,-2.16807
-wind_speed_kmh,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,7.57201,0.37548,PM10,pm10 <= 7.60,-1.78461
-wind_speed_kmh,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,7.57201,0.37548,Feels-like temperature,heat_index_c <= 21.30,1.56787
-wind_speed_kmh,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,7.57201,0.37548,Temperature,temperature_c_mean_6h <= 21.33,-1.26667
-wind_speed_kmh,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,7.57201,0.37548,Dust,dust <= 0.00,1.06013
-wind_speed_kmh,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,7.57201,0.37548,PM2.5,pm2_5 <= 5.60,0.97523
-wind_speed_kmh,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,6.14553,0.36704,Time of year,month <= 3.00,3.34179
-wind_speed_kmh,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,6.14553,0.36704,Time of year,day_of_year <= 83.00,-3.23475
-wind_speed_kmh,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,6.14553,0.36704,Temperature,temperature_c <= 21.30,-1.93555
-wind_speed_kmh,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,6.14553,0.36704,Feels-like temperature,heat_index_c <= 21.30,1.7068
-wind_speed_kmh,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,6.14553,0.36704,Temperature,temperature_c_mean_6h <= 21.33,-1.51849
-wind_speed_kmh,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,6.14553,0.36704,Dust,dust <= 0.00,1.21322
-wind_speed_kmh,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,6.14553,0.36704,PM10,7.60 < pm10 <= 10.20,-1.12392
-wind_speed_kmh,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,6.14553,0.36704,Temperature,temperature_c_diff_3h <= -1.70,-0.87397
-wind_dir_sin,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,0.30551,0.48192,Time of year,day_of_year <= 83.00,0.9065
-wind_dir_sin,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,0.30551,0.48192,Time of year,month <= 3.00,-0.85697
-wind_dir_sin,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,0.30551,0.48192,Feels-like temperature,heat_index_c <= 21.30,0.41173
-wind_dir_sin,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,0.30551,0.48192,Temperature,temperature_c_mean_6h <= 21.33,-0.28621
-wind_dir_sin,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,0.30551,0.48192,PM10,pm10 > 13.30,0.22312
-wind_dir_sin,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,0.30551,0.48192,Wind direction,wind_dir_cos > 0.72,0.14938
-wind_dir_sin,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,0.30551,0.48192,Rain,precip_sum_3h <= 0.00,0.13122
-wind_dir_sin,ridge,ridge,Miami,2027-01-01T07:00:00+00:00,0.30551,0.48192,Wind direction,-0.49 < wind_dir_sin <= 0.37,-0.10797
-wind_dir_sin,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,0.15642,0.48223,Time of year,day_of_year <= 83.00,0.93866
-wind_dir_sin,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,0.15642,0.48223,Time of year,month <= 3.00,-0.90877
-wind_dir_sin,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,0.15642,0.48223,Feels-like temperature,heat_index_c <= 21.30,0.36664
-wind_dir_sin,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,0.15642,0.48223,Temperature,temperature_c_mean_6h <= 21.33,-0.33635
-wind_dir_sin,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,0.15642,0.48223,Wind direction,wind_dir_cos > 0.72,0.19144
-wind_dir_sin,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,0.15642,0.48223,PM10,pm10 <= 7.60,-0.13332
-wind_dir_sin,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,0.15642,0.48223,Wind direction,-0.49 < wind_dir_sin <= 0.37,-0.13023
-wind_dir_sin,ridge,ridge,Orlando,2027-01-01T07:00:00+00:00,0.15642,0.48223,UV index,uv_index_mean_24h <= 1.46,-0.08467
-wind_dir_sin,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,0.31974,0.50922,Time of year,day_of_year <= 83.00,0.96665
-wind_dir_sin,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,0.31974,0.50922,Time of year,month <= 3.00,-0.84092
-wind_dir_sin,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,0.31974,0.50922,Feels-like temperature,heat_index_c <= 21.30,0.38985
-wind_dir_sin,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,0.31974,0.50922,Temperature,temperature_c_mean_6h <= 21.33,-0.28678
-wind_dir_sin,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,0.31974,0.50922,Air quality index,aqi_mean_6h <= 37.67,-0.1858
-wind_dir_sin,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,0.31974,0.50922,Wind direction,wind_dir_cos > 0.72,0.11181
-wind_dir_sin,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,0.31974,0.50922,Wind direction,-0.49 < wind_dir_sin <= 0.37,-0.10351
-wind_dir_sin,ridge,ridge,Tampa,2027-01-01T07:00:00+00:00,0.31974,0.50922,Dust,dust <= 0.00,0.09383
-wind_dir_cos,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,0.50318,0.42318,Wind direction,wind_dir_cos > 0.72,0.29158
-wind_dir_cos,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,0.50318,0.42318,Time of year,day_of_year <= 83.00,-0.27229
-wind_dir_cos,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,0.50318,0.42318,Feels-like temperature,heat_index_c <= 21.30,0.24995
-wind_dir_cos,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,0.50318,0.42318,Time of year,month_cos > 0.50,0.18578
-wind_dir_cos,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,0.50318,0.42318,Temperature,temperature_c_mean_24h <= 22.00,-0.15792
-wind_dir_cos,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,0.50318,0.42318,UV index,uv_index_mean_6h <= 0.00,-0.1368
-wind_dir_cos,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,0.50318,0.42318,Time of year,month <= 3.00,0.129
-wind_dir_cos,ridge,lstm,Miami,2027-01-01T07:00:00+00:00,0.50318,0.42318,Wind speed,wind_speed_kmh_mean_24h > 11.37,0.11826
-wind_dir_cos,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,0.49886,0.37382,Wind direction,wind_dir_cos > 0.72,0.29933
-wind_dir_cos,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,0.49886,0.37382,Time of year,day_of_year <= 83.00,-0.2166
-wind_dir_cos,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,0.49886,0.37382,Feels-like temperature,heat_index_c <= 21.30,0.20218
-wind_dir_cos,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,0.49886,0.37382,Time of year,month_cos > 0.50,0.16676
-wind_dir_cos,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,0.49886,0.37382,Temperature,temperature_c_mean_24h <= 22.00,-0.15328
-wind_dir_cos,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,0.49886,0.37382,Time of year,month <= 3.00,0.13481
-wind_dir_cos,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,0.49886,0.37382,Wind speed,wind_speed_kmh_mean_24h > 11.37,0.12809
-wind_dir_cos,ridge,lstm,Orlando,2027-01-01T07:00:00+00:00,0.49886,0.37382,Humidity,humidity_pct_mean_24h <= 68.62,-0.10157
-wind_dir_cos,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,0.42306,0.40621,Wind direction,wind_dir_cos > 0.72,0.29113
-wind_dir_cos,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,0.42306,0.40621,Time of year,day_of_year <= 83.00,-0.22848
-wind_dir_cos,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,0.42306,0.40621,Feels-like temperature,heat_index_c <= 21.30,0.22612
-wind_dir_cos,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,0.42306,0.40621,Time of year,month_cos > 0.50,0.18331
-wind_dir_cos,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,0.42306,0.40621,Temperature,temperature_c_mean_24h <= 22.00,-0.13921
-wind_dir_cos,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,0.42306,0.40621,Time of year,month <= 3.00,0.13605
-wind_dir_cos,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,0.42306,0.40621,Temperature,temperature_c_mean_3h <= 21.27,-0.11897
-wind_dir_cos,ridge,lstm,Tampa,2027-01-01T07:00:00+00:00,0.42306,0.40621,UV index,uv_index_mean_6h <= 0.00,-0.11547
+rain_probability,rf,rf,Miami,2027-01-02T09:00:00+00:00,0.98496,0.32822,Chance of rain,rain_probability <= 0.00,-1.9869
+rain_probability,rf,rf,Miami,2027-01-02T09:00:00+00:00,0.98496,0.32822,Feels-like temperature,heat_index_c <= 21.10,-1.7479
+rain_probability,rf,rf,Miami,2027-01-02T09:00:00+00:00,0.98496,0.32822,Temperature,temperature_c_mean_24h <= 21.72,-1.73909
+rain_probability,rf,rf,Miami,2027-01-02T09:00:00+00:00,0.98496,0.32822,Temperature,temperature_c <= 21.10,-1.2067
+rain_probability,rf,rf,Miami,2027-01-02T09:00:00+00:00,0.98496,0.32822,UV index,uv_index_mean_3h <= 0.00,-0.88773
+rain_probability,rf,rf,Miami,2027-01-02T09:00:00+00:00,0.98496,0.32822,Temperature,temperature_c_mean_3h <= 21.00,-0.86874
+rain_probability,rf,rf,Miami,2027-01-02T09:00:00+00:00,0.98496,0.32822,Time of year,day_of_year <= 81.75,-0.85524
+rain_probability,rf,rf,Miami,2027-01-02T09:00:00+00:00,0.98496,0.32822,Rain,precipitation_mm <= 0.00,0.59236
+rain_probability,rf,rf,Orlando,2027-01-02T09:00:00+00:00,1.31466,0.34502,Chance of rain,rain_probability <= 0.00,-2.21184
+rain_probability,rf,rf,Orlando,2027-01-02T09:00:00+00:00,1.31466,0.34502,Temperature,temperature_c_mean_24h <= 21.72,-1.97617
+rain_probability,rf,rf,Orlando,2027-01-02T09:00:00+00:00,1.31466,0.34502,Feels-like temperature,heat_index_c <= 21.10,-1.76948
+rain_probability,rf,rf,Orlando,2027-01-02T09:00:00+00:00,1.31466,0.34502,Temperature,temperature_c <= 21.10,-1.13725
+rain_probability,rf,rf,Orlando,2027-01-02T09:00:00+00:00,1.31466,0.34502,Time of year,day_of_year <= 81.75,-0.91551
+rain_probability,rf,rf,Orlando,2027-01-02T09:00:00+00:00,1.31466,0.34502,Temperature,temperature_c_mean_3h <= 21.00,-0.85219
+rain_probability,rf,rf,Orlando,2027-01-02T09:00:00+00:00,1.31466,0.34502,UV index,uv_index_mean_3h <= 0.00,-0.63521
+rain_probability,rf,rf,Orlando,2027-01-02T09:00:00+00:00,1.31466,0.34502,UV index,uv_index_mean_24h <= 1.47,0.61097
+rain_probability,rf,rf,Tampa,2027-01-02T09:00:00+00:00,2.61597,0.34414,Chance of rain,rain_probability <= 0.00,-2.24958
+rain_probability,rf,rf,Tampa,2027-01-02T09:00:00+00:00,2.61597,0.34414,Temperature,temperature_c_mean_24h <= 21.72,-1.87371
+rain_probability,rf,rf,Tampa,2027-01-02T09:00:00+00:00,2.61597,0.34414,Feels-like temperature,heat_index_c <= 21.10,-1.46295
+rain_probability,rf,rf,Tampa,2027-01-02T09:00:00+00:00,2.61597,0.34414,Temperature,temperature_c_mean_3h <= 21.00,-1.13867
+rain_probability,rf,rf,Tampa,2027-01-02T09:00:00+00:00,2.61597,0.34414,Temperature,temperature_c <= 21.10,-1.05323
+rain_probability,rf,rf,Tampa,2027-01-02T09:00:00+00:00,2.61597,0.34414,UV index,uv_index_mean_3h <= 0.00,-0.95375
+rain_probability,rf,rf,Tampa,2027-01-02T09:00:00+00:00,2.61597,0.34414,UV index,uv_index_mean_24h <= 1.47,0.8684
+rain_probability,rf,rf,Tampa,2027-01-02T09:00:00+00:00,2.61597,0.34414,Wind direction,wind_dir_cos > 0.71,-0.67891
+uv_index,rf,rf,Miami,2027-01-02T09:00:00+00:00,0.107,0.40244,UV index,uv_index_mean_3h <= 0.00,-1.17937
+uv_index,rf,rf,Miami,2027-01-02T09:00:00+00:00,0.107,0.40244,UV index,uv_index <= 0.00,-0.61625
+uv_index,rf,rf,Miami,2027-01-02T09:00:00+00:00,0.107,0.40244,Time of day,0.00 < hour_sin <= 0.71,-0.52177
+uv_index,rf,rf,Miami,2027-01-02T09:00:00+00:00,0.107,0.40244,Time of day,5.00 < hour <= 11.00,-0.32003
+uv_index,rf,rf,Miami,2027-01-02T09:00:00+00:00,0.107,0.40244,Time of day,hour_cos <= -0.71,0.17865
+uv_index,rf,rf,Miami,2027-01-02T09:00:00+00:00,0.107,0.40244,Wind speed,9.08 < wind_speed_kmh_mean_24h <= 11.51,0.14516
+uv_index,rf,rf,Miami,2027-01-02T09:00:00+00:00,0.107,0.40244,Temperature,temperature_c_mean_6h <= 21.23,-0.12702
+uv_index,rf,rf,Miami,2027-01-02T09:00:00+00:00,0.107,0.40244,Wind speed,8.83 < wind_speed_kmh_mean_6h <= 12.52,0.0937
+uv_index,rf,rf,Orlando,2027-01-02T09:00:00+00:00,0.09915,0.42114,UV index,uv_index_mean_3h <= 0.00,-1.2541
+uv_index,rf,rf,Orlando,2027-01-02T09:00:00+00:00,0.09915,0.42114,UV index,uv_index <= 0.00,-0.65894
+uv_index,rf,rf,Orlando,2027-01-02T09:00:00+00:00,0.09915,0.42114,Time of day,0.00 < hour_sin <= 0.71,-0.57943
+uv_index,rf,rf,Orlando,2027-01-02T09:00:00+00:00,0.09915,0.42114,Time of day,5.00 < hour <= 11.00,-0.2434
+uv_index,rf,rf,Orlando,2027-01-02T09:00:00+00:00,0.09915,0.42114,Time of day,hour_cos <= -0.71,0.20114
+uv_index,rf,rf,Orlando,2027-01-02T09:00:00+00:00,0.09915,0.42114,Time of year,month_cos > 0.50,-0.13372
+uv_index,rf,rf,Orlando,2027-01-02T09:00:00+00:00,0.09915,0.42114,NO2,no2 > 8.70,-0.10562
+uv_index,rf,rf,Orlando,2027-01-02T09:00:00+00:00,0.09915,0.42114,City,city_Miami <= 0.00,-0.10553
+uv_index,rf,rf,Tampa,2027-01-02T09:00:00+00:00,0.0927,0.3929,UV index,uv_index_mean_3h <= 0.00,-1.19203
+uv_index,rf,rf,Tampa,2027-01-02T09:00:00+00:00,0.0927,0.3929,UV index,uv_index <= 0.00,-0.68208
+uv_index,rf,rf,Tampa,2027-01-02T09:00:00+00:00,0.0927,0.3929,Time of day,0.00 < hour_sin <= 0.71,-0.4941
+uv_index,rf,rf,Tampa,2027-01-02T09:00:00+00:00,0.0927,0.3929,Time of day,5.00 < hour <= 11.00,-0.22363
+uv_index,rf,rf,Tampa,2027-01-02T09:00:00+00:00,0.0927,0.3929,Rain,precipitation_mm <= 0.00,-0.16215
+uv_index,rf,rf,Tampa,2027-01-02T09:00:00+00:00,0.0927,0.3929,Humidity,humidity_pct > 87.00,-0.13451
+uv_index,rf,rf,Tampa,2027-01-02T09:00:00+00:00,0.0927,0.3929,Temperature,temperature_c_mean_3h <= 21.00,-0.12956
+uv_index,rf,rf,Tampa,2027-01-02T09:00:00+00:00,0.0927,0.3929,UV index,uv_index_mean_6h <= 0.00,-0.12878
+aqi,ridge,ridge,Miami,2027-01-02T09:00:00+00:00,42.45436,0.21118,Time of year,day_of_year <= 81.75,-4.84467
+aqi,ridge,ridge,Miami,2027-01-02T09:00:00+00:00,42.45436,0.21118,Time of year,month <= 3.00,3.66269
+aqi,ridge,ridge,Miami,2027-01-02T09:00:00+00:00,42.45436,0.21118,Temperature,temperature_c_mean_24h <= 21.72,3.59545
+aqi,ridge,ridge,Miami,2027-01-02T09:00:00+00:00,42.45436,0.21118,Time of year,month_cos > 0.50,-2.91767
+aqi,ridge,ridge,Miami,2027-01-02T09:00:00+00:00,42.45436,0.21118,Temperature,temperature_c_mean_6h <= 21.23,-2.04721
+aqi,ridge,ridge,Miami,2027-01-02T09:00:00+00:00,42.45436,0.21118,UV index,uv_index_mean_3h <= 0.00,1.90665
+aqi,ridge,ridge,Miami,2027-01-02T09:00:00+00:00,42.45436,0.21118,Temperature,temperature_c_mean_3h <= 21.00,-1.07171
+aqi,ridge,ridge,Miami,2027-01-02T09:00:00+00:00,42.45436,0.21118,City,city_Tampa <= 0.00,-1.06154
+aqi,ridge,ridge,Orlando,2027-01-02T09:00:00+00:00,43.89217,0.40795,PM2.5,pm2_5 > 9.80,6.06869
+aqi,ridge,ridge,Orlando,2027-01-02T09:00:00+00:00,43.89217,0.40795,Time of year,day_of_year <= 81.75,-5.13441
+aqi,ridge,ridge,Orlando,2027-01-02T09:00:00+00:00,43.89217,0.40795,Time of year,month <= 3.00,4.32837
+aqi,ridge,ridge,Orlando,2027-01-02T09:00:00+00:00,43.89217,0.40795,Temperature,temperature_c_mean_24h <= 21.72,3.43768
+aqi,ridge,ridge,Orlando,2027-01-02T09:00:00+00:00,43.89217,0.40795,Ozone,ozone <= 51.00,-3.00495
+aqi,ridge,ridge,Orlando,2027-01-02T09:00:00+00:00,43.89217,0.40795,Air quality index,aqi_mean_24h <= 38.53,2.60136
+aqi,ridge,ridge,Orlando,2027-01-02T09:00:00+00:00,43.89217,0.40795,Time of year,month_cos > 0.50,-2.56289
+aqi,ridge,ridge,Orlando,2027-01-02T09:00:00+00:00,43.89217,0.40795,Temperature,temperature_c_mean_6h <= 21.23,-2.01308
+aqi,ridge,ridge,Tampa,2027-01-02T09:00:00+00:00,53.17335,0.49712,PM2.5,pm2_5 > 9.80,6.57255
+aqi,ridge,ridge,Tampa,2027-01-02T09:00:00+00:00,53.17335,0.49712,Time of year,day_of_year <= 81.75,-5.62651
+aqi,ridge,ridge,Tampa,2027-01-02T09:00:00+00:00,53.17335,0.49712,Air quality index,aqi_mean_3h > 51.33,4.68804
+aqi,ridge,ridge,Tampa,2027-01-02T09:00:00+00:00,53.17335,0.49712,Temperature,temperature_c_mean_24h <= 21.72,4.1808
+aqi,ridge,ridge,Tampa,2027-01-02T09:00:00+00:00,53.17335,0.49712,Air quality index,aqi > 51.00,3.94064
+aqi,ridge,ridge,Tampa,2027-01-02T09:00:00+00:00,53.17335,0.49712,Time of year,month <= 3.00,3.92215
+aqi,ridge,ridge,Tampa,2027-01-02T09:00:00+00:00,53.17335,0.49712,PM10,pm10 > 13.20,3.12888
+aqi,ridge,ridge,Tampa,2027-01-02T09:00:00+00:00,53.17335,0.49712,Time of year,month_cos > 0.50,-3.07078
+temperature_c,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,13.44771,0.58225,Temperature,temperature_c <= 21.10,-5.71983
+temperature_c,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,13.44771,0.58225,Temperature,temperature_c_mean_3h <= 21.00,-3.5484
+temperature_c,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,13.44771,0.58225,Time of year,month_cos > 0.50,-2.55131
+temperature_c,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,13.44771,0.58225,Time of year,month <= 3.00,-2.20716
+temperature_c,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,13.44771,0.58225,Time of year,day_of_year <= 81.75,2.17055
+temperature_c,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,13.44771,0.58225,Temperature,temperature_c_mean_6h <= 21.23,-1.72397
+temperature_c,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,13.44771,0.58225,Temperature,temperature_c_mean_24h <= 21.72,1.62408
+temperature_c,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,13.44771,0.58225,Feels-like temperature,heat_index_c <= 21.10,1.4137
+temperature_c,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,8.97064,0.60018,Temperature,temperature_c <= 21.10,-5.75036
+temperature_c,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,8.97064,0.60018,Temperature,temperature_c_mean_3h <= 21.00,-3.35702
+temperature_c,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,8.97064,0.60018,Time of year,month_cos > 0.50,-2.76199
+temperature_c,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,8.97064,0.60018,Time of year,month <= 3.00,-2.3775
+temperature_c,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,8.97064,0.60018,Time of year,day_of_year <= 81.75,1.9797
+temperature_c,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,8.97064,0.60018,Temperature,temperature_c_mean_24h <= 21.72,1.89606
+temperature_c,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,8.97064,0.60018,Temperature,temperature_c_mean_6h <= 21.23,-1.602
+temperature_c,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,8.97064,0.60018,Feels-like temperature,heat_index_c <= 21.10,1.49361
+temperature_c,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,10.46772,0.60617,Temperature,temperature_c <= 21.10,-6.05933
+temperature_c,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,10.46772,0.60617,Temperature,temperature_c_mean_3h <= 21.00,-3.37922
+temperature_c,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,10.46772,0.60617,Time of year,month_cos > 0.50,-2.60787
+temperature_c,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,10.46772,0.60617,Time of year,month <= 3.00,-2.42423
+temperature_c,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,10.46772,0.60617,Temperature,temperature_c_mean_24h <= 21.72,1.77253
+temperature_c,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,10.46772,0.60617,Time of year,day_of_year <= 81.75,1.68906
+temperature_c,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,10.46772,0.60617,Temperature,temperature_c_mean_6h <= 21.23,-1.62981
+temperature_c,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,10.46772,0.60617,Feels-like temperature,heat_index_c <= 21.10,1.47173
+precipitation_mm,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,0.08726,0.43329,Temperature,temperature_c <= 21.10,0.90125
+precipitation_mm,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,0.08726,0.43329,Temperature,temperature_c_mean_6h <= 21.23,-0.53491
+precipitation_mm,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,0.08726,0.43329,Temperature,temperature_c_mean_3h <= 21.00,-0.4489
+precipitation_mm,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,0.08726,0.43329,UV index,uv_index_mean_3h <= 0.00,0.43784
+precipitation_mm,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,0.08726,0.43329,UV index,uv_index_mean_6h <= 0.00,-0.36391
+precipitation_mm,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,0.08726,0.43329,Time of year,day_of_year <= 81.75,-0.27877
+precipitation_mm,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,0.08726,0.43329,Time of year,month <= 3.00,0.26049
+precipitation_mm,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,0.08726,0.43329,UV index,uv_index <= 0.00,-0.21474
+precipitation_mm,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,-0.06152,0.4412,Temperature,temperature_c <= 21.10,0.93514
+precipitation_mm,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,-0.06152,0.4412,Temperature,temperature_c_mean_6h <= 21.23,-0.51063
+precipitation_mm,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,-0.06152,0.4412,Temperature,temperature_c_mean_3h <= 21.00,-0.40056
+precipitation_mm,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,-0.06152,0.4412,UV index,uv_index_mean_3h <= 0.00,0.37922
+precipitation_mm,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,-0.06152,0.4412,Time of year,month <= 3.00,0.31968
+precipitation_mm,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,-0.06152,0.4412,Humidity,humidity_pct > 87.00,0.31293
+precipitation_mm,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,-0.06152,0.4412,UV index,uv_index_mean_6h <= 0.00,-0.28363
+precipitation_mm,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,-0.06152,0.4412,UV index,uv_index <= 0.00,-0.26837
+precipitation_mm,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,-0.03588,0.47901,Temperature,temperature_c <= 21.10,0.96041
+precipitation_mm,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,-0.03588,0.47901,Temperature,temperature_c_mean_6h <= 21.23,-0.4819
+precipitation_mm,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,-0.03588,0.47901,Temperature,temperature_c_mean_3h <= 21.00,-0.4506
+precipitation_mm,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,-0.03588,0.47901,Humidity,humidity_pct > 87.00,0.41022
+precipitation_mm,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,-0.03588,0.47901,UV index,uv_index_mean_3h <= 0.00,0.38508
+precipitation_mm,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,-0.03588,0.47901,Time of year,day_of_year <= 81.75,-0.32685
+precipitation_mm,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,-0.03588,0.47901,Time of year,month <= 3.00,0.29273
+precipitation_mm,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,-0.03588,0.47901,UV index,uv_index_mean_6h <= 0.00,-0.2883
+humidity_pct,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,81.26036,0.20768,Temperature,temperature_c_mean_6h <= 21.23,-6.31641
+humidity_pct,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,81.26036,0.20768,Time of day,hour_cos <= -0.71,5.02734
+humidity_pct,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,81.26036,0.20768,Temperature,temperature_c_mean_3h <= 21.00,3.74434
+humidity_pct,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,81.26036,0.20768,Time of year,day_of_year <= 81.75,3.74361
+humidity_pct,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,81.26036,0.20768,Time of day,0.00 < hour_sin <= 0.71,3.00957
+humidity_pct,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,81.26036,0.20768,Dust,dust <= 0.00,2.93503
+humidity_pct,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,81.26036,0.20768,Temperature,temperature_c <= 21.10,2.63351
+humidity_pct,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,81.26036,0.20768,UV index,uv_index_mean_6h <= 0.00,-2.51746
+humidity_pct,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,83.10874,0.27509,Temperature,temperature_c_mean_6h <= 21.23,-7.58839
+humidity_pct,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,83.10874,0.27509,Time of day,hour_cos <= -0.71,6.02817
+humidity_pct,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,83.10874,0.27509,Humidity,humidity_pct > 87.00,5.22422
+humidity_pct,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,83.10874,0.27509,PM2.5,pm2_5 > 9.80,-4.63546
+humidity_pct,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,83.10874,0.27509,Temperature,temperature_c_mean_3h <= 21.00,3.64224
+humidity_pct,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,83.10874,0.27509,Time of year,month <= 3.00,-3.39654
+humidity_pct,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,83.10874,0.27509,Humidity,humidity_pct_mean_3h > 85.67,3.24655
+humidity_pct,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,83.10874,0.27509,Time of year,day_of_year <= 81.75,3.02787
+humidity_pct,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,87.44782,0.34204,Temperature,temperature_c_mean_6h <= 21.23,-8.05774
+humidity_pct,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,87.44782,0.34204,Humidity,humidity_pct > 87.00,5.57122
+humidity_pct,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,87.44782,0.34204,PM10,pm10 > 13.20,5.49656
+humidity_pct,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,87.44782,0.34204,Air quality index,aqi_mean_6h > 51.50,5.1345
+humidity_pct,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,87.44782,0.34204,Time of day,hour_cos <= -0.71,4.9825
+humidity_pct,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,87.44782,0.34204,PM2.5,pm2_5 > 9.80,-4.46909
+humidity_pct,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,87.44782,0.34204,Temperature,temperature_c_mean_3h <= 21.00,3.9908
+humidity_pct,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,87.44782,0.34204,Time of year,day_of_year <= 81.75,3.67813
+wind_speed_kmh,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,9.49163,0.31532,Time of year,month <= 3.00,3.22285
+wind_speed_kmh,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,9.49163,0.31532,Time of year,day_of_year <= 81.75,-3.15261
+wind_speed_kmh,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,9.49163,0.31532,Temperature,temperature_c <= 21.10,-2.09199
+wind_speed_kmh,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,9.49163,0.31532,Feels-like temperature,heat_index_c <= 21.10,1.56528
+wind_speed_kmh,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,9.49163,0.31532,Temperature,temperature_c_mean_6h <= 21.23,-1.19345
+wind_speed_kmh,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,9.49163,0.31532,Dust,dust <= 0.00,0.86509
+wind_speed_kmh,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,9.49163,0.31532,Temperature,temperature_c_mean_24h <= 21.72,0.8074
+wind_speed_kmh,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,9.49163,0.31532,Time of year,month_cos > 0.50,0.72595
+wind_speed_kmh,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,5.7166,0.36132,Time of year,day_of_year <= 81.75,-3.30469
+wind_speed_kmh,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,5.7166,0.36132,Time of year,month <= 3.00,3.08244
+wind_speed_kmh,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,5.7166,0.36132,Temperature,temperature_c <= 21.10,-2.08727
+wind_speed_kmh,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,5.7166,0.36132,Feels-like temperature,heat_index_c <= 21.10,1.56071
+wind_speed_kmh,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,5.7166,0.36132,Wind speed,wind_speed_kmh_mean_3h <= 5.73,-1.35911
+wind_speed_kmh,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,5.7166,0.36132,Humidity,humidity_pct_mean_3h > 85.67,1.31256
+wind_speed_kmh,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,5.7166,0.36132,Temperature,temperature_c_mean_6h <= 21.23,-1.3035
+wind_speed_kmh,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,5.7166,0.36132,PM2.5,pm2_5 > 9.80,-1.29972
+wind_speed_kmh,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,5.77726,0.42386,Time of year,day_of_year <= 81.75,-3.46546
+wind_speed_kmh,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,5.77726,0.42386,Time of year,month <= 3.00,3.30979
+wind_speed_kmh,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,5.77726,0.42386,PM10,pm10 > 13.20,2.91089
+wind_speed_kmh,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,5.77726,0.42386,Temperature,temperature_c <= 21.10,-2.04232
+wind_speed_kmh,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,5.77726,0.42386,Feels-like temperature,heat_index_c <= 21.10,1.64812
+wind_speed_kmh,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,5.77726,0.42386,PM2.5,pm2_5 > 9.80,-1.61914
+wind_speed_kmh,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,5.77726,0.42386,Temperature,temperature_c_mean_6h <= 21.23,-1.40163
+wind_speed_kmh,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,5.77726,0.42386,Wind speed,wind_speed_kmh_mean_3h <= 5.73,-1.18446
+wind_dir_sin,ridge,ridge,Miami,2027-01-02T09:00:00+00:00,0.18667,0.47215,Time of year,day_of_year <= 81.75,0.89016
+wind_dir_sin,ridge,ridge,Miami,2027-01-02T09:00:00+00:00,0.18667,0.47215,Time of year,month <= 3.00,-0.85291
+wind_dir_sin,ridge,ridge,Miami,2027-01-02T09:00:00+00:00,0.18667,0.47215,Feels-like temperature,heat_index_c <= 21.10,0.40341
+wind_dir_sin,ridge,ridge,Miami,2027-01-02T09:00:00+00:00,0.18667,0.47215,Temperature,temperature_c_mean_6h <= 21.23,-0.29605
+wind_dir_sin,ridge,ridge,Miami,2027-01-02T09:00:00+00:00,0.18667,0.47215,Wind direction,-0.47 < wind_dir_sin <= 0.37,-0.16066
+wind_dir_sin,ridge,ridge,Miami,2027-01-02T09:00:00+00:00,0.18667,0.47215,Dust,dust <= 0.00,0.12441
+wind_dir_sin,ridge,ridge,Miami,2027-01-02T09:00:00+00:00,0.18667,0.47215,Wind direction,wind_dir_cos > 0.71,0.11668
+wind_dir_sin,ridge,ridge,Miami,2027-01-02T09:00:00+00:00,0.18667,0.47215,Air quality index,44.50 < aqi_mean_6h <= 51.50,0.09001
+wind_dir_sin,ridge,ridge,Orlando,2027-01-02T09:00:00+00:00,-0.02803,0.47884,Time of year,day_of_year <= 81.75,0.90936
+wind_dir_sin,ridge,ridge,Orlando,2027-01-02T09:00:00+00:00,-0.02803,0.47884,Time of year,month <= 3.00,-0.87568
+wind_dir_sin,ridge,ridge,Orlando,2027-01-02T09:00:00+00:00,-0.02803,0.47884,Feels-like temperature,heat_index_c <= 21.10,0.43439
+wind_dir_sin,ridge,ridge,Orlando,2027-01-02T09:00:00+00:00,-0.02803,0.47884,Temperature,temperature_c_mean_6h <= 21.23,-0.37681
+wind_dir_sin,ridge,ridge,Orlando,2027-01-02T09:00:00+00:00,-0.02803,0.47884,PM2.5,pm2_5 > 9.80,-0.13985
+wind_dir_sin,ridge,ridge,Orlando,2027-01-02T09:00:00+00:00,-0.02803,0.47884,Wind direction,wind_dir_cos > 0.71,0.13055
+wind_dir_sin,ridge,ridge,Orlando,2027-01-02T09:00:00+00:00,-0.02803,0.47884,Rain,precipitation_mm <= 0.00,-0.11764
+wind_dir_sin,ridge,ridge,Orlando,2027-01-02T09:00:00+00:00,-0.02803,0.47884,Dust,dust <= 0.00,0.1087
+wind_dir_sin,ridge,ridge,Tampa,2027-01-02T09:00:00+00:00,0.37389,0.53116,Time of year,day_of_year <= 81.75,0.92929
+wind_dir_sin,ridge,ridge,Tampa,2027-01-02T09:00:00+00:00,0.37389,0.53116,Time of year,month <= 3.00,-0.87196
+wind_dir_sin,ridge,ridge,Tampa,2027-01-02T09:00:00+00:00,0.37389,0.53116,Feels-like temperature,heat_index_c <= 21.10,0.40823
+wind_dir_sin,ridge,ridge,Tampa,2027-01-02T09:00:00+00:00,0.37389,0.53116,Wind direction,0.37 < wind_dir_sin <= 0.86,0.33021
+wind_dir_sin,ridge,ridge,Tampa,2027-01-02T09:00:00+00:00,0.37389,0.53116,Temperature,temperature_c_mean_6h <= 21.23,-0.32624
+wind_dir_sin,ridge,ridge,Tampa,2027-01-02T09:00:00+00:00,0.37389,0.53116,PM10,pm10 > 13.20,0.28158
+wind_dir_sin,ridge,ridge,Tampa,2027-01-02T09:00:00+00:00,0.37389,0.53116,PM2.5,pm2_5 > 9.80,-0.16205
+wind_dir_sin,ridge,ridge,Tampa,2027-01-02T09:00:00+00:00,0.37389,0.53116,Wind direction,wind_dir_cos > 0.71,0.13935
+wind_dir_cos,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,0.47066,0.39365,Wind direction,wind_dir_cos > 0.71,0.33309
+wind_dir_cos,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,0.47066,0.39365,Time of year,day_of_year <= 81.75,-0.22844
+wind_dir_cos,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,0.47066,0.39365,Feels-like temperature,heat_index_c <= 21.10,0.21731
+wind_dir_cos,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,0.47066,0.39365,Time of year,month <= 3.00,0.16467
+wind_dir_cos,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,0.47066,0.39365,Temperature,temperature_c_mean_24h <= 21.72,-0.15396
+wind_dir_cos,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,0.47066,0.39365,Time of year,month_cos > 0.50,0.14925
+wind_dir_cos,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,0.47066,0.39365,Rain,precipitation_mm <= 0.00,0.12474
+wind_dir_cos,ridge,lstm,Miami,2027-01-02T09:00:00+00:00,0.47066,0.39365,UV index,uv_index_mean_6h <= 0.00,-0.10379
+wind_dir_cos,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,0.35399,0.40967,Wind direction,wind_dir_cos > 0.71,0.30755
+wind_dir_cos,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,0.35399,0.40967,Time of year,day_of_year <= 81.75,-0.23409
+wind_dir_cos,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,0.35399,0.40967,Feels-like temperature,heat_index_c <= 21.10,0.22955
+wind_dir_cos,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,0.35399,0.40967,Temperature,temperature_c_mean_24h <= 21.72,-0.19205
+wind_dir_cos,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,0.35399,0.40967,Time of year,month_cos > 0.50,0.15761
+wind_dir_cos,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,0.35399,0.40967,Time of year,month <= 3.00,0.15377
+wind_dir_cos,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,0.35399,0.40967,Ozone,ozone <= 51.00,-0.1393
+wind_dir_cos,ridge,lstm,Orlando,2027-01-02T09:00:00+00:00,0.35399,0.40967,Wind speed,wind_speed_kmh_mean_24h <= 7.11,-0.10615
+wind_dir_cos,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,0.3141,0.43205,Wind direction,wind_dir_cos > 0.71,0.32956
+wind_dir_cos,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,0.3141,0.43205,Feels-like temperature,heat_index_c <= 21.10,0.24335
+wind_dir_cos,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,0.3141,0.43205,Time of year,day_of_year <= 81.75,-0.22818
+wind_dir_cos,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,0.3141,0.43205,Temperature,temperature_c_mean_24h <= 21.72,-0.17025
+wind_dir_cos,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,0.3141,0.43205,Time of year,month_cos > 0.50,0.1643
+wind_dir_cos,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,0.3141,0.43205,Time of year,month <= 3.00,0.14826
+wind_dir_cos,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,0.3141,0.43205,Ozone,ozone <= 51.00,-0.12113
+wind_dir_cos,ridge,lstm,Tampa,2027-01-02T09:00:00+00:00,0.3141,0.43205,City,city_Miami <= 0.00,0.11623
